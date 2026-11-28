@@ -2,18 +2,29 @@
 
 A note for whoever opens this repository next, person or Claude session. It
 says where things stand, how the owner likes to work, and what is worth doing
-next. Written 26 November 2026, at the end of a long session.
+next. Written 26 November 2026; brought up to date 28 November 2026.
 
 ## Where things stand
 
 - **The site:** a map of 2,155 plants (2,146 shown), 419 species pages, a
   field guide, two walking tours, an offline field-survey app, a steward
   console and desk tools. `npm run data` builds it; `npx vitest run` runs the
-  803 tests, all passing. See [README.md](../README.md).
+  808 tests, all passing. See [README.md](../README.md).
 - **The full review:** [ASSESSMENT-2026-11.md](ASSESSMENT-2026-11.md) covers
   strengths, weaknesses, risks, 19 ranked ideas and the owner's open decisions.
   Read it before planning new work.
 - **Recently finished (November 2026):**
+  - **Know it by rewrite** (PR #309): every note redone by the default method
+    (below); [KNOW-IT-BY.md](KNOW-IT-BY.md) has the method and what is left.
+  - **Light and growth** (PR #310): two columns in `data/taxa.csv`, shown in
+    Characteristics, filled for every named species, each checked against
+    sources; the fixed wording and every value's sources are in
+    [LIGHT-GROWTH.md](LIGHT-GROWTH.md). Genus-only entries stay blank.
+  - **Characteristics order** (PRs #311, #312): Mature height, Mature
+    spread, Lifespan, Growth, Bark, Soil, Light, Pests and disease, Hardiness
+    zones, on the species pages and in the map's tree panel.
+  - **Species index** sorts by Count (most mapped first) as well as by name
+    and type.
   - Every species page has three *Worth knowing* items; so does every genus
     page. 640 facts in `data/facts.csv`, all checked against a second source,
     none resting on Wikipedia alone ([FACT-CHECK.md](FACT-CHECK.md)).
@@ -55,9 +66,15 @@ next. Written 26 November 2026, at the end of a long session.
   request, wait a few seconds between requests, and back off when refused.
   A full photo check is for occasional audits only.
   ([SPECIES-PAGES.md](SPECIES-PAGES.md), "Adding photos".)
-- Morton Arboretum, eFloras, Dryad and Wiley pages are blocked from cloud
-  sessions; NC State, Trees and Shrubs Online, the Forest Service (Silvics,
-  FEIS), Oregon State, GBIF, PubMed and Wikipedia's raw pages are reachable.
+- **Reachable from cloud sessions (November 2026):** NC State, Trees and
+  Shrubs Online, the Forest Service (Silvics, FEIS), Oregon State, the RHS,
+  Utah State's Tree Browser and Varga Arboretum pages, Cornell's Woody Plants
+  Database, NDSU, Minnesota, Purdue Arboretum, Chicago Botanic, GBIF, PubMed
+  and Wikipedia's raw pages. Morton Arboretum pages load but sometimes hang
+  (give curl a time limit), and guessed addresses often give "Page not
+  found". The Gymnosperm Database answers scripts with a cookie check;
+  Missouri Botanical Garden, eFloras, Dryad, Wiley and UF/IFAS PDFs did not
+  answer.
 - **Scheduled sessions** (set up from a chat) cannot push to this repository
   unless the repository is added to the scheduled task's sources. Schedule in
   the owner's time zone (Vermont, `America/New_York`), and check the date: it
@@ -65,12 +82,10 @@ next. Written 26 November 2026, at the end of a long session.
 
 ## What to do next
 
-0. **Know it by, in progress (26 November 2026).** The section now takes
-   written tiles: any part, two photos side by side, a prose note.
-   243 species are done, most planted first; the method, the book it
-   follows and the list of what is left are in
-   [KNOW-IT-BY.md](KNOW-IT-BY.md). To find the next species, list those with
-   four photos and no rows in `data/know-it-by.csv`, by campus count.
+0. **Next session: a wildlife section on the species pages.** The owner
+   wants to consider a section on each species' value to wildlife and the
+   ecosystem, and to start it fresh. See "Wildlife value: starting notes"
+   below. Nothing has been built or written for it yet.
 
 From the assessment and the progress reports, roughly in order of value:
 
@@ -97,45 +112,68 @@ The long list of planned work is [TODO.md](TODO.md).
 Everything written about plants is drafted from memory first, then checked
 against several sources (not one site) and revised; see CLAUDE.md. In
 November 2026, 989 of the 1,113 Know it by notes cited NC State alone,
-because they were written by reading NC State's pages first. They are
-all being redone by the default method, the species most planted on
-campus first: not only those citing NC State, but every note written
-before the rule, since all of them began from a source page (Trees and
-Shrubs Online, Silvics, FEIS and Oregon State as well). A note redone this
-way keeps its row; its text, source and source_url change. Progress: the
-redone species are listed in KNOW-IT-BY.md, "Redone by the default
-method".
+because they were written by reading NC State's pages first. All of them
+were redone by the default method, the species most planted on campus
+first: not only those citing NC State, but every note written before the
+rule, since all of them began from a source page. The redone species are
+listed in KNOW-IT-BY.md, "Redone by the default method".
 
-Finished 27 November 2026, unmerged on the session branch: every species
-with Know it by notes has been redone (the last 187 species, 669 notes, in
-31 batches after the pause). Of the 1,116 notes, 15 now cite NC State
-alone and 159 rest on a single expert source, mostly where no second
-page describes the part (cultivars, ferns, a few Asian trees).
+Finished 27 November 2026 and merged 28 November (PR #309): every species
+with Know it by notes has been redone. Of the 1,116 notes, 15 cite NC State
+alone and 159 rest on a single expert source, mostly where no second page
+describes the part (cultivars, ferns, a few Asian trees). Tools and how to
+use them: `scripts/know-it-by-tools/README.md`. Known gaps no source has
+described yet: Korean maple and Korean sun pear bark. 93 pages are short of
+four photo tiles; Openverse (`scripts/know-it-by-tools/ovcands.py`) finds
+Flickr and Commons photos; no-derivatives licenses stay excluded.
 
-## Know it by rewrite: done, awaiting the owner's word to merge
+The same method filled Light and growth (see LIGHT-GROWTH.md), and it applies
+to the wildlife section below.
 
-- **Branch:** the rewrite lives only on `claude/ecstatic-fermi-7aiu0z`,
-  unmerged; master (PR #308) has everything else, with the earlier notes.
-  Merge only when the owner says so.
-- **Where it stands:** all species redone; `python3
-  scripts/know-it-by-tools/next.py` reports 0 left.
-- **Sources this round:** Morton Arboretum pages loaded again (some hang;
-  give curl a time limit). The Gymnosperm Database now answers scripts with
-  a cookie check, so it was used only once (red spruce); Missouri Botanical Garden did not
-  answer. Minnesota Wildflowers, Go Botany and the University of Maine and
-  Minnesota extension pages filled gaps for ferns, shrubs and brambles.
-- **How:** scripts/know-it-by-tools/README.md. The method is CLAUDE.md's:
-  memory first, then several sources (Morton, Trees and Shrubs Online,
-  Silvics, FEIS, Oregon State, Missouri, extension services; NC State is one
-  among them), revise, cite what confirmed it. Each note under 320
-  characters; never repeat the description, fun fact, Characteristics or
-  Worth knowing. Commit and push after every batch.
-- **Known gaps** no source has described yet: Korean maple and Korean sun
-  pear bark notes.
-- **Photos, separately:** 93 pages are short of four photo tiles. Openverse
-  (scripts/know-it-by-tools/ovcands.py) finds Flickr and Commons photos;
-  NC State's Plant Toolbox shows what exists (ncphotos.py) but its links
-  expire, so photos are linked at their originals. No-derivatives licenses
-  stay excluded. Commons was refusing this session's requests (HTTP 429,
-  robot policy) by the end; Flickr is now an accepted source.
+## Wildlife value: starting notes (for the next session)
 
+The owner showed two search-engine "AI Overview" summaries as the kind of
+content in mind: northern red oak and serviceberry. They group wildlife value
+as:
+
+- **Food:** acorns, fruit, seeds, browse (twigs, buds, foliage), with the
+  animals that eat them (deer, bears, squirrels, chipmunks; jays, turkeys,
+  wood ducks, grouse; for serviceberry some 40 bird species, waxwings and
+  robins first).
+- **Pollinators:** early nectar and pollen for native bees.
+- **Caterpillar hosts:** how many butterfly and moth species feed on it
+  (oaks about 500; serviceberry over 100), and named ones (red-spotted
+  purple, tiger swallowtails, striped hairstreak).
+- **Shelter:** nesting, cover, cavities and dens in old trees.
+
+Before writing any of it:
+
+- **An AI overview is not a source.** Use it only as a hint of topics. Every
+  claim goes through the default method (CLAUDE.md): draft from knowledge,
+  check against several sources, revise, cite.
+- **Likely sources:** FEIS ("Importance to wildlife and livestock"), Silvics,
+  USDA NRCS Plant Guides, state extension and wildlife agencies, Missouri
+  Botanical Garden, the Xerces Society for pollinators. Caterpillar counts
+  come from Tallamy and Shropshire's work (Narango, Tallamy and Shropshire
+  2020; the National Wildlife Federation's Native Plant Finder). Those counts
+  are usually **per genus** (all oaks, all serviceberries), not per species,
+  and the section must say so.
+- **Overlap:** 62 rows of `data/facts.csv` and about 40 fun facts in
+  `data/taxa.csv` already mention wildlife; the new section must not repeat
+  them, as the Know it by notes do not repeat Characteristics.
+- **Owner's decisions to ask for first:** where the section sits on the page;
+  its form (prose, or short tiles by Food / Pollinators / Caterpillars /
+  Shelter); what non-native and invasive species say (birds spread the seed
+  of buckthorn, Callery pear and the like, which is harm, not value); whether
+  cultivars show their species' section, labeled as such; and which species
+  to start with (most planted first has been the rule).
+
+## Old branches
+
+Three branches predate the restart of this repository's history on
+23 November 2026 and share no history with master: `confident-hypatia-fuy9rg`,
+`magical-lovelace-xnfe5h` and `uvm-arboretum-map-6fjusb`. Their species
+work is on master; a few files on them are not (`data/trails.geojson`,
+`public/uvm-mark.svg`, `data/city-trees-source.csv`, six survey photos),
+presumably left out on purpose. Do not merge them; ask the owner before
+deleting them.
