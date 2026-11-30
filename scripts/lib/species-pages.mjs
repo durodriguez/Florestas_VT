@@ -428,6 +428,22 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   </section>`;
   }
 
+  // Ecosystem connections (since November 2026; docs/ECOSYSTEM-CONNECTIONS.md):
+  // set as Where it grows wild is, prose under subheads without the map. A
+  // summary of the plant's main connections, then three or four broad
+  // subheads, from ecology.csv. A cultivar's are its species', said once.
+  const ecology = extras?.ecology;
+  const ecologySection = ecology
+    ? `<h2>Ecosystem connections</h2>
+  ${ecology.inherited ? `<p class="note of-species">For <i>${esc(`${t.genus} ${t.species}`)}</i>, the species this was selected from.</p>` : ''}
+  <section class="wild wild--text eco">
+    <div>
+      <p>${esc(ecology.summary)}</p>
+      ${ecology.sections.map((x) => `<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
+    </div>
+  </section>`
+    : '';
+
   const campusMap = trees.length && maps?.campus
     ? `<figure class="campus"><div class="campus-map"><img src="${esc(shared.campusBase)}" alt="">${campusSvg(maps.campus, trees, base)}</div>
       <figcaption>Each red dot is one; tap it to open it on the map.</figcaption></figure>`
@@ -495,6 +511,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   ${yearSection(t)}
 
   ${rangeSection}
+
+  ${ecologySection}
 
   <h2>Characteristics</h2>
   <dl class="facts">${characteristics}</dl>

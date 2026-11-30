@@ -92,6 +92,18 @@ From the assessment and the progress reports, roughly in order of value:
 
 The long list of planned work is [TODO.md](TODO.md).
 
+## Ecosystem connections: in progress (30 November 2026)
+
+A new section on the species pages, between *Where it grows wild* and
+*Characteristics*: a summary, then three or four broad subheads, 1,500 to
+2,000 characters, set like *Where it grows wild*. The owner settled the format
+over three rounds of mock-ups; six species are written (red maple,
+flowering dogwood, ostrich fern, Norway spruce, ginkgo, common buckthorn) on
+`claude/quirky-wright-egvyot`, unmerged. Format, rules, method and the order
+of work are in [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md). The same
+branch corrects flowering dogwood's *Know it by* fruit note (ripe September
+to October, not July to August as Morton Arboretum has it).
+
 ## Default method (owner's standing rule, November 2026)
 
 Everything written about plants is drafted from memory first, then checked

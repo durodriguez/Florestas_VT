@@ -165,6 +165,50 @@ describe('what species pages add by hand', () => {
     expect(extras.get('gleditsia-triacanthos').habitat.inherited).toBeUndefined();
   });
 
+  describe('ecosystem connections', () => {
+    const para = (n: number) => 'x'.repeat(n);
+    const row = (heading: string, text: string, over: Record<string, string> = {}) => ({ taxon_id: 'gleditsia-triacanthos', heading, text, ...src, ...over });
+    const read = (ecologyRows: object[]) => speciesExtras({ crownRows: [], habitatRows: [], factRows: [], ecologyRows, taxa });
+    // A summary and three subheads, 1,600 characters in all.
+    const good = [row('Wildlife food', para(400)), row('', para(400)), row('Wildlife shelter', para(400)), row('Soil and nutrient cycling', para(400))];
+
+    it('takes the row with no heading as the summary, and the subheads in file order', () => {
+      const { extras, errors, warnings } = read(good);
+      expect(errors).toEqual([]);
+      expect(warnings).toEqual([]);
+      const e = extras.get('gleditsia-triacanthos').ecology;
+      expect(e.summary).toHaveLength(400);
+      expect(e.sections.map((x: { heading: string }) => x.heading)).toEqual(['Wildlife food', 'Wildlife shelter', 'Soil and nutrient cycling']);
+      expect(e.inherited).toBeUndefined();
+    });
+
+    it('lends a cultivar its species\' section, without the paragraphs marked cultivars "no"', () => {
+      const { extras } = read([...good.slice(0, 3), row('Soil and nutrient cycling', para(400), { cultivars: 'no' })]);
+      const skyline = extras.get('gleditsia-triacanthos-inermis-skyline').ecology;
+      expect(skyline.inherited).toBe(true);
+      expect(skyline.sections.map((x: { heading: string }) => x.heading)).toEqual(['Wildlife food', 'Wildlife shelter']);
+      expect(extras.get('gleditsia-triacanthos').ecology.sections).toHaveLength(3);
+      // A summary marked "no": none of it is lent.
+      const none = read([row('', para(400), { cultivars: 'no' }), ...good.filter((r) => r.heading)]);
+      expect(none.extras.get('gleditsia-triacanthos-inermis-skyline').ecology).toBeNull();
+    });
+
+    it('refuses a row without a source, a second summary, a fifth subhead, and a section with no summary', () => {
+      expect(read([...good, row('Forest structure', 'y', { source: '' })]).errors[0]).toMatch(/row 6: needs a source/);
+      expect(read([...good, row('', 'again')]).errors[0]).toMatch(/already has a summary/);
+      expect(read([...good, row('Forest structure', 'y'), row('Light and competition', 'y')]).errors[0]).toMatch(/already has 4 subheads/);
+      const { errors, extras } = read(good.filter((r) => r.heading));
+      expect(errors[0]).toMatch(/has no summary/);
+      expect(extras.get('gleditsia-triacanthos').ecology).toBeNull();
+    });
+
+    it('warns when a section is outside 1,500 to 2,000 characters or has fewer than three subheads', () => {
+      expect(read(good.slice(0, 3)).warnings.join(' ')).toMatch(/1200 characters/);
+      expect(read(good.slice(0, 3)).warnings.join(' ')).toMatch(/2 subhead/);
+      expect(read([...good, row('Forest structure', para(500))]).warnings.join(' ')).toMatch(/2100 characters/);
+    });
+  });
+
   it('gives a cultivar the species\' facts marked as holding for it, and only those', () => {
     const { extras, errors } = speciesExtras({
       crownRows: [], habitatRows: [],
