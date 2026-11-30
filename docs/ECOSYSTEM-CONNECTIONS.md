@@ -73,6 +73,9 @@ free license, an author, or a note of what it shows.
   out, by its own description, to show root hairs; a Flickr "yellow-bellied
   sapsucker" showed a nest hole in an aspen and perhaps a red-naped
   sapsucker. Read the description and look at the photo before using it.
+- **One photo is fine** where no honest second exists. Ostrich fern has only
+  the floodplain forest: its borer moth has never been formally named, and a
+  photo of another *Papaipema* would mislabel it.
 - Wikimedia rate-limits this project's scripts: search through Openverse
   (`scripts/know-it-by-tools/ovcands.py`), which covers Flickr and Commons.
 
