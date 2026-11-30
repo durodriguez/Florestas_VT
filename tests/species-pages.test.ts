@@ -345,3 +345,35 @@ describe('Where it grows wild', () => {
     expect(section).not.toContain('<h3>Habitat</h3>');
   });
 });
+
+describe('Ecosystem connections', () => {
+  const ecology = { summary: 'Bees work its flowers.', sections: [{ heading: 'Pollinators and insects', text: 'Mining bees visit.' }, { heading: 'Wildlife food', text: 'Squirrels eat the seeds.' }] };
+  const section = (html: string) => {
+    const at = html.indexOf('<h2>Ecosystem connections</h2>');
+    return at < 0 ? '' : html.slice(at, html.indexOf('</section>', at));
+  };
+
+  it('sits between Where it grows wild and Characteristics: the summary, then a subhead and paragraph each', () => {
+    const html = page(taxon(), { extras: { habitat: { text: 'Woods.', distribution: 'Europe.' }, ecology } });
+    const at = (s: string) => html.indexOf(s);
+    expect(at('<h2>Ecosystem connections</h2>')).toBeGreaterThan(at('<h2>Where it grows wild</h2>'));
+    expect(at('<h2>Ecosystem connections</h2>')).toBeLessThan(at('<h2>Characteristics</h2>'));
+    const eco = section(html);
+    expect(eco).toContain('class="wild wild--text eco"');
+    expect(eco).toMatch(/<div>\s*<p>Bees work its flowers\.<\/p>\s*<h3>Pollinators and insects<\/h3><p>Mining bees visit\.<\/p>\s*<h3>Wildlife food<\/h3>/);
+  });
+
+  it('says once that a cultivar\'s are its species\'', () => {
+    const cultivar = taxon({ genus: 'Tilia', species: 'cordata', cultivar: 'Greenspire' });
+    expect(section(page(cultivar, { extras: { ecology: { ...ecology, inherited: true } } }))).toContain('For <i>Tilia cordata</i>, the species this was selected from.');
+    expect(section(page(taxon(), { extras: { ecology } }))).not.toContain('the species this was selected from');
+  });
+
+  it('is left out where none is written', () => {
+    expect(page(taxon(), { extras: {} })).not.toContain('Ecosystem connections');
+  });
+
+  it('escapes text that came from the CSV', () => {
+    expect(section(page(taxon(), { extras: { ecology: { summary: 'Ants & <aphids>', sections: [] } } }))).toContain('Ants &amp; &lt;aphids&gt;');
+  });
+});

@@ -33,6 +33,11 @@
  *   shows (PHOTO_PARTS; two joined by + sit side by side) and a note in prose.
  *   A taxon without rows shows the four default tiles (bark, leaves, flowers,
  *   fruit) captioned from taxa.csv.
+ * - data/ecology.csv: taxon_id, heading, text, source, source_url, cultivars
+ *   ("no": the paragraph does not hold for its cultivars, not lent).
+ *   Ecosystem connections, set as Where it grows wild is: a summary (the
+ *   row with no heading), then three or four paragraphs under broad
+ *   subheads, in file order (docs/ECOSYSTEM-CONNECTIONS.md).
  *
  * Every habitat and fact needs a source: they are checkable claims, held to
  * the fun fact's rule (docs/DATA-MODEL.md). No DOM here.
@@ -53,6 +58,12 @@ export const PHOTO_PARTS = [...PARTS, 'buds', 'twigs', 'thorns', 'catkins', 'see
 /** A Know it by note: about as long as the book's, a short paragraph on a phone. */
 export const MAX_KNOW = 320;
 /**
+ * Ecosystem connections: a summary and at most four subheads, 1,500 to 2,000
+ * characters in all (owner's decision, 30 November 2026).
+ */
+export const ECOLOGY_HEADS = 4;
+export const ECOLOGY_LENGTH = [1500, 2000];
+/**
  * Licenses that allow this site's use with credit: public domain, CC0, CC BY,
  * CC BY-SA, and the non-commercial CC BY-NC and CC BY-NC-SA, which fit a free
  * educational site (docs/SPECIES-PAGES.md, "Licenses"). Not CC BY-ND or
@@ -66,7 +77,7 @@ const FREE = /^(public domain|pd|cc0( 1\.0)?|cc by(-nc)?(-sa)? \d\.\d( [a-z]+)?)
  *   flowerColor and fruitColor where known).
  * @returns {{ extras: Map<string, { crownForm: string|null, habitat: object|null, facts: object[] }>, errors: string[], warnings: string[] }}
  */
-export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [], photoRows = [], knowRows = [], taxa }) {
+export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [], photoRows = [], knowRows = [], ecologyRows = [], taxa }) {
   const errors = [];
   const warnings = [];
   const ids = new Set(taxa.map((t) => t.id));
@@ -181,6 +192,45 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     }
   }
 
+  // Ecosystem connections: one summary (no heading), then the subheads in
+  // file order. A paragraph marked cultivars "no" is not lent; a summary
+  // marked "no" means none of it is.
+  const ecology = new Map();
+  ecologyRows.forEach((r, i) => {
+    const where = `ecology.csv row ${i + 2}`;
+    const id = trim(r.taxon_id);
+    if (!known('ecology.csv', i, id) || !sourced('ecology.csv', i, r)) return;
+    const heading = trim(r.heading);
+    const text = trim(r.text);
+    if (!text) return errors.push(`${where}: text is empty`);
+    const forCultivars = trim(r.cultivars);
+    if (forCultivars && !/^(yes|no)$/i.test(forCultivars)) return errors.push(`${where}: cultivars must be yes, no or blank, got "${forCultivars}"`);
+    if (!ecology.has(id)) ecology.set(id, { summary: null, sections: [] });
+    const e = ecology.get(id);
+    const notForCultivars = /^no$/i.test(forCultivars);
+    if (!heading) {
+      if (e.summary) return errors.push(`${where}: ${id} already has a summary (the row with no heading)`);
+      e.summary = text;
+      if (notForCultivars) e.notForCultivars = true;
+      return;
+    }
+    if (e.sections.some((x) => x.heading.toLowerCase() === heading.toLowerCase())) return errors.push(`${where}: ${id} already has a "${heading}" paragraph`);
+    if (e.sections.length >= ECOLOGY_HEADS) return errors.push(`${where}: ${id} already has ${ECOLOGY_HEADS} subheads`);
+    e.sections.push({ heading, text, ...(notForCultivars && { notForCultivars: true }) });
+  });
+  for (const [id, e] of ecology) {
+    if (!e.summary) { errors.push(`ecology.csv: ${id} has no summary (a row with no heading)`); ecology.delete(id); continue; }
+    const length = e.summary.length + e.sections.reduce((n, x) => n + x.text.length, 0);
+    const [min, max] = ECOLOGY_LENGTH;
+    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max})`);
+    if (e.sections.length < 3) warnings.push(`ecology.csv: ${id} has ${e.sections.length} subhead(s) (three or four wanted)`);
+  }
+  const ecologyFor = (own, species) => {
+    if (own) return { summary: own.summary, sections: own.sections };
+    if (!species || species.notForCultivars) return null;
+    return { summary: species.summary, sections: species.sections.filter((x) => !x.notForCultivars), inherited: true };
+  };
+
   // A cultivar's or variety's species: same genus and species, neither of its own.
   const speciesKey = (t) => `${t.genus}|${t.species}`;
   const speciesOf = new Map(taxa.filter((t) => t.species && !t.cultivar && !t.infra).map((t) => [speciesKey(t), t.id]));
@@ -210,6 +260,9 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
       // Not a tile marked cultivars "no": thorns on honeylocust, which its
       // planted cultivars lack.
       know: knowFor(knows.get(t.id), parent ? knows.get(parent) : undefined),
+      // Its own Ecosystem connections, or its species' (marked inherited),
+      // without the paragraphs marked not to hold for cultivars.
+      ecology: ecologyFor(ecology.get(t.id), parent ? ecology.get(parent) : undefined),
     });
   }
   // A taxon named only to genus ("Ulmus sp.") shows a leaf of each species or

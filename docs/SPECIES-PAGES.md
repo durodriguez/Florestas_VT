@@ -75,13 +75,19 @@ by species, most common first.
    dots it draws for *Small isolated stands*. (A *Not native to North
    America* note there was dropped in November 2026: the origin badge at the
    top of the page says as much.)
-6. **Characteristics**: the table every page had before, listing only what is
+6. **Ecosystem connections**, since 30 November 2026, set as *Where it grows
+   wild* is (prose under subheads, no map): a summary of the plant's main
+   connections, then three or four broad subheads, from `data/ecology.csv`.
+   A cultivar shows its species', and says so. Shown only where written; six
+   species so far. The method, the subhead list and the order of work are in
+   [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md).
+7. **Characteristics**: the table every page had before, listing only what is
    recorded. (It came after On campus until November 2026.)
-7. **On campus**: how many are mapped, by campus, its photos, newest first (a tap shows one whole), the
+8. **On campus**: how many are mapped, by campus, its photos, newest first (a tap shows one whole), the
    buttons to the map and Wikipedia, and a small campus map with each tree as
    a red dot linking to it on the map (`scripts/lib/campus-map.mjs`). Not a
    zoomable map: "Show them on the map" is the way to one.
-8. **Credits**, only for what a license requires: the European range map's
+9. **Credits**, only for what a license requires: the European range map's
    (*Map credit*, CC BY 4.0) and the photos' (*Photo credits*, numbered as
    marked). Until November 2026 a *Sources* line also cited the habitat, the
    added facts, Little's atlas (public domain) and the drawing; it was taken
@@ -243,7 +249,7 @@ around Ise Bay).
 
 ## Written by hand: crown forms, habitats, facts
 
-Three files beside `taxa.csv`, read by `scripts/lib/species-extras.mjs`
+Files beside `taxa.csv`, read by `scripts/lib/species-extras.mjs`
 (tested), which stops the build on a bad row:
 
 | File | Columns | Shown |
@@ -251,6 +257,7 @@ Three files beside `taxa.csv`, read by `scripts/lib/species-extras.mjs`
 | `data/crown-forms.csv` | taxon_id, crown_form | the drawing's shape |
 | `data/habitat.csv` | taxon_id, habitat, distribution, source, source_url | Where it grows wild, as *Habitat* and *Distribution*, with or without a range map |
 | `data/facts.csv` | taxon_id, fact, source, source_url, cultivars | Worth knowing, after the fun fact, in file order |
+| `data/ecology.csv` | taxon_id, heading, text, source, source_url, cultivars | Ecosystem connections: the row with no heading is the summary, then the subheads in file order ([ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md)) |
 
 A cultivar or variety without its own crown form or habitat takes its
 species', and the page says once that what follows is the species'. Its

@@ -7,7 +7,8 @@ const base = { id: 'x', sci: 'X y', common: 'X', family: 'Aceraceae', genus: 'X'
 const photo = { image: 'i' };
 const fact = { text: 't' };
 const know = (parts: string, extra = {}) => ({ label: parts, parts: parts.split('+'), text: 'note', ...extra });
-const full = { habitat: { text: 'h' }, crownForm: 'oval', facts: [fact, fact], photos: { bark: photo, leaves: photo, buds: photo, fruit: photo },
+const eco = { summary: 's', sections: [] };
+const full = { habitat: { text: 'h' }, ecology: eco, crownForm: 'oval', facts: [fact, fact], photos: { bark: photo, leaves: photo, buds: photo, fruit: photo },
   know: [know('bark'), know('leaves'), know('buds'), know('fruit')] };
 
 describe('species page completeness', () => {
@@ -15,7 +16,7 @@ describe('species page completeness', () => {
     expect(checklist(base, full).every((i) => i.state === 'done')).toBe(true);
     const bare = checklist({ ...base, fallColor: '' }, {});
     const missing = bare.filter((i) => i.state === 'missing').map((i) => i.item);
-    expect(missing).toEqual(['worth knowing (3)', 'growing details', 'where it grows wild', 'crown shape', 'know it by photos (4)', 'know it by notes']);
+    expect(missing).toEqual(['worth knowing (3)', 'growing details', 'where it grows wild', 'ecosystem connections', 'crown shape', 'know it by photos (4)', 'know it by notes']);
     expect(bare.find((i) => i.item === 'growing details')?.detail).toBe('fall color');
     expect(bare.find((i) => i.item === 'know it by notes')?.detail).toBe('no tiles yet');
   });
@@ -31,7 +32,7 @@ describe('species page completeness', () => {
   it('leaves out what does not apply: a fern\'s bark, flowers and fruit; fruit on a fruitless clone; a genus page\'s photos', () => {
     const fronds = { fronds: photo, fiddleheads: photo, spores: photo, underside: photo };
     const fern = checklist({ ...base, family: 'Dryopteridaceae', type: 'perennial', flowerColor: '', flowerMonths: [], fruitColor: '', fruitMonths: [], fallColor: '', bark: '', lifespan: '' },
-      { habitat: { text: 'h' }, facts: [fact, fact], photos: fronds, know: Object.keys(fronds).map((p) => know(p)) });
+      { habitat: { text: 'h' }, ecology: eco, facts: [fact, fact], photos: fronds, know: Object.keys(fronds).map((p) => know(p)) });
     expect(fern.every((i) => i.state === 'done')).toBe(true);
     expect(checklist({ ...base, lifespan: '' }, full).find((i) => i.item === 'growing details')?.detail).toBe('lifespan');
     expect(checklist({ ...base, species: '' }, { kin: [{}] }).map((i) => i.item)).toEqual(['description', 'fun fact', 'worth knowing (3)', '"Which one?" leaves']);
@@ -55,5 +56,13 @@ describe('species page completeness', () => {
     expect(worth({}, { facts: [fact] })).toMatchObject({ state: 'missing', detail: '2 of 3' });
     expect(worth({}, { facts: [fact, fact] })?.state).toBe('done');
     expect(worth({ cultivar: 'C' }, { speciesFacts: [fact, fact] })?.state).toBe('borrowed');
+  });
+
+  it('wants ecosystem connections, counting a cultivar\'s species\' as borrowed, and not on a genus page', () => {
+    const item = (t: object, e: object) => checklist({ ...base, ...t }, e).find((i) => i.item === 'ecosystem connections');
+    expect(item({}, { ...full, ecology: undefined })?.state).toBe('missing');
+    expect(item({}, full)?.state).toBe('done');
+    expect(item({ cultivar: 'C' }, { ...full, ecology: { ...eco, inherited: true } })?.state).toBe('borrowed');
+    expect(item({ species: '' }, { kin: [{}] })).toBeUndefined();
   });
 });

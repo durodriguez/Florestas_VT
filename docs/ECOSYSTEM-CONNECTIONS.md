@@ -1,0 +1,161 @@
+# Ecosystem connections: format, method and plan
+
+Started 28 November 2026; format settled with the owner on 30 November 2026,
+after three rounds of mock-ups. A section on every species page, between
+*Where it grows wild* and *Characteristics*, on what eats the plant, lives on
+it or in it, and what it does to the ground and the forest around it.
+Written in `data/ecology.csv`, read by `scripts/lib/species-extras.mjs` and
+shown by `scripts/lib/species-pages.mjs` (both tested).
+
+## The format
+
+Set as *Where it grows wild* is: plain prose under subheads, no map.
+
+- **A summary paragraph** first, three or four sentences (about 300
+  characters), naming the plant's main connections in plain words. Every
+  point in it is taken up under a subhead below. In `ecology.csv` it is the
+  row with no heading; a species has exactly one.
+- **Three or four subheads**, each with one paragraph (about 300 to 500
+  characters), ordered by what matters most for the species.
+- **1,500 to 2,000 characters in all.** The build warns outside that range
+  and with fewer than three subheads; it refuses a fifth subhead, a second
+  summary, a section with no summary, and a row without a source.
+- **Sentence case** for subheads, as every heading on the site.
+
+### Subheads
+
+Broad, from a short list. The owner turned down narrow, species-specific
+subheads (*Trouble for frogs*, *A native butterfly adapts*, *Honeydew, ants
+and forest honey*): those topics go under the broad one they belong to. Two
+can share a subhead when each would be short (*Insects, fungi and soil*).
+
+- Pollinators and insects
+- Wildlife food
+- Wildlife shelter
+- Wildlife habitat (an invasive's effect on the animals living in it)
+- Soil and nutrient cycling
+- Forest structure
+- Light and competition
+- Floodplains; Stream banks
+- Insects and fungi
+
+Add to the list only when a species needs a heading none of these fits, and
+note it here.
+
+## Rules for the text
+
+- **The default method** (CLAUDE.md): write from memory first, then check every
+  claim against several sources, revise, and cite what confirmed it. For
+  this section the best sources are the Forest Service's FEIS (its wildlife
+  value, palatability and cover sections) and *Silvics*, the *Biological
+  Flora* accounts, extension services, Tallamy's caterpillar counts, state
+  natural-heritage programs, the *European Atlas of Forest Tree Species*, and
+  the original studies. Sources go in the file, not on the page, as for
+  habitats and facts; `source` names them, `source_url` lists their addresses
+  separated by spaces.
+- **Not repetitive.** A section may take up a subject the page already
+  touches, from a further or different side, but never says the same thing
+  again (owner, 30 November 2026). Read the description, fun fact, *Worth
+  knowing*, *Know it by*, *Habitat* and the pests line first. Buckthorn's
+  *Worth knowing* covers its early leaves, its earthworm-feeding litter and
+  the crop diseases it carries; its section covers berries, nests, frogs,
+  streams and nitrogen instead.
+- **Say what a study found and where**: "in a Norwegian study", "near
+  Chicago", "in laboratory tests". Many connections rest on one or two
+  studies, and the reader should know.
+- **Counts as the source gives them**, saying what they count: Tallamy's
+  caterpillar figures are for a whole genus ("maples as a group, about 285").
+- **Plain words.** Partners by common name: rosy maple moth, wood thrush,
+  western chorus frog.
+
+### Native, introduced, invasive, cultivar
+
+- **Native species:** their connections in North America.
+- **Introduced species:** each paragraph starts with what the plant does in
+  North America, then widens to its home range, as far as each deserves; the
+  two need not be equal (owner, 30 November 2026). Norway spruce's *Wildlife
+  food* opens with red squirrels and red crossbills here, then goes to
+  Europe's crossbills, woodpeckers and wood ants. Where a tree does little
+  here, the summary says so plainly (ginkgo).
+- **Introduced to Vermont, native elsewhere in North America** (river birch,
+  Washington hawthorn, baldcypress, Douglas fir, northern catalpa and others
+  marked `introduced` in `taxa.csv`): written as a native species is, on its
+  connections where it grows wild, with a line on how it does planted
+  farther north where the sources say.
+- **Invasive species:** what it does to the places it invades, with a line on
+  its home range where that adds something (buckthorn's brimstone butterfly).
+- **Hybrids:** short sections, drawing on both parents and saying so.
+- **Cultivars and varieties:** their species' section, under "For *Acer
+  rubrum*, the species this was selected from". A paragraph marked
+  `cultivars` `no` is not lent (for one a seedless or double-flowered
+  selection does not bear out); a summary marked `no` means nothing is lent.
+  All six so far are marked `yes`. Ginkgo's two cultivars are male clones, so
+  its *Wildlife food* paragraph, on the female trees' seeds, is about the
+  species, as the note above it says.
+- **Genus pages** (named only to genus): none yet. The four with many trees on
+  campus would come first: crabapples, elms, serviceberries, ashes.
+
+## How a batch is done
+
+1. List the species' existing text: description, fun fact, facts, *Know it
+   by* notes, habitat, the pests line.
+2. Draft the claims from memory, in a scratch file, before reading anything.
+3. Check them against sources, one checker per species, run side by side;
+   ask each for a verdict per claim, the figures, the exact addresses, and
+   up to three connections the draft missed.
+4. Write the section from what survived, to the format above.
+5. `npm run data`: no ecology warnings. `npx vitest run`. Commit and push.
+
+Things the checks have taught so far:
+
+- **AI overviews are topic lists, not sources.** Of the owner's screenshots,
+  the ostrich fern "nectar production" is unsupported (the largest survey of
+  fern nectar glands, Suissa et al. 2024, does not include ostrich fern or
+  its family). Penn State Extension's page says it without a source.
+- **One good source can still be wrong.** Morton Arboretum gives flowering
+  dogwood's fruit as ripe July to August; *Silvics*, FEIS, NC State and Trees
+  and Shrubs Online give September to October. The *Know it by* note had
+  Morton's date; it was corrected on 30 November 2026.
+- **Citations drift.** A checker found that the paper the draft cited for
+  ginkgo's seed-eating mammals was a genetics study; the right one is Del
+  Tredici, Ling and Yang 1992.
+- Missouri Botanical Garden, Flora of North America, the Gymnosperm Database
+  and Native Plant Trust's plant finder refused or failed for cloud sessions
+  in this round. Biodiversity Heritage Library scans are readable through
+  archive.org's text copies.
+
+## Done
+
+| Species | Kind | Characters |
+| --- | --- | --- |
+| Red maple, *Acer rubrum* | native tree | 1,680 |
+| Flowering dogwood, *Cornus florida* | native understory tree | 1,578 |
+| Ostrich fern, *Matteuccia struthiopteris* | native fern | 1,576 |
+| Norway spruce, *Picea abies* | introduced tree, Europe | 1,668 |
+| Ginkgo, *Ginkgo biloba* | introduced tree, China | 1,666 |
+| Common buckthorn, *Rhamnus cathartica* | invasive shrub | 1,571 |
+
+Single-study points, to list with the single-source facts: the capercaillie
+roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
+Norwegian plots (ostrich fern), the raccoon dog latrines (ginkgo).
+
+## Order of work
+
+Most planted first within each group. The progress page counts the section
+(`ecosystem connections`), so what is left is listed there and in
+[SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
+
+1. **Native species, 86 left:** eastern white pine, northern red oak, swamp
+   white oak, sugar maple, pin oak, northern white cedar, white spruce,
+   American basswood, silver maple, American hornbeam, paper birch, American
+   sycamore, bur oak, American chestnut…
+2. **Invasive species, 13 left:** Norway maple, black locust, Callery pear,
+   Russian olive, white mulberry, then those not yet mapped on campus.
+3. **Introduced species, 190 left:** river birch, Freeman maple, Colorado blue
+   spruce, Austrian pine, littleleaf linden, Japanese zelkova, Washington
+   hawthorn, Japanese tree lilac… (mockernut hickory has no origin recorded in
+   `taxa.csv`; settle that first.)
+4. **Cultivars** (marking each species paragraph `yes` or `no` as it is
+   written) **and the four busiest genus pages.**
+
+At eight to ten species a batch, about 30 batches.

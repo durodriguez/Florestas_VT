@@ -87,7 +87,8 @@ const result = buildDataset({
   config,
 });
 
-// What species pages add by hand: crown forms, habitats, facts
+// What species pages add by hand: crown forms, habitats, facts, Know it by,
+// ecosystem connections
 // (species-extras.mjs). Checked with the rest, so a bad row stops the build.
 const extrasBuilt = speciesExtras({
   crownRows: readCsv('crown-forms.csv'),
@@ -95,6 +96,7 @@ const extrasBuilt = speciesExtras({
   factRows: readCsv('facts.csv'),
   photoRows: readCsv('part-photos.csv'),
   knowRows: existsSync(join(root, 'data', 'know-it-by.csv')) ? readCsv('know-it-by.csv') : [],
+  ecologyRows: existsSync(join(root, 'data', 'ecology.csv')) ? readCsv('ecology.csv') : [],
   taxa: result.dataset.taxa,
 });
 result.errors.push(...extrasBuilt.errors);
