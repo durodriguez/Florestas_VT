@@ -79,9 +79,14 @@ note it here.
   here, the summary says so plainly (ginkgo).
 - **Introduced to Vermont, native elsewhere in North America** (river birch,
   Washington hawthorn, baldcypress, Douglas fir, northern catalpa and others
-  marked `introduced` in `taxa.csv`): written as a native species is, on its
-  connections where it grows wild, with a line on how it does planted
-  farther north where the sources say.
+  marked `introduced` in `taxa.csv`, about 60 species): written as a native
+  species is, on its connections where it grows wild, since `introduced` is
+  measured from Vermont and the pages are meant for campuses anywhere,
+  including those inside its range (owner, 30 November 2026). A line on how
+  it does planted outside its range only where a source says. Where a
+  species is far outside its range here and the sources show a real
+  difference (likeliest for the western conifers, Colorado blue spruce and
+  Douglas fir), the summary says so plainly, as ginkgo's does.
 - **Invasive species:** what it does to the places it invades, with a line on
   its home range where that adds something (buckthorn's brimstone butterfly).
 - **Hybrids:** short sections, drawing on both parents and saying so.
