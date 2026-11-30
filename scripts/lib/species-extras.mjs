@@ -38,6 +38,11 @@
  *   Ecosystem connections, set as Where it grows wild is: a summary (the
  *   row with no heading), then three or four paragraphs under broad
  *   subheads, in file order (docs/ECOSYSTEM-CONNECTIONS.md).
+ * - data/ecology-photos.csv: taxon_id, heading, side, caption, title,
+ *   page_url, image_url, author, license, license_url, shows. Up to two
+ *   photos of what the section discusses, each floated left or right beside
+ *   the summary (heading blank) or one of its subheads, credited as Know it
+ *   by's photos are.
  *
  * Every habitat and fact needs a source: they are checkable claims, held to
  * the fun fact's rule (docs/DATA-MODEL.md). No DOM here.
@@ -70,6 +75,25 @@ export const ECOLOGY_LENGTH = [1500, 2000];
  * BY-NC-ND (no derivatives), nor all rights reserved.
  */
 const FREE = /^(public domain|pd|cc0( 1\.0)?|cc by(-nc)?(-sa)? \d\.\d( [a-z]+)?)$/i;
+const PHOTO_SOURCES = 'needs a Commons 500px thumbnail and its File: page, an iNaturalist medium photo and its observation page, or a Flickr 640px (_z) or 500px image and its photo page';
+/**
+ * Where a photo row's image comes from, by its two addresses, or null when
+ * they are not a pair the pages know how to show and credit: a Commons 500px
+ * thumbnail and its File: page; an iNaturalist research-grade observation's
+ * medium photo and the observation; or (since November 2026, for a photo the
+ * owner chose there) a 640px live.staticflickr.com image, linked back to its
+ * photo page as Flickr's terms ask.
+ */
+function photoSite(r) {
+  const image = trim(r.image_url);
+  const page = trim(r.page_url);
+  if (/^https:\/\/upload\.wikimedia\.org\/.+\/500px-[^/]+$/.test(image) && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(page)) return 'Wikimedia Commons';
+  if (/^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/\d+\/medium\.(jpe?g|png)$/i.test(image) && /^https:\/\/www\.inaturalist\.org\/observations\/\d+$/.test(page)) return 'iNaturalist';
+  if (/^https:\/\/live\.staticflickr\.com\/\d+\/\d+_[0-9a-f]+(_z)?\.jpg$/.test(image) && /^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/$/.test(page)) return 'Flickr';
+  return null;
+}
+/** Photos beside an Ecosystem connections section: one right, one left, as the owner chose (30 November 2026). */
+export const ECOLOGY_PHOTOS = 2;
 
 /**
  * @param {object} args  crownRows, habitatRows, factRows (parsed CSV rows),
@@ -77,7 +101,7 @@ const FREE = /^(public domain|pd|cc0( 1\.0)?|cc by(-nc)?(-sa)? \d\.\d( [a-z]+)?)
  *   flowerColor and fruitColor where known).
  * @returns {{ extras: Map<string, { crownForm: string|null, habitat: object|null, facts: object[] }>, errors: string[], warnings: string[] }}
  */
-export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [], photoRows = [], knowRows = [], ecologyRows = [], taxa }) {
+export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [], photoRows = [], knowRows = [], ecologyRows = [], ecologyPhotoRows = [], taxa }) {
   const errors = [];
   const warnings = [];
   const ids = new Set(taxa.map((t) => t.id));
@@ -132,13 +156,10 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     const part = trim(r.part);
     if (!known('part-photos.csv', i, id)) return;
     if (!PHOTO_PARTS.includes(part)) return errors.push(`${where}: part must be one of ${PHOTO_PARTS.join(', ')}, got "${part}"`);
-    const commons = /^https:\/\/upload\.wikimedia\.org\/.+\/500px-[^/]+$/.test(trim(r.image_url)) && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(trim(r.page_url));
-    const inat = /^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/\d+\/medium\.(jpe?g|png)$/i.test(trim(r.image_url)) && /^https:\/\/www\.inaturalist\.org\/observations\/\d+$/.test(trim(r.page_url));
-    // Flickr (since November 2026, for a photo the owner chose there): a
-    // 640px live.staticflickr.com image, linked back to its photo page as
-    // Flickr's terms ask.
-    const flickr = /^https:\/\/live\.staticflickr\.com\/\d+\/\d+_[0-9a-f]+(_z)?\.jpg$/.test(trim(r.image_url)) && /^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/$/.test(trim(r.page_url));
-    if (!commons && !inat && !flickr) return errors.push(`${where}: needs a Commons 500px thumbnail and its File: page, an iNaturalist medium photo and its observation page, or a Flickr 640px (_z) or 500px image and its photo page`);
+    const site = photoSite(r);
+    if (!site) return errors.push(`${where}: ${PHOTO_SOURCES}`);
+    const inat = site === 'iNaturalist';
+    const flickr = site === 'Flickr';
     if (!FREE.test(trim(r.license))) return errors.push(`${where}: license "${trim(r.license)}" is not one that allows reuse with credit`);
     if (!trim(r.author)) return errors.push(`${where}: author is empty; credit is a condition of the license`);
     // What the photo shows that agrees with taxa.csv's record of that part:
@@ -156,7 +177,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
       if (!t?.species || !(t.cultivar || t.infra)) return errors.push(`${where}: of_species is only for a cultivar or variety of a named species`);
     }
     photos.get(id)[part] = {
-      title: trim(r.title), page: trim(r.page_url), image: trim(r.image_url), site: inat ? 'iNaturalist' : flickr ? 'Flickr' : 'Wikimedia Commons',
+      title: trim(r.title), page: trim(r.page_url), image: trim(r.image_url), site,
       author: trim(r.author), license: trim(r.license), licenseUrl: trim(r.license_url),
       ...(ofSpecies && { inherited: true }),
     };
@@ -225,10 +246,38 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max})`);
     if (e.sections.length < 3) warnings.push(`ecology.csv: ${id} has ${e.sections.length} subhead(s) (three or four wanted)`);
   }
+  // Their photos: beside the summary (no heading) or a subhead the section
+  // has, left or right, up to ECOLOGY_PHOTOS a species, sourced and licensed
+  // as part photos are, each saying what it shows.
+  ecologyPhotoRows.forEach((r, i) => {
+    const where = `ecology-photos.csv row ${i + 2}`;
+    const id = trim(r.taxon_id);
+    if (!known('ecology-photos.csv', i, id)) return;
+    const e = ecology.get(id);
+    if (!e) return errors.push(`${where}: ${id} has no ecosystem connections in ecology.csv for it to sit beside`);
+    const heading = trim(r.heading);
+    if (heading && !e.sections.some((x) => x.heading === heading)) return errors.push(`${where}: ${id} has no "${heading}" subhead (blank puts it beside the summary)`);
+    const side = trim(r.side).toLowerCase();
+    if (!['left', 'right'].includes(side)) return errors.push(`${where}: side must be left or right, got "${trim(r.side)}"`);
+    const caption = trim(r.caption);
+    if (!caption) return errors.push(`${where}: caption is empty; name what the photo shows`);
+    if (caption.length > 40) warnings.push(`${where}: caption "${caption}" is long; just the name of what it shows`);
+    const site = photoSite(r);
+    if (!site) return errors.push(`${where}: ${PHOTO_SOURCES}`);
+    if (!FREE.test(trim(r.license))) return errors.push(`${where}: license "${trim(r.license)}" is not one that allows reuse with credit`);
+    if (!trim(r.author)) return errors.push(`${where}: author is empty; credit is a condition of the license`);
+    if (!trim(r.shows)) return errors.push(`${where}: shows is empty; say what the photo shows and how it was checked`);
+    e.photos ??= [];
+    if (e.photos.length >= ECOLOGY_PHOTOS) return errors.push(`${where}: ${id} already has ${ECOLOGY_PHOTOS} photos`);
+    e.photos.push({ heading, side, caption, title: trim(r.title), page: trim(r.page_url), image: trim(r.image_url), site, author: trim(r.author), license: trim(r.license), licenseUrl: trim(r.license_url) });
+  });
   const ecologyFor = (own, species) => {
-    if (own) return { summary: own.summary, sections: own.sections };
+    if (own) return { summary: own.summary, sections: own.sections, photos: own.photos ?? [] };
     if (!species || species.notForCultivars) return null;
-    return { summary: species.summary, sections: species.sections.filter((x) => !x.notForCultivars), inherited: true };
+    const sections = species.sections.filter((x) => !x.notForCultivars);
+    // A photo goes with its paragraph: not lent where the paragraph is not.
+    const photos = (species.photos ?? []).filter((p) => !p.heading || sections.some((x) => x.heading === p.heading));
+    return { summary: species.summary, sections, photos, inherited: true };
   };
 
   // A cultivar's or variety's species: same genus and species, neither of its own.

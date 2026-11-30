@@ -42,6 +42,40 @@ can share a subhead when each would be short (*Insects, fungi and soil*).
 Add to the list only when a species needs a heading none of these fits, and
 note it here.
 
+## Layout and photos
+
+Chosen by the owner on 30 November 2026, after comparing the old layout,
+two columns, and this one in a mock-up. On a laptop the section, like *Where
+it grows wild* without a map, runs the page's full width, wrapped round two
+photos of what it discusses: one floated right, beside the summary or an
+early subhead, and one left, lower down. On a phone each photo is a third of
+the text's width, still wrapped. A tap shows it full size, and each is
+credited as *Know it by*'s photos are: a numbered note on its caption,
+continuing from *Know it by*'s, and the credit in full under *Photo credits*
+at the end of the page.
+
+The photos are in `data/ecology-photos.csv`: taxon_id, heading (the subhead it
+sits beside; blank for the summary), side (left or right), caption, title,
+page_url, image_url, author, license, license_url, shows. The build refuses
+more than two a species, a subhead the section lacks, and a photo without a
+free license, an author, or a note of what it shows.
+
+- **What to show:** a partner the text names, not the tree itself (*Know it
+  by* has the tree): an animal, insect or fungus. Prefer variety: one food
+  web partner and one from lower in the section (the owner chose a
+  mycorrhiza micrograph for ginkgo over a second wildlife-food photo).
+- **Caption:** just the name of what it shows ("Rosy maple moth").
+- **Photo rules** as for part photos (SPECIES-PAGES.md, "Choosing a photo"):
+  clean and natural, no hands, people, labels, cars or other objects;
+  licenses that allow reuse with credit (not ND). Sources: a Commons 500px
+  thumbnail, an iNaturalist research-grade photo, or a Flickr 640px image.
+- **Check what it shows.** A Commons file named "Mycorhizae fungus" turned
+  out, by its own description, to show root hairs; a Flickr "yellow-bellied
+  sapsucker" showed a nest hole in an aspen and perhaps a red-naped
+  sapsucker. Read the description and look at the photo before using it.
+- Wikimedia rate-limits this project's scripts: search through Openverse
+  (`scripts/know-it-by-tools/ovcands.py`), which covers Flickr and Commons.
+
 ## Rules for the text
 
 - **The default method** (CLAUDE.md): write from memory first, then check every

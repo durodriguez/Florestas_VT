@@ -78,8 +78,10 @@ by species, most common first.
 6. **Ecosystem connections**, since 30 November 2026, set as *Where it grows
    wild* is (prose under subheads, no map): a summary of the plant's main
    connections, then three or four broad subheads, from `data/ecology.csv`.
-   A cultivar shows its species', and says so. Shown only where written; six
-   species so far. The method, the subhead list and the order of work are in
+   A cultivar shows its species', and says so. Shown only where written. On
+   a laptop it runs the full width, wrapped round two photos of what it
+   discusses (`data/ecology-photos.csv`), credited as Know it by's are; so
+   does Where it grows wild when it has no map. The method, the subhead list and the order of work are in
    [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md).
 7. **Characteristics**: the table every page had before, listing only what is
    recorded. (It came after On campus until November 2026.)
@@ -258,6 +260,7 @@ Files beside `taxa.csv`, read by `scripts/lib/species-extras.mjs`
 | `data/habitat.csv` | taxon_id, habitat, distribution, source, source_url | Where it grows wild, as *Habitat* and *Distribution*, with or without a range map |
 | `data/facts.csv` | taxon_id, fact, source, source_url, cultivars | Worth knowing, after the fun fact, in file order |
 | `data/ecology.csv` | taxon_id, heading, text, source, source_url, cultivars | Ecosystem connections: the row with no heading is the summary, then the subheads in file order ([ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md)) |
+| `data/ecology-photos.csv` | taxon_id, heading, side, caption, title, page_url, image_url, author, license, license_url, shows | Ecosystem connections' two photos, beside the summary or a subhead, left or right |
 
 A cultivar or variety without its own crown form or habitat takes its
 species', and the page says once that what follows is the species'. Its
