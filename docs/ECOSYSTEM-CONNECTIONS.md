@@ -37,10 +37,48 @@ can share a subhead when each would be short (*Insects, fungi and soil*).
 - Forest structure
 - Light and competition
 - Floodplains; Stream banks
-- Insects and fungi
+- Insects and fungi; Insects
+- Forest food web (added for northern red oak: acorns, mice, moths and ticks)
 
 Add to the list only when a species needs a heading none of these fits, and
 note it here.
+
+## Layout and photos
+
+Chosen by the owner on 30 November 2026, after comparing the old layout,
+two columns, and this one in a mock-up. On a laptop the section, like *Where
+it grows wild* without a map, runs the page's full width, wrapped round two
+photos of what it discusses: one floated right, beside the summary or an
+early subhead, and one left, lower down. On a phone each photo is a third of
+the text's width, still wrapped. A tap shows it full size, and each is
+credited as *Know it by*'s photos are: a numbered note on its caption,
+continuing from *Know it by*'s, and the credit in full under *Photo credits*
+at the end of the page.
+
+The photos are in `data/ecology-photos.csv`: taxon_id, heading (the subhead it
+sits beside; blank for the summary), side (left or right), caption, title,
+page_url, image_url, author, license, license_url, shows. The build refuses
+more than two a species, a subhead the section lacks, and a photo without a
+free license, an author, or a note of what it shows.
+
+- **What to show:** a partner the text names, not the tree itself (*Know it
+  by* has the tree): an animal, insect or fungus. Prefer variety: one food
+  web partner and one from lower in the section (the owner chose a
+  mycorrhiza micrograph for ginkgo over a second wildlife-food photo).
+- **Caption:** just the name of what it shows ("Rosy maple moth").
+- **Photo rules** as for part photos (SPECIES-PAGES.md, "Choosing a photo"):
+  clean and natural, no hands, people, labels, cars or other objects;
+  licenses that allow reuse with credit (not ND). Sources: a Commons 500px
+  thumbnail, an iNaturalist research-grade photo, or a Flickr 640px image.
+- **Check what it shows.** A Commons file named "Mycorhizae fungus" turned
+  out, by its own description, to show root hairs; a Flickr "yellow-bellied
+  sapsucker" showed a nest hole in an aspen and perhaps a red-naped
+  sapsucker. Read the description and look at the photo before using it.
+- **One photo is fine** where no honest second exists. Ostrich fern has only
+  the floodplain forest: its borer moth has never been formally named, and a
+  photo of another *Papaipema* would mislabel it.
+- Wikimedia rate-limits this project's scripts: search through Openverse
+  (`scripts/know-it-by-tools/ovcands.py`), which covers Flickr and Commons.
 
 ## Rules for the text
 
@@ -139,10 +177,19 @@ Things the checks have taught so far:
 | Norway spruce, *Picea abies* | introduced tree, Europe | 1,668 |
 | Ginkgo, *Ginkgo biloba* | introduced tree, China | 1,666 |
 | Common buckthorn, *Rhamnus cathartica* | invasive shrub | 1,571 |
+| Eastern white pine, *Pinus strobus* | native tree (batch 1) | 1,645 |
+| Northern red oak, *Quercus rubra* | native tree (batch 1) | 1,701 |
+| Swamp white oak, *Quercus bicolor* | native tree (batch 1) | 1,618 |
+| Sugar maple, *Acer saccharum* | native tree (batch 1) | 1,761 |
+| Pin oak, *Quercus palustris* | native tree (batch 1) | 1,540 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
-Norwegian plots (ostrich fern), the raccoon dog latrines (ginkgo).
+Norwegian plots (ostrich fern), the raccoon dog latrines (ginkgo); and from
+batch 1, the Virginia Tech blue jay count (pin oak), the Missouri flooding
+trial (swamp white oak), the 1927 double fungal sheaths (swamp white oak),
+the Harvard Forest pollination study and the Michigan chipmunk study (sugar
+maple).
 
 ## Order of work
 
@@ -150,10 +197,10 @@ Most planted first within each group. The progress page counts the section
 (`ecosystem connections`), so what is left is listed there and in
 [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
 
-1. **Native species, 86 left:** eastern white pine, northern red oak, swamp
-   white oak, sugar maple, pin oak, northern white cedar, white spruce,
-   American basswood, silver maple, American hornbeam, paper birch, American
-   sycamore, bur oak, American chestnut…
+1. **Native species, 81 left** (batch 1 done 30 November 2026: white pine,
+   red oak, swamp white oak, sugar maple, pin oak): northern white cedar,
+   white spruce, American basswood, silver maple, American hornbeam, paper
+   birch, American sycamore, bur oak, American chestnut…
 2. **Invasive species, 13 left:** Norway maple, black locust, Callery pear,
    Russian olive, white mulberry, then those not yet mapped on campus.
 3. **Introduced species, 190 left:** river birch, Freeman maple, Colorado blue

@@ -377,3 +377,31 @@ describe('Ecosystem connections', () => {
     expect(section(page(taxon(), { extras: { ecology: { summary: 'Ants & <aphids>', sections: [] } } }))).toContain('Ants &amp; &lt;aphids&gt;');
   });
 });
+
+describe('Ecosystem connections, with photos', () => {
+  const flickr = { site: 'Flickr', image: 'https://live.staticflickr.com/1/123_abc_z.jpg', page: 'https://www.flickr.com/photos/someone/123/', author: 'A. Person', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' };
+  const ecology = {
+    summary: 'Bees work its flowers.',
+    sections: [{ heading: 'Pollinators and insects', text: 'Mining bees visit.' }, { heading: 'Wildlife shelter', text: 'Owls roost.' }],
+    photos: [{ ...flickr, heading: 'Pollinators and insects', side: 'right', caption: 'Rosy maple moth' }, { ...flickr, heading: 'Wildlife shelter', side: 'left', caption: 'Barred owl' }],
+  };
+  const know = { bark: { site: 'Wikimedia Commons', image: 'https://upload.wikimedia.org/x/500px-a.jpg', page: 'https://commons.wikimedia.org/wiki/File:a.jpg', author: 'B', license: 'CC0' } };
+
+  it('floats each photo beside its paragraph, one right and one left, captioned with just its name', () => {
+    const html = page(taxon(), { extras: { ecology } });
+    const eco = html.slice(html.indexOf('<h2>Ecosystem connections</h2>'), html.indexOf('<h2>Characteristics</h2>'));
+    expect(eco).toMatch(/<figure class="eco-photo eco-photo--right">[\s\S]*?<figcaption>Rosy maple moth<sup class="fn">[\s\S]*?<\/figure><h3>Pollinators and insects<\/h3>/);
+    expect(eco).toMatch(/<figure class="eco-photo eco-photo--left">[\s\S]*?<\/figure><h3>Wildlife shelter<\/h3>/);
+    expect(eco).toContain('data-full="https://live.staticflickr.com/1/123_abc_b.jpg"');
+    expect(eco).toContain('data-credit="Rosy maple moth. Photo: A. Person, CC BY 2.0, Flickr"');
+  });
+
+  it('numbers its credits after Know it by\'s, lists them at the end, and can show them full size', () => {
+    const html = page(taxon(), { extras: { photos: know, ecology } });
+    const eco = html.slice(html.indexOf('<h2>Ecosystem connections</h2>'), html.indexOf('<h2>Characteristics</h2>'));
+    expect(eco).toContain('id="credit-ref-2"');
+    expect(eco).toContain('id="credit-ref-3"');
+    expect(html).toMatch(/<li id="credit-2">Rosy maple moth: <a href="https:\/\/www\.flickr\.com\/photos\/someone\/123\/"/);
+    expect(page(taxon(), { extras: { ecology } })).toContain("box.className = 'lightbox'");
+  });
+});

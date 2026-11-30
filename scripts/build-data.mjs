@@ -97,6 +97,7 @@ const extrasBuilt = speciesExtras({
   photoRows: readCsv('part-photos.csv'),
   knowRows: existsSync(join(root, 'data', 'know-it-by.csv')) ? readCsv('know-it-by.csv') : [],
   ecologyRows: existsSync(join(root, 'data', 'ecology.csv')) ? readCsv('ecology.csv') : [],
+  ecologyPhotoRows: existsSync(join(root, 'data', 'ecology-photos.csv')) ? readCsv('ecology-photos.csv') : [],
   taxa: result.dataset.taxa,
 });
 result.errors.push(...extrasBuilt.errors);

@@ -184,11 +184,17 @@ function leafCaption(t) {
   return parts.filter(Boolean).join(' ');
 }
 
-/** One photo of a tile, a button that shows it full size. */
-function partShot(t, label, p, credits, creditWhat) {
+/** A photo's larger copy and the widths of both, by where it comes from. */
+function photoSizes(p) {
   const big = p.site === 'iNaturalist' ? p.image.replace('/medium.', '/large.')
     : p.site === 'Flickr' ? p.image.replace(/_z\.jpg$/, '_b.jpg') : p.image.replace('/500px-', '/960px-');
   const [smallW, bigW] = p.site === 'iNaturalist' ? [500, 1024] : p.site === 'Flickr' ? (/_z\.jpg$/.test(p.image) ? [640, 1024] : [500, 500]) : [500, 960];
+  return { big, smallW, bigW };
+}
+
+/** One photo of a tile, a button that shows it full size. */
+function partShot(t, label, p, credits, creditWhat) {
+  const { big, smallW, bigW } = photoSizes(p);
   return {
     mark: footnote(credits, esc(creditWhat), p),
     html: `<button type="button" class="shot-open" aria-label="Show the photo of the ${esc(label.toLowerCase())} full size" data-full="${esc(big)}" data-credit="${esc(`${label}. Photo: ${p.author}, ${p.license}, ${p.site}`)}">
@@ -432,14 +438,25 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // set as Where it grows wild is, prose under subheads without the map. A
   // summary of the plant's main connections, then three or four broad
   // subheads, from ecology.csv. A cultivar's are its species', said once.
+  // Since 30 November 2026 it runs the page's full width on a laptop, wrapped
+  // round up to two photos of what it discusses (ecology-photos.csv), floated
+  // beside the summary or a subhead, a third of the text's width on a phone.
+  // Built where the page reaches it, so the photos' credit numbers follow
+  // Know it by's.
   const ecology = extras?.ecology;
-  const ecologySection = ecology
+  const ecoPhotos = (heading) => (ecology.photos ?? []).filter((p) => p.heading === heading).map((p) => {
+    const { big, smallW, bigW } = photoSizes(p);
+    return `<figure class="eco-photo eco-photo--${p.side}"><button type="button" class="shot-open" aria-label="Show the photo of the ${esc(p.caption.toLowerCase())} full size" data-full="${esc(big)}" data-credit="${esc(`${p.caption}. Photo: ${p.author}, ${p.license}, ${p.site}`)}">
+        <img src="${esc(p.image)}" srcset="${esc(p.image)} ${smallW}w, ${esc(big)} ${bigW}w" sizes="(max-width: 34rem) 33vw, 16rem" alt="${esc(p.caption)}" loading="lazy">
+      </button><figcaption>${esc(p.caption)}${footnote(credits, esc(p.caption), p)}</figcaption></figure>`;
+  }).join('');
+  const ecologySection = () => ecology
     ? `<h2>Ecosystem connections</h2>
   ${ecology.inherited ? `<p class="note of-species">For <i>${esc(`${t.genus} ${t.species}`)}</i>, the species this was selected from.</p>` : ''}
   <section class="wild wild--text eco">
     <div>
-      <p>${esc(ecology.summary)}</p>
-      ${ecology.sections.map((x) => `<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
+      ${ecoPhotos('')}<p>${esc(ecology.summary)}</p>
+      ${ecology.sections.map((x) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
     </div>
   </section>`
     : '';
@@ -512,7 +529,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
 
   ${rangeSection}
 
-  ${ecologySection}
+  ${ecologySection()}
 
   <h2>Characteristics</h2>
   <dl class="facts">${characteristics}</dl>
@@ -530,7 +547,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   ${mapCredit || credits.length ? `<div class="sources">${mapCredit}${photoCredits(credits)}</div>` : ''}
   <p class="foot">Something look wrong? Email
     <a href="mailto:${esc(config.contactEmail)}?subject=${encodeURIComponent(`${config.siteName} species ${t.id}`)}">${esc(config.contactEmail)}</a>.</p>
-</main>${photos.length || extras?.photos ? `\n<script>${LIGHTBOX_JS}</script>` : ''}`;
+</main>${photos.length || extras?.photos || extras?.ecology?.photos?.length ? `\n<script>${LIGHTBOX_JS}</script>` : ''}`;
 
   return shell({
     title: `${t.common} (${t.sci}) — ${config.siteName}`,
@@ -920,6 +937,25 @@ figure { margin: 0; }
 .wild h3 { margin: 0 0 .25rem; font-size: .95rem; }
 .wild p + h3 { margin-top: 1rem; }
 .wild--text { grid-template-columns: minmax(0, 40rem); }
+/* On a laptop, Where it grows wild without a map and Ecosystem connections
+   run the page's full width (owner, 30 November 2026), the latter wrapped
+   round its photos, one right and one left, credited as Know it by's are. */
+@media (min-width: 48rem) { .wild.wild--text { grid-template-columns: minmax(0, 1fr); } }
+.eco > div::after { content: ""; display: block; clear: both; }
+.eco-photo { width: 16rem; margin: .35rem 0 .9rem; }
+.eco-photo--right { float: right; margin-left: 1.6rem; }
+.eco-photo--left { float: left; margin-right: 1.6rem; }
+.eco-photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.eco-photo .shot-open { border-radius: 10px; }
+.eco-photo figcaption { line-height: 1.4; }
+/* A phone: a third of the text's width, still wrapped. */
+@media (max-width: 34rem) {
+  .eco-photo { width: 33%; margin-top: .3rem; margin-bottom: .6rem; }
+  .eco-photo--right { margin-left: .8rem; }
+  .eco-photo--left { margin-right: .8rem; }
+  .eco-photo img, .eco-photo .shot-open { border-radius: 6px; }
+  .eco-photo figcaption { font-size: .7rem; margin-top: .2rem; }
+}
 .of-species { margin: -.3rem 0 .8rem; }
 .range-map, .campus-map { position: relative; }
 .range-map img, .campus-map img { display: block; width: 100%; height: auto; }

@@ -202,6 +202,34 @@ describe('what species pages add by hand', () => {
       expect(extras.get('gleditsia-triacanthos').ecology).toBeNull();
     });
 
+    const photo = (over: Record<string, string> = {}) => ({
+      taxon_id: 'gleditsia-triacanthos', heading: 'Wildlife food', side: 'right', caption: 'Rosy maple moth', title: 'Moth',
+      page_url: 'https://www.flickr.com/photos/someone/123/', image_url: 'https://live.staticflickr.com/1/123_abc_z.jpg',
+      author: 'A. Person', license: 'CC BY 2.0', license_url: 'https://creativecommons.org/licenses/by/2.0/', shows: 'The moth, as titled.', ...over,
+    });
+    const withPhotos = (ecologyPhotoRows: object[], ecologyRows: object[] = good) => speciesExtras({ crownRows: [], habitatRows: [], factRows: [], ecologyRows, ecologyPhotoRows, taxa });
+
+    it('places photos beside the summary or a subhead, and lends them with their paragraphs', () => {
+      const { extras, errors } = withPhotos([photo(), photo({ heading: '', side: 'left', caption: 'Seeds' })]);
+      expect(errors).toEqual([]);
+      const e = extras.get('gleditsia-triacanthos').ecology;
+      expect(e.photos.map((p: { heading: string; side: string; site: string }) => [p.heading, p.side, p.site])).toEqual([['Wildlife food', 'right', 'Flickr'], ['', 'left', 'Flickr']]);
+      expect(extras.get('gleditsia-triacanthos-inermis-skyline').ecology.photos).toHaveLength(2);
+      // A photo beside a paragraph not lent to cultivars is not lent either.
+      const notLent = withPhotos([photo()], [...good.slice(0, 3), row('Wildlife food', para(400), { cultivars: 'no' }), row('Forest structure', para(400))].filter((r, i) => i !== 0));
+      expect(notLent.extras.get('gleditsia-triacanthos-inermis-skyline').ecology.photos).toEqual([]);
+    });
+
+    it('refuses a photo beside a subhead the section lacks, a third photo, a bad side, an unknown source or license, and one without saying what it shows', () => {
+      expect(withPhotos([photo({ heading: 'Roosts' })]).errors[0]).toMatch(/no "Roosts" subhead/);
+      expect(withPhotos([photo(), photo(), photo()]).errors[0]).toMatch(/already has 2 photos/);
+      expect(withPhotos([photo({ side: 'middle' })]).errors[0]).toMatch(/side must be left or right/);
+      expect(withPhotos([photo({ image_url: 'https://example.org/moth.jpg' })]).errors[0]).toMatch(/Commons 500px thumbnail/);
+      expect(withPhotos([photo({ license: 'CC BY-ND 2.0' })]).errors[0]).toMatch(/not one that allows reuse/);
+      expect(withPhotos([photo({ shows: '' })]).errors[0]).toMatch(/shows is empty/);
+      expect(withPhotos([photo()], []).errors[0]).toMatch(/has no ecosystem connections/);
+    });
+
     it('warns when a section is outside 1,500 to 2,000 characters or has fewer than three subheads', () => {
       expect(read(good.slice(0, 3)).warnings.join(' ')).toMatch(/1200 characters/);
       expect(read(good.slice(0, 3)).warnings.join(' ')).toMatch(/2 subhead/);

@@ -11,7 +11,7 @@ from and count as filled. The same list, with links, is on the site at
 
 | Group | Pages | Complete | Items filled |
 | --- | --- | --- | --- |
-| On campus: species | 102 | 5 | 89% |
+| On campus: species | 102 | 10 | 90% |
 | On campus: hybrids | 3 | 0 | 80% |
 | On campus: cultivars and forms | 11 | 0 | 82% |
 | On campus: named only to genus | 13 | 13 | 100% |
@@ -19,11 +19,11 @@ from and count as filled. The same list, with links, is on the site at
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 4 | 81% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 32 | 85% |
+| **All** | 418 | 37 | 86% |
 
 ## Most often missing
 
-- ecosystem connections: 383 pages
+- ecosystem connections: 378 pages
 - know it by photos (4): 93 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -50,16 +50,11 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Japanese pieris** (`pieris-japonica`, 1 on campus): ecosystem connections
 - [ ] **Pagoda dogwood** (`cornus-alternifolia`, 1 on campus): ecosystem connections
 - [ ] **Spicebush** (`lindera-benzoin`, 1 on campus): ecosystem connections
-- [ ] **Eastern white pine** (`pinus-strobus`, 183 on campus): ecosystem connections
 - [ ] **Thornless honeylocust** (`gleditsia-triacanthos-inermis`, 139 on campus): ecosystem connections
-- [ ] **Northern red oak** (`quercus-rubra`, 112 on campus): ecosystem connections
 - [ ] **River birch** (`betula-nigra`, 98 on campus): ecosystem connections
-- [ ] **Swamp white oak** (`quercus-bicolor`, 71 on campus): ecosystem connections
 - [ ] **Norway maple** (`acer-platanoides`, 69 on campus): ecosystem connections
 - [ ] **Colorado blue spruce** (`picea-pungens`, 54 on campus): ecosystem connections
 - [ ] **Austrian pine** (`pinus-nigra`, 51 on campus): ecosystem connections
-- [ ] **Sugar maple** (`acer-saccharum`, 50 on campus): ecosystem connections
-- [ ] **Pin oak** (`quercus-palustris`, 49 on campus): ecosystem connections
 - [ ] **Northern white cedar** (`thuja-occidentalis`, 46 on campus): ecosystem connections
 - [ ] **White spruce** (`picea-glauca`, 42 on campus): ecosystem connections
 - [ ] **Littleleaf linden** (`tilia-cordata`, 39 on campus): ecosystem connections
