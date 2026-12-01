@@ -167,8 +167,9 @@ Things the checks have taught so far:
 - **Existing page text can be wrong too.** Bur oak's Worth knowing fact
   lists blue jays among the animals that eat its acorns; FEIS calls birds
   unlikely dispersers of acorns that big, and an Iowa study found jays
-  avoided them. Its section leaves jays out; the fact is the owner's to
-  revisit (raised 1 December 2026). The chestnut casebearer, a moth long
+  avoided them. Its section leaves jays out, and on the owner's word
+  (1 December 2026) the fact now says mice, which Silvics names, citing
+  Silvics, FEIS and a Forest Service masting study instead of Wikipedia. The chestnut casebearer, a moth long
   listed as extinct, was found again in Massachusetts in 2020.
 - **Run `npm run build`, not only the tests, before merging.** It type-checks
   the tests too; an unused variable in one stopped the site deploying for
