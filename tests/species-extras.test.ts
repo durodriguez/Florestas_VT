@@ -216,7 +216,7 @@ describe('what species pages add by hand', () => {
       expect(e.photos.map((p: { heading: string; side: string; site: string }) => [p.heading, p.side, p.site])).toEqual([['Wildlife food', 'right', 'Flickr'], ['', 'left', 'Flickr']]);
       expect(extras.get('gleditsia-triacanthos-inermis-skyline').ecology.photos).toHaveLength(2);
       // A photo beside a paragraph not lent to cultivars is not lent either.
-      const notLent = withPhotos([photo()], [...good.slice(0, 3), row('Wildlife food', para(400), { cultivars: 'no' }), row('Forest structure', para(400))].filter((r, i) => i !== 0));
+      const notLent = withPhotos([photo()], [...good.slice(0, 3), row('Wildlife food', para(400), { cultivars: 'no' }), row('Forest structure', para(400))].filter((_r, i) => i !== 0));
       expect(notLent.extras.get('gleditsia-triacanthos-inermis-skyline').ecology.photos).toEqual([]);
     });
 
