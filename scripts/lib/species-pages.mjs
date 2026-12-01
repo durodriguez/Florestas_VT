@@ -96,6 +96,7 @@ export function shell({ title, description, base, body, depth = 0, root = null, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="icon" type="image/png" href="${mark}">
 <link rel="stylesheet" href="${css}">
 ${search ? `<script src="${up}search.js?v=${assetVersion()}" defer></script>\n` : ''}</head>
 <body>

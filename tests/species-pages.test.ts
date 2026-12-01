@@ -33,6 +33,10 @@ const page = (t = taxon(), over: Record<string, unknown> = {}) =>
   renderSpeciesPage(t, { photos: [], areas: [], base: '/', config, ...over });
 
 describe('renderSpeciesPage', () => {
+  it('shows the UVM mark as the tab icon, reached from one directory down', () => {
+    expect(page()).toContain('<link rel="icon" type="image/png" href="../../uvm-mark.png">');
+  });
+
   it('reaches the stylesheet from one directory down', () => {
     // The page is written to species/<id>/index.html and the stylesheet to
     // species/species.css, so exactly one ../ stands between them. Two 404s.
