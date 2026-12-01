@@ -440,7 +440,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // subheads, from ecology.csv. A cultivar's are its species', said once.
   // Since 30 November 2026 it runs the page's full width on a laptop, wrapped
   // round up to two photos of what it discusses (ecology-photos.csv), floated
-  // beside the summary or a subhead, a third of the text's width on a phone.
+  // beside the summary or a subhead's paragraph, level with its first line
+  // (owner, 1 December 2026; until then level with the subhead), a third of the text's width on a phone.
   // Built where the page reaches it, so the photos' credit numbers follow
   // Know it by's.
   const ecology = extras?.ecology;
@@ -456,7 +457,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   <section class="wild wild--text eco">
     <div>
       ${ecoPhotos('')}<p>${esc(ecology.summary)}</p>
-      ${ecology.sections.map((x) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
+      ${ecology.sections.map((x) => `<h3>${esc(x.heading)}</h3>${ecoPhotos(x.heading)}<p>${esc(x.text)}</p>`).join('\n      ')}
     </div>
   </section>`
     : '';
