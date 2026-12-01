@@ -112,6 +112,7 @@ for (const plant of plants) {
 
 const sheet = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="../uvm-mark.png">
 <title>${esc(config.shortName)} — plant labels</title>
 <style>
   @page { size: letter; margin: 0.4in; }
