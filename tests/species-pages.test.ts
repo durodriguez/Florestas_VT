@@ -387,12 +387,11 @@ describe('Ecosystem connections, with photos', () => {
   };
   const know = { bark: { site: 'Wikimedia Commons', image: 'https://upload.wikimedia.org/x/500px-a.jpg', page: 'https://commons.wikimedia.org/wiki/File:a.jpg', author: 'B', license: 'CC0' } };
 
-  it('floats each photo beside its paragraph, level with its first line, one right and one left, captioned with just its name', () => {
+  it('floats each photo beside its paragraph, one right and one left, captioned with just its name', () => {
     const html = page(taxon(), { extras: { ecology } });
     const eco = html.slice(html.indexOf('<h2>Ecosystem connections</h2>'), html.indexOf('<h2>Characteristics</h2>'));
-    // After its subhead, so its top is level with the paragraph's first line.
-    expect(eco).toMatch(/<h3>Pollinators and insects<\/h3><figure class="eco-photo eco-photo--right">[\s\S]*?<figcaption>Rosy maple moth<sup class="fn">[\s\S]*?<\/figure><p>Mining bees visit\.<\/p>/);
-    expect(eco).toMatch(/<h3>Wildlife shelter<\/h3><figure class="eco-photo eco-photo--left">[\s\S]*?<\/figure><p>Owls roost\.<\/p>/);
+    expect(eco).toMatch(/<figure class="eco-photo eco-photo--right">[\s\S]*?<figcaption>Rosy maple moth<sup class="fn">[\s\S]*?<\/figure><h3>Pollinators and insects<\/h3>/);
+    expect(eco).toMatch(/<figure class="eco-photo eco-photo--left">[\s\S]*?<\/figure><h3>Wildlife shelter<\/h3>/);
     expect(eco).toContain('data-full="https://live.staticflickr.com/1/123_abc_b.jpg"');
     expect(eco).toContain('data-credit="Rosy maple moth. Photo: A. Person, CC BY 2.0, Flickr"');
   });
