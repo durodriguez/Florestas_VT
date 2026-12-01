@@ -40,6 +40,7 @@ can share a subhead when each would be short (*Insects, fungi and soil*).
 - Insects and fungi; Insects
 - Forest food web (added for northern red oak: acorns, mice, moths and ticks)
 - Wildlife food and shelter; Winter food and shelter (white spruce); Browse (American hornbeam)
+- Streams (sycamore, chestnut, hemlock); Soil and fungi (hemlock)
 
 Add to the list only when a species needs a heading none of these fits, and
 note it here.
@@ -163,6 +164,15 @@ Things the checks have taught so far:
 - **Citations drift.** A checker found that the paper the draft cited for
   ginkgo's seed-eating mammals was a genetics study; the right one is Del
   Tredici, Ling and Yang 1992.
+- **Existing page text can be wrong too.** Bur oak's Worth knowing fact
+  lists blue jays among the animals that eat its acorns; FEIS calls birds
+  unlikely dispersers of acorns that big, and an Iowa study found jays
+  avoided them. Its section leaves jays out; the fact is the owner's to
+  revisit (raised 1 December 2026). The chestnut casebearer, a moth long
+  listed as extinct, was found again in Massachusetts in 2020.
+- **Run `npm run build`, not only the tests, before merging.** It type-checks
+  the tests too; an unused variable in one stopped the site deploying for
+  two merges (fixed 1 December 2026, PR #317).
 - Missouri Botanical Garden, Flora of North America, the Gymnosperm Database
   and Native Plant Trust's plant finder refused or failed for cloud sessions
   in this round. Biodiversity Heritage Library scans are readable through
@@ -188,6 +198,11 @@ Things the checks have taught so far:
 | American basswood, *Tilia americana* | native tree (batch 2) | 1,768 |
 | Silver maple, *Acer saccharinum* | native tree (batch 2) | 1,509 |
 | American hornbeam, *Carpinus caroliniana* | native tree (batch 2) | 1,544 |
+| Paper birch, *Betula papyrifera* | native tree (batch 3) | 1,533 |
+| American sycamore, *Platanus occidentalis* | native tree (batch 3) | 1,534 |
+| Bur oak, *Quercus macrocarpa* | native tree (batch 3) | 1,592 |
+| American chestnut, *Castanea dentata* | native tree (batch 3) | 1,641 |
+| Eastern hemlock, *Tsuga canadensis* | native tree (batch 3) | 1,736 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -198,7 +213,12 @@ the Harvard Forest pollination study and the Michigan chipmunk study (sugar
 maple); and from batch 2, the Yukon grouse feeding trees and squirrel
 litters (white spruce), the Ontario vole girdling and Wisconsin seed count
 (basswood), the Ohio beaver study (silver maple), the Cheoah River beaver
-study and Rhode Island fire record (hornbeam).
+study and Rhode Island fire record (hornbeam); and from batch 3, the
+Kellogg hummingbird study (paper birch), the Delaware Water Gap trout and
+Connecticut bird studies (hemlock), the Coweeta mast study, the Virginia
+caddisfly study and the New York pollinator study (chestnut), the Chicago
+and Kansas caching studies and the Minnesota seedling-fungi study (bur
+oak).
 
 ## Order of work
 
@@ -206,10 +226,12 @@ Most planted first within each group. The progress page counts the section
 (`ecosystem connections`), so what is left is listed there and in
 [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
 
-1. **Native species, 76 left** (batch 1 done 30 November 2026: white pine,
+1. **Native species, 71 left** (batch 1 done 30 November 2026: white pine,
    red oak, swamp white oak, sugar maple, pin oak; batch 2: northern white
-   cedar, white spruce, basswood, silver maple, hornbeam): paper birch,
-   American sycamore, bur oak, American chestnut…
+   cedar, white spruce, basswood, silver maple, hornbeam; batch 3, 1 December:
+   paper birch, sycamore, bur oak, American chestnut, eastern hemlock): black
+   walnut, tuliptree, white oak, American beech, hophornbeam, bigtooth aspen,
+   gray birch…
 2. **Invasive species, 13 left:** Norway maple, black locust, Callery pear,
    Russian olive, white mulberry, then those not yet mapped on campus.
 3. **Introduced species, 190 left:** river birch, Freeman maple, Colorado blue
