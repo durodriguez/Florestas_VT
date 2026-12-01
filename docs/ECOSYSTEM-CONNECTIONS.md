@@ -39,6 +39,7 @@ can share a subhead when each would be short (*Insects, fungi and soil*).
 - Floodplains; Stream banks
 - Insects and fungi; Insects
 - Forest food web (added for northern red oak: acorns, mice, moths and ticks)
+- Wildlife food and shelter; Winter food and shelter (white spruce); Browse (American hornbeam)
 
 Add to the list only when a species needs a heading none of these fits, and
 note it here.
@@ -182,6 +183,11 @@ Things the checks have taught so far:
 | Swamp white oak, *Quercus bicolor* | native tree (batch 1) | 1,618 |
 | Sugar maple, *Acer saccharum* | native tree (batch 1) | 1,761 |
 | Pin oak, *Quercus palustris* | native tree (batch 1) | 1,540 |
+| Northern white cedar, *Thuja occidentalis* | native tree (batch 2) | 1,706 |
+| White spruce, *Picea glauca* | native tree (batch 2) | 1,573 |
+| American basswood, *Tilia americana* | native tree (batch 2) | 1,768 |
+| Silver maple, *Acer saccharinum* | native tree (batch 2) | 1,509 |
+| American hornbeam, *Carpinus caroliniana* | native tree (batch 2) | 1,544 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -189,7 +195,10 @@ Norwegian plots (ostrich fern), the raccoon dog latrines (ginkgo); and from
 batch 1, the Virginia Tech blue jay count (pin oak), the Missouri flooding
 trial (swamp white oak), the 1927 double fungal sheaths (swamp white oak),
 the Harvard Forest pollination study and the Michigan chipmunk study (sugar
-maple).
+maple); and from batch 2, the Yukon grouse feeding trees and squirrel
+litters (white spruce), the Ontario vole girdling and Wisconsin seed count
+(basswood), the Ohio beaver study (silver maple), the Cheoah River beaver
+study and Rhode Island fire record (hornbeam).
 
 ## Order of work
 
@@ -197,10 +206,10 @@ Most planted first within each group. The progress page counts the section
 (`ecosystem connections`), so what is left is listed there and in
 [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
 
-1. **Native species, 81 left** (batch 1 done 30 November 2026: white pine,
-   red oak, swamp white oak, sugar maple, pin oak): northern white cedar,
-   white spruce, American basswood, silver maple, American hornbeam, paper
-   birch, American sycamore, bur oak, American chestnut…
+1. **Native species, 76 left** (batch 1 done 30 November 2026: white pine,
+   red oak, swamp white oak, sugar maple, pin oak; batch 2: northern white
+   cedar, white spruce, basswood, silver maple, hornbeam): paper birch,
+   American sycamore, bur oak, American chestnut…
 2. **Invasive species, 13 left:** Norway maple, black locust, Callery pear,
    Russian olive, white mulberry, then those not yet mapped on campus.
 3. **Introduced species, 190 left:** river birch, Freeman maple, Colorado blue

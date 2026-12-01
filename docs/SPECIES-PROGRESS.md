@@ -11,19 +11,19 @@ from and count as filled. The same list, with links, is on the site at
 
 | Group | Pages | Complete | Items filled |
 | --- | --- | --- | --- |
-| On campus: species | 102 | 10 | 90% |
+| On campus: species | 102 | 15 | 90% |
 | On campus: hybrids | 3 | 0 | 80% |
 | On campus: cultivars and forms | 11 | 0 | 82% |
 | On campus: named only to genus | 13 | 13 | 100% |
 | Not yet mapped: species | 176 | 0 | 86% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
-| Not yet mapped: cultivars and forms | 87 | 4 | 81% |
+| Not yet mapped: cultivars and forms | 87 | 7 | 81% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 37 | 86% |
+| **All** | 418 | 45 | 86% |
 
 ## Most often missing
 
-- ecosystem connections: 378 pages
+- ecosystem connections: 370 pages
 - know it by photos (4): 93 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -55,13 +55,8 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Norway maple** (`acer-platanoides`, 69 on campus): ecosystem connections
 - [ ] **Colorado blue spruce** (`picea-pungens`, 54 on campus): ecosystem connections
 - [ ] **Austrian pine** (`pinus-nigra`, 51 on campus): ecosystem connections
-- [ ] **Northern white cedar** (`thuja-occidentalis`, 46 on campus): ecosystem connections
-- [ ] **White spruce** (`picea-glauca`, 42 on campus): ecosystem connections
 - [ ] **Littleleaf linden** (`tilia-cordata`, 39 on campus): ecosystem connections
 - [ ] **Japanese zelkova** (`zelkova-serrata`, 34 on campus): ecosystem connections
-- [ ] **American basswood** (`tilia-americana`, 27 on campus): ecosystem connections
-- [ ] **Silver maple** (`acer-saccharinum`, 26 on campus): ecosystem connections
-- [ ] **American hornbeam** (`carpinus-caroliniana`, 23 on campus): ecosystem connections
 - [ ] **Paper birch** (`betula-papyrifera`, 23 on campus): ecosystem connections
 - [ ] **Washington hawthorn** (`crataegus-phaenopyrum`, 22 on campus): ecosystem connections
 - [ ] **Japanese tree lilac** (`syringa-reticulata`, 19 on campus): ecosystem connections
@@ -306,7 +301,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Chinkapin oak** (`quercus-muehlenbergii`): ecosystem connections
 - [ ] **Coast redwood** (`sequoia-sempervirens`): ecosystem connections
 - [ ] **Cockspur hawthorn** (`crataegus-crus-galli`): ecosystem connections
-- [ ] **Columnar American basswood** (`tilia-americana-fastigiata`): ecosystem connections
 - [ ] **Columnar European beech** (`fagus-sylvatica-fastigiata`): ecosystem connections
 - [ ] **Columnar Japanese zelkova** (`zelkova-serrata-musashino`): ecosystem connections
 - [ ] **Columnar Norway maple** (`acer-platanoides-columnare`): ecosystem connections
@@ -317,12 +311,10 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Common pear** (`pyrus-communis`): ecosystem connections
 - [ ] **Contorted hazelnut** (`corylus-avellana`): ecosystem connections
 - [ ] **Cucumbertree magnolia** (`magnolia-acuminata`): ecosystem connections
-- [ ] **Cutleaf silver maple** (`acer-saccharinum-skinneri`): ecosystem connections
 - [ ] **Devil's walkingstick** (`aralia-spinosa`): ecosystem connections
 - [ ] **Downy serviceberry** (`amelanchier-arborea`): ecosystem connections
 - [ ] **Eastern cottonwood** (`populus-deltoides`): ecosystem connections
 - [ ] **Eastern redcedar** (`juniperus-virginiana`): ecosystem connections
-- [ ] **Emerald Green arborvitae** (`thuja-occidentalis-smaragd`): ecosystem connections
 - [ ] **English walnut** (`juglans-regia`): ecosystem connections
 - [ ] **English yew** (`taxus-baccata`): ecosystem connections
 - [ ] **European ash** (`fraxinus-excelsior`): ecosystem connections
