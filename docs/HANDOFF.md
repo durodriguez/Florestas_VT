@@ -124,7 +124,10 @@ hackberry, black cherry, pagoda dogwood, spicebush, black tupelo, red pine,
 sassafras). Every native with trees on the campus map now has its section;
 the next natives on the list have none mapped, so the invasive (Norway
 maple, black locust) and introduced (river birch, Colorado blue spruce…)
-species on campus are the better next step. The same branch carries a
+species on campus are the better next step. Each section was checked a
+second time against its sources by fact-check helpers, and the wording they
+found overstated was corrected; 34 photos, one or two per species, are on
+the same branch. The same branch carries a
 native range map for common buckthorn, traced from Figure 1 of Kurylo et al.
 2007 (`scripts/ranges-traced/`, [SPECIES-PAGES.md](SPECIES-PAGES.md),
 "Traced ranges").
