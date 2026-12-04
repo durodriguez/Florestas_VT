@@ -292,8 +292,8 @@ fit and the corners and writes the file again; it needs no network.
 **Checked against** Kew's World Checklist (section 10), which mostly agrees
 and differs in three places: it also counts Portugal and Lebanon–Syria, and
 not Afghanistan, which the figure reaches. The Forest Service's FEIS review
-gives the paper's limits word for word. The page's Distribution says where
-they differ.
+gives the paper's limits word for word. The page's Distribution stays
+general (Europe, northwest Africa, western Asia), as the owner prefers.
 
 **Known limits.** The figure is a hand-drawn outline at continental scale,
 compiled from floras; it is good for the shape of the range, not for whether

@@ -23,7 +23,7 @@ Cyprus and the Aegean islands out, as the paper's text says.
 
 Kew's World Checklist (WCVP, downloaded December 2026) mostly agrees; it
 also counts Portugal and Lebanon-Syria as native, and not Afghanistan or
-Turkmenistan, where the figure reaches. The page's Distribution says so.
+Turkmenistan, where the figure reaches. The page's Distribution stays general.
 
 Run: python3 scripts/ranges-traced/trace_ranges.py   (npm run ranges:traced)
 Needs shapely (scripts/ranges-asia/requirements.txt); no network.

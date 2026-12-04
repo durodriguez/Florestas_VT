@@ -262,8 +262,8 @@ credit*. Credited in `data/SOURCES.md`, section 11.
   figure is plain longitude and latitude, fitted to Natural Earth's borders
   to about 3 km; the outline's corners are in the script, in the figure's
   pixels, so it can be checked or redrawn. Kew's checklist differs in
-  Portugal, Lebanon–Syria (Kew has them) and Afghanistan (Kew does not); the
-  Distribution says so.
+  Portugal, Lebanon–Syria (Kew has them) and Afghanistan (Kew does not). The page's
+  Distribution stays general, as the owner prefers.
 - To add one: fit the figure (match borders, or three or more known places),
   read the outline's corners off it magnified, set corners hidden under a
   coast out at sea, add both to the script, and check the result against
