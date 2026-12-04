@@ -249,6 +249,26 @@ drawn, and six were rewritten to match (barberry's said eastern China, which
 Kew does not count; star magnolia's said only "Japan", where it grows wild
 around Ise Bay).
 
+## Traced ranges
+
+For a species no dataset maps, a published range map can be traced by hand
+(December 2026, on the owner's request): `data/ranges/traced/`, drawn by
+`npm run ranges:traced` (`scripts/ranges-traced/trace_ranges.py`, Python,
+shapely), framed and drawn as the European maps are, and credited under *Map
+credit*. Credited in `data/SOURCES.md`, section 11.
+
+- **Common buckthorn**, from Figure 1 of Kurylo et al. 2007 (*Journal of the
+  Torrey Botanical Society*), the review FEIS draws its range from. The
+  figure is plain longitude and latitude, fitted to Natural Earth's borders
+  to about 3 km; the outline's corners are in the script, in the figure's
+  pixels, so it can be checked or redrawn. Kew's checklist differs in
+  Portugal, Lebanon–Syria (Kew has them) and Afghanistan (Kew does not); the
+  Distribution says so.
+- To add one: fit the figure (match borders, or three or more known places),
+  read the outline's corners off it magnified, set corners hidden under a
+  coast out at sea, add both to the script, and check the result against
+  Kew and the paper's text. Only from published sources, as for every map.
+
 ## Written by hand: crown forms, habitats, facts
 
 Files beside `taxa.csv`, read by `scripts/lib/species-extras.mjs`

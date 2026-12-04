@@ -267,6 +267,38 @@ planted tree whose label does not say so can still slip through. Species
 native in China are left out until a source covering China is found: GBIF's
 Chinese specimens are too few to draw from (see SPECIES-PAGES.md).
 
+## 11. Native ranges traced from a published map: Kurylo et al. 2007
+
+**`data/ranges/traced/<species>.json`** — native ranges traced by hand for
+this site from a published map, for species no dataset maps. One so far:
+common buckthorn, which Caudullo et al. do not map and Little's atlas, being
+of US natives, does not either.
+
+| | |
+| --- | --- |
+| Map | Figure 1, "The native range of *Rhamnus cathartica* based on compiled literature" |
+| Published in | Kurylo, J. S., Knight, K. S., Stewart, J. R., Endress, A. G., 2007. *Rhamnus cathartica*: native and naturalized distribution and habitat preferences. *Journal of the Torrey Botanical Society* 134, 420–430. https://doi.org/10.3159/1095-5674(2007)134[420:RCNAND]2.0.CO;2 |
+| Used | the range's outline only, redrawn in our own map; the figure itself is not copied. A copy of the paper was supplied by the owner, December 2026. |
+
+Each species page carries the citation under *Map credit*.
+
+**What was done.** The figure is drawn in plain longitude and latitude; it
+was fitted to Natural Earth's borders (section 9) to within about 3 km, and
+the outline's corners were read off it, magnified. Where the outline runs
+under a coast, the range is cut to Natural Earth's coastline.
+`npm run ranges:traced` (`scripts/ranges-traced/trace_ranges.py`) holds the
+fit and the corners and writes the file again; it needs no network.
+
+**Checked against** Kew's World Checklist (section 10), which mostly agrees
+and differs in three places: it also counts Portugal and Lebanon–Syria, and
+not Afghanistan, which the figure reaches. The Forest Service's FEIS review
+gives the paper's limits word for word. The page's Distribution says where
+they differ.
+
+**Known limits.** The figure is a hand-drawn outline at continental scale,
+compiled from floras; it is good for the shape of the range, not for whether
+a given place is inside.
+
 ## On ShareAlike
 
 CC BY-SA requires that derivative works carry the same licence. How far that
