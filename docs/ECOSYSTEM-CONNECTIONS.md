@@ -174,6 +174,17 @@ Things the checks have taught so far:
 - **Run `npm run build`, not only the tests, before merging.** It type-checks
   the tests too; an unused variable in one stopped the site deploying for
   two merges (fixed 1 December 2026, PR #317).
+- **Memory can be wrong about the obvious partner.** The draft had owlet
+  moths pollinating witch-hazel; Anderson and Hill 2002, who followed more
+  than 40,000 flowers, found fungus gnats and small bees, and fruit set under
+  1 percent. FEIS's claim that Kirtland's warblers live in red pine was left
+  out: they nest in young jack pine.
+- FEIS has no review of sweet birch, spicebush or black tupelo. For those,
+  and for insects and birds generally, Illinois Wildflowers' "Faunal
+  Associations" notes (which cite their sources) served as one source among
+  several, with NC State, Morton and the journal papers named in each row.
+  Morton's pages refuse plain command-line requests (403) but open in a
+  browser.
 - Missouri Botanical Garden, Flora of North America, the Gymnosperm Database
   and Native Plant Trust's plant finder refused or failed for cloud sessions
   in this round. Biodiversity Heritage Library scans are readable through
@@ -204,6 +215,27 @@ Things the checks have taught so far:
 | Bur oak, *Quercus macrocarpa* | native tree (batch 3) | 1,592 |
 | American chestnut, *Castanea dentata* | native tree (batch 3) | 1,641 |
 | Eastern hemlock, *Tsuga canadensis* | native tree (batch 3) | 1,736 |
+| Black walnut, *Juglans nigra* | native tree (batch 4) | 1,738 |
+| Tuliptree, *Liriodendron tulipifera* | native tree (batch 4) | 1,582 |
+| White oak, *Quercus alba* | native tree (batch 4) | 1,825 |
+| American beech, *Fagus grandifolia* | native tree (batch 4) | 1,716 |
+| Eastern hophornbeam, *Ostrya virginiana* | native tree (batch 4) | 1,541 |
+| Yellow birch, *Betula alleghaniensis* | native tree (batch 4) | 1,553 |
+| Gray birch, *Betula populifolia* | native tree (batch 4) | 1,523 |
+| Bigtooth aspen, *Populus grandidentata* | native tree (batch 5) | 1,517 |
+| Boxelder, *Acer negundo* | native tree (batch 5) | 1,628 |
+| Summersweet, *Clethra alnifolia* | native shrub (batch 5) | 1,543 |
+| Common witchhazel, *Hamamelis virginiana* | native shrub (batch 5) | 1,613 |
+| Green ash, *Fraxinus pennsylvanica* | native tree (batch 5) | 1,636 |
+| Balsam fir, *Abies balsamea* | native tree (batch 5) | 1,515 |
+| Sweet birch, *Betula lenta* | native tree (batch 5) | 1,591 |
+| Hackberry, *Celtis occidentalis* | native tree (batch 6) | 1,889 |
+| Black cherry, *Prunus serotina* | native tree (batch 6) | 1,698 |
+| Pagoda dogwood, *Cornus alternifolia* | native shrub (batch 6) | 1,509 |
+| Spicebush, *Lindera benzoin* | native shrub (batch 6) | 1,569 |
+| Black tupelo, *Nyssa sylvatica* | native tree (batch 6) | 1,685 |
+| Red pine, *Pinus resinosa* | native tree (batch 6) | 1,776 |
+| Common sassafras, *Sassafras albidum* | native tree (batch 6) | 1,605 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -219,7 +251,19 @@ Kellogg hummingbird study (paper birch), the Delaware Water Gap trout and
 Connecticut bird studies (hemlock), the Coweeta mast study, the Virginia
 caddisfly study and the New York pollinator study (chestnut), the Chicago
 and Kansas caching studies and the Minnesota seedling-fungi study (bur
-oak).
+oak); and from batches 4 to 6 (4 December), the southern Illinois autumn-olive
+plantations (black walnut), the West Virginia stored-seed counts (tuliptree),
+the Michigan blue jay study (white oak), the western Massachusetts bear-cub
+counts (beech), the New Hampshire browsing study (yellow birch), the central
+New York cavity count (bigtooth aspen), the 2006 summersweet pollination
+study, the witch-hazel pollination study begun in 1977, the Tennessee and
+West Virginia burns (witch-hazel), the North Dakota and Little Missouri bird
+counts (green ash), the Isle Royale and Whiteface Mountain studies (balsam
+fir), the Connecticut-Massachusetts logging study and the Boston University
+and Harvard water-use study (sweet birch), the Brownfield Woods foraging study
+and Konza Prairie record (hackberry), the Chippewa National Forest eagle nests
+(red pine), the Tennessee old-field study (sassafras) and the spicebush
+herbivory and pollen-tube studies.
 
 ## Order of work
 
@@ -227,12 +271,19 @@ Most planted first within each group. The progress page counts the section
 (`ecosystem connections`), so what is left is listed there and in
 [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
 
-1. **Native species, 71 left** (batch 1 done 30 November 2026: white pine,
-   red oak, swamp white oak, sugar maple, pin oak; batch 2: northern white
-   cedar, white spruce, basswood, silver maple, hornbeam; batch 3, 1 December:
-   paper birch, sycamore, bur oak, American chestnut, eastern hemlock): black
-   walnut, tuliptree, white oak, American beech, hophornbeam, bigtooth aspen,
-   gray birch…
+1. **Native species: every one with trees on the campus map is done** (batch 1
+   done 30 November 2026: white pine, red oak, swamp white oak, sugar maple,
+   pin oak; batch 2: northern white cedar, white spruce, basswood, silver
+   maple, hornbeam; batch 3, 1 December: paper birch, sycamore, bur oak,
+   American chestnut, eastern hemlock; batches 4 to 6, 4 December, seven
+   species each: black walnut, tuliptree, white oak, American beech,
+   hophornbeam, yellow birch, gray birch; bigtooth aspen, boxelder,
+   summersweet, witch-hazel, green ash, balsam fir, sweet birch; hackberry,
+   black cherry, pagoda dogwood, spicebush, black tupelo, red pine,
+   sassafras). About 50 natives are left, none of them yet on a mapped tree:
+   Allegheny serviceberry, American bladdernut, American elderberry, American
+   elm, American plum… These can wait behind the invasive and introduced
+   species that are on campus.
 2. **Invasive species, 13 left:** Norway maple, black locust, Callery pear,
    Russian olive, white mulberry, then those not yet mapped on campus.
 3. **Introduced species, 190 left:** river birch, Freeman maple, Colorado blue
