@@ -9,7 +9,10 @@ next. Written 26 November 2026, at the end of a long session.
 - **The site:** a map of 2,155 plants (2,146 shown), 419 species pages, a
   field guide, two walking tours, an offline field-survey app, a steward
   console and desk tools. `npm run data` builds it; `npx vitest run` runs the
-  803 tests, all passing. See [README.md](../README.md).
+  822 tests, all passing. See [README.md](../README.md). Work since 28
+  November has been on `claude/quirky-wright-egvyot`, merged to master as it
+  went (see "Ecosystem connections" below) — that branch is a safe place to
+  keep working, or start fresh from master, either is fine.
 - **The full review:** [ASSESSMENT-2026-11.md](ASSESSMENT-2026-11.md) covers
   strengths, weaknesses, risks, 19 ranked ideas and the owner's open decisions.
   Read it before planning new work.
@@ -92,17 +95,36 @@ From the assessment and the progress reports, roughly in order of value:
 
 The long list of planned work is [TODO.md](TODO.md).
 
-## Ecosystem connections: in progress (30 November 2026)
+## Ecosystem connections: in progress (started 28 November, live 4 December 2026)
 
 A new section on the species pages, between *Where it grows wild* and
 *Characteristics*: a summary, then three or four broad subheads, 1,500 to
-2,000 characters, set like *Where it grows wild*. The owner settled the format
-over three rounds of mock-ups; six species are written (red maple,
-flowering dogwood, ostrich fern, Norway spruce, ginkgo, common buckthorn) on
-`claude/quirky-wright-egvyot`, unmerged. Format, rules, method and the order
-of work are in [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md). The same
-branch corrects flowering dogwood's *Know it by* fruit note (ripe September
-to October, not July to August as Morton Arboretum has it).
+2,000 characters, wrapped on a laptop round two photos of what it discusses
+(one right, one left; a third of the text's width on a phone). The owner
+settled the format and the photo layout over several rounds of mock-ups.
+**21 species are done and merged to master, live on the site:** the first
+six (red maple, flowering dogwood, ostrich fern, Norway spruce, ginkgo,
+common buckthorn), then three batches of five native trees, most planted on
+campus first (white pine, red oak, swamp white oak, sugar maple, pin oak;
+northern white cedar, white spruce, basswood, silver maple, hornbeam; paper
+birch, sycamore, bur oak, American chestnut, eastern hemlock). Format, rules,
+method, the photo-source workflow and the order of work (next up, batch 4:
+black walnut, tuliptree, white oak, American beech, hophornbeam) are in
+[ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md) — read it before
+starting the next batch. The same effort corrected flowering dogwood's *Know
+it by* fruit note (ripe September to October, not July to August as Morton
+Arboretum has it) and a bur oak fact (mice, not blue jays, per FEIS and a
+masting study).
+
+Every page also now shows a browser-tab icon: the UVM mark everywhere
+except five tool pages (survey, steward, positions, tracer, imagery), each
+with its own icon drawn to match the survey's (`scripts/make-icons.mjs`).
+
+**Process notes learned the hard way, now in ECOSYSTEM-CONNECTIONS.md:**
+always run `npm run build` (not just `npx vitest run`) before merging — it
+type-checks the tests too, and a type error there silently breaks the
+GitHub Pages deploy while CI still shows green on the PR; then watch the
+Actions run through to a successful deploy, not just a successful merge.
 
 ## Default method (owner's standing rule, November 2026)
 
