@@ -116,6 +116,19 @@ it by* fruit note (ripe September to October, not July to August as Morton
 Arboretum has it) and a bur oak fact (mice, not blue jays, per FEIS and a
 masting study).
 
+**4 December 2026, on branch `ccr-774a6670-b66al0`, not yet merged:**
+batches 4 to 6, seven natives each (black walnut, tuliptree, white oak,
+American beech, hophornbeam, yellow birch, gray birch; bigtooth aspen,
+boxelder, summersweet, witch-hazel, green ash, balsam fir, sweet birch;
+hackberry, black cherry, pagoda dogwood, spicebush, black tupelo, red pine,
+sassafras). Every native with trees on the campus map now has its section;
+the next natives on the list have none mapped, so the invasive (Norway
+maple, black locust) and introduced (river birch, Colorado blue spruce…)
+species on campus are the better next step. The same branch carries a
+native range map for common buckthorn, traced from Figure 1 of Kurylo et al.
+2007 (`scripts/ranges-traced/`, [SPECIES-PAGES.md](SPECIES-PAGES.md),
+"Traced ranges").
+
 Every page also now shows a browser-tab icon: the UVM mark everywhere
 except five tool pages (survey, steward, positions, tracer, imagery), each
 with its own icon drawn to match the survey's (`scripts/make-icons.mjs`).
