@@ -12,3 +12,27 @@ Replace `$WORK` in the agents' prompts with the real path. Drafts and checks
 write to separate files per species, so helpers never overwrite each other;
 tell each helper not to touch other files (two helpers once clobbered each
 other's scripts). Run at most two or three helpers at a time.
+
+## Sources that do not open from a cloud session (tested 6 December 2026)
+
+Checked with `curl --cacert /root/.ccr/ca-bundle.crt` and no disguised
+browser identity; TLS verification was never turned off.
+
+- **Morton Arboretum** (`www.morton.org`): the site's own certificate has
+  expired ("certificate has expired"). Not a policy block. Not usable here
+  until Morton renews it; open in a person's browser.
+- **Missouri Botanical Garden**: "unable to get local issuer certificate" -
+  the server does not send its full certificate chain. Same position.
+- **Gymnosperm Database** and the Forest Service's old Silvics host
+  (`www.srs.fs.usda.gov`): the proxy's upstream answers 502 (host cannot be
+  reached from here). Silvics itself opens at `research.fs.usda.gov/silvics`.
+- **eFloras**, **Flora of North America** (`floranorthamerica.org`) and
+  **maine.gov** (the Tallamy list copy): the site answers 403 to this
+  session's address. Not a proxy denial.
+- Open and usable: FEIS (`www.fs.usda.gov/database/feis`), Silvics at
+  `research.fs.usda.gov`, Illinois Wildflowers, NC State Plant Toolbox,
+  Trees and Shrubs Online, Oregon State Landscape Plants, Native Plant Trust,
+  Plants of the World Online, USDA PLANTS.
+
+So the network allowlist is not what blocks the first five sites; adding hosts
+would not help. Tell checkers to skip them rather than try.

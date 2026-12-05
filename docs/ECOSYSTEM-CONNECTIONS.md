@@ -384,6 +384,10 @@ heath-family hosts, not highbush blueberry.
 
 ## Order of work
 
+**The fixed queue is [ECOSYSTEM-QUEUE.md](ECOSYSTEM-QUEUE.md)** (set 6 December 2026): every
+species still without a section, in order, in batches of eight (4 + 4 for two
+helpers). Take the next batch from it. The list below is the older outline.
+
 Most planted first within each group. The progress page counts the section
 (`ecosystem connections`), so what is left is listed there and in
 [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
