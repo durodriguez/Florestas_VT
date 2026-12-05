@@ -1,0 +1,17 @@
+=== EXAMPLE: ginkgo-biloba
+[SUMMARY] (cultivars=yes) Planted in North America, ginkgo does little for wildlife: few insects eat it, and its seeds suit no native bird. Where it grows wild in China, and in Japan, mammals carry its seeds, and it holds its ground on eroding stream banks by sprouting from below. It has favored such disturbed streamsides for tens of millions of years.
+
+[Wildlife food] (cultivars=yes) Female trees here drop their seeds in fall, and squirrels are reported to eat them, but the seeds do not suit birds. In Japan and China mammals are the dispersers: raccoon dogs, badgers, masked palm civets, leopard cats and Asiatic black bears eat the seeds and pass them whole, and in one study seedlings sprouting in raccoon dog latrines mostly survived their first year. The smell may mimic carrion to draw such night-time scavengers, though that remains a hypothesis.
+
+[Insects and fungi] (cultivars=yes) Few insects eat its leaves, here or in China: in a survey of street trees in Beijing, more than nine in ten showed no insect damage at all. Compounds in the leaves, ginkgolides and bilobalide, put off caterpillars that try them. It offers no nectar; its pollen travels on the wind. Its roots partner with arbuscular mycorrhizal fungi, and in Tokyo mulch trials its fallen leaves rotted faster than those of three other street trees.
+
+[Stream banks] (cultivars=yes) In the Tian Mu Shan mountains of eastern China, ginkgos grow on eroding, rocky stream banks and steep slopes, where seedlings rarely take hold under a closed canopy. When a trunk is damaged or the soil washes away, buds at its base grow downward into woody, root-like growths that send up new shoots, and many trees there have several trunks. Fossils show ginkgos keeping to disturbed streamsides and levees since the age of dinosaurs.
+
+=== EXAMPLE: acer-saccharinum
+[SUMMARY] (cultivars=yes) Silver maple is the great tree of Vermont's floodplains and lakeshores, and much of their wildlife depends on it. Great blue herons nest in its crowns, ducks nest in its hollow trunks, and endangered Indiana bats roost under its peeling bark. Its early flowers, buds and seeds feed bees, squirrels and birds, and beavers favor its bark.
+
+[Wildlife shelter] (cultivars=yes) On Lake Champlain's shores, great blue herons build nesting colonies in tall silver maples, and green herons and black-crowned night-herons nest in them too. Its heartwood decays readily, and the hollows of big live and dead trees give nest sites to wood ducks, common goldeneyes and mergansers, as well as raccoons, squirrels, owls and woodpeckers. Endangered Indiana bats roost by day under the big flakes of its peeling bark.
+
+[Wildlife food] (cultivars=yes) One of the first trees to bloom, in late winter or early spring, it gives pollen to bees on warm days. Its swelling buds feed fox and red squirrels just as their stored food runs out, and its abundant seeds feed evening grosbeaks and other finches, wild turkeys, ducks, squirrels and chipmunks. Beavers rank it among their favorite foods: in one Ohio study, only alder was eaten more.
+
+[Floodplains] (cultivars=yes) In Vermont it forms two kinds of floodplain forest. On the better-drained levees, ostrich fern covers the ground beneath it, with patches of wood nettle; in the wetter backswamps, sensitive fern and false nettle take over. Along streams it has few rivals as a source of quick shade, fallen wood and leaf litter, which is why it is planted in streamside buffers.
