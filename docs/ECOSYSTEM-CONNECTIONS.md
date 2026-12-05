@@ -359,9 +359,8 @@ page now has its section.
 
 ## Natives not on campus: batch 7, 6 December 2026
 
-Eight species (the first of about 70 natives with no mapped tree; the count
-includes cultivars and genus-level rows, which borrow their species'
-section). Method: two Sonnet drafters from memory with no web, then two Sonnet
+Eight species (of 72 rows in `taxa.csv` that are native, unmapped and have no section;
+about 50 are species, the rest cultivars, which borrow their species'). Method: two Sonnet drafters from memory with no web, then two Sonnet
 checkers, four species each, about eight sources a species; never more than
 two helpers at once. The checks changed or dropped 10 to 14 claims a species.
 Examples: white ash's soil-calcium paragraph (no source; cut); shagbark
@@ -398,9 +397,9 @@ Most planted first within each group. The progress page counts the section
    hophornbeam, yellow birch, gray birch; bigtooth aspen, boxelder,
    summersweet, witch-hazel, green ash, balsam fir, sweet birch; hackberry,
    black cherry, pagoda dogwood, spicebush, black tupelo, red pine,
-   sassafras). About 50 natives are left, none of them yet on a mapped tree:
-   Allegheny serviceberry, American bladdernut, American elderberry, American
-   elm, American plum… These can wait behind the invasive and introduced
+   sassafras). About 50 natives were left, none of them on a mapped tree; batch 7
+   (6 December) did eight. Next: American bladdernut, American elderberry,
+   American plum, red spruce, tamarack, pitch pine… These can wait behind the invasive and introduced
    species that are on campus.
 2. **Invasive species, 13 left:** Norway maple, black locust, Callery pear,
    Russian olive, white mulberry, then those not yet mapped on campus.
