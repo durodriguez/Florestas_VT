@@ -11,19 +11,19 @@ from and count as filled. The same list, with links, is on the site at
 
 | Group | Pages | Complete | Items filled |
 | --- | --- | --- | --- |
-| On campus: species | 102 | 96 | 99% |
+| On campus: species | 102 | 102 | 100% |
 | On campus: hybrids | 3 | 1 | 92% |
-| On campus: cultivars and forms | 11 | 4 | 91% |
+| On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
 | Not yet mapped: species | 176 | 4 | 86% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 31 | 85% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 159 | 89% |
+| **All** | 418 | 167 | 90% |
 
 ## Most often missing
 
-- ecosystem connections: 245 pages
+- ecosystem connections: 237 pages
 - know it by photos (4): 93 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -36,17 +36,9 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Snow Fountains weeping cherry** (`prunus-snofozam`, 1 on campus): know it by photos (4) (1 of 4); know it by notes (none on flowers)
 - [ ] **Purpleleaf sand cherry** (`prunus-x-cistena`, 1 on campus): know it by photos (4) (3 of 4)
 - [ ] **Freeman's maple** (`acer-x-freemanii`, 67 on campus): know it by notes (none on flowers)
-- [ ] **Fastigiate English oak** (`quercus-robur-fastigiata`, 10 on campus): ecosystem connections
-- [ ] **English oak** (`quercus-robur`, 4 on campus): ecosystem connections
 - [ ] **Green Giant arborvitae** (`thuja-green-giant`, 4 on campus): know it by photos (4) (1 of 4)
-- [ ] **Shingle oak** (`quercus-imbricaria`, 4 on campus): ecosystem connections
-- [ ] **Weeping Alaska cedar** (`callitropsis-nootkatensis-pendula`, 3 on campus): ecosystem connections
 - [ ] **Dragon's claw willow** (`salix-matsudana-tortuosa`, 2 on campus): know it by photos (4) (3 of 4)
-- [ ] **Alaska cedar** (`callitropsis-nootkatensis`, 1 on campus): ecosystem connections
-- [ ] **Corneliancherry dogwood** (`cornus-mas`, 1 on campus): ecosystem connections
 - [ ] **Crimson Cloud hawthorn** (`crataegus-laevigata-crimson-cloud`, 1 on campus): know it by photos (4) (3 of 4)
-- [ ] **Northern pin oak** (`quercus-ellipsoidalis`, 1 on campus): ecosystem connections
-- [ ] **Swamp chestnut oak** (`quercus-michauxii`, 1 on campus): ecosystem connections
 
 ## Not yet mapped: pages with gaps
 
