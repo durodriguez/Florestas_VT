@@ -236,6 +236,72 @@ Things the checks have taught so far:
 | Black tupelo, *Nyssa sylvatica* | native tree (batch 6) | 1,685 |
 | Red pine, *Pinus resinosa* | native tree (batch 6) | 1,776 |
 | Common sassafras, *Sassafras albidum* | native tree (batch 6) | 1,605 |
+| Purpleleaf sand cherry, *Prunus x cistena* | hybrid or cultivar no parent (campus batch, 5 December) | 1,358 |
+| Freeman's maple, *Acer x freemanii* | native elsewhere (campus batch, 5 December) | 1,826 |
+| Anglojap yew, *Taxus x media* | hybrid or cultivar no parent (campus batch, 5 December) | 1,455 |
+| Common boxwood, *Buxus sempervirens* | foreign introduced (campus batch, 5 December) | 1,341 |
+| Common lilac, *Syringa vulgaris* | foreign introduced (campus batch, 5 December) | 1,313 |
+| Beautybush, *Kolkwitzia amabilis* | foreign introduced (campus batch, 5 December) | 1,358 |
+| English ivy, *Hedera helix* | foreign introduced (campus batch, 5 December) | 1,391 |
+| Japanese fiber banana, *Musa basjoo* | foreign introduced (campus batch, 5 December) | 1,491 |
+| Japanese pieris, *Pieris japonica* | foreign introduced (campus batch, 5 December) | 1,435 |
+| River birch, *Betula nigra* | native elsewhere (campus batch, 5 December) | 1,688 |
+| Norway maple, *Acer platanoides* | invasive (campus batch, 5 December) | 1,389 |
+| Colorado blue spruce, *Picea pungens* | native elsewhere (campus batch, 5 December) | 1,817 |
+| Austrian pine, *Pinus nigra* | foreign introduced (campus batch, 5 December) | 1,418 |
+| Littleleaf linden, *Tilia cordata* | foreign introduced (campus batch, 5 December) | 1,457 |
+| Japanese zelkova, *Zelkova serrata* | foreign introduced (campus batch, 5 December) | 1,421 |
+| Washington hawthorn, *Crataegus phaenopyrum* | native elsewhere (campus batch, 5 December) | 1,675 |
+| Japanese tree lilac, *Syringa reticulata* | foreign introduced (campus batch, 5 December) | 1,366 |
+| Black locust, *Robinia pseudoacacia* | invasive (campus batch, 5 December) | 1,486 |
+| Common horsechestnut, *Aesculus hippocastanum* | foreign introduced (campus batch, 5 December) | 1,590 |
+| Common baldcypress, *Taxodium distichum* | native elsewhere (campus batch, 5 December) | 1,899 |
+| Lombardy poplar, *Populus nigra* | foreign introduced (campus batch, 5 December) | 1,437 |
+| Northern catalpa, *Catalpa speciosa* | native elsewhere (campus batch, 5 December) | 1,833 |
+| Sargent cherry, *Prunus sargentii* | foreign introduced (campus batch, 5 December) | 1,282 |
+| Douglas fir, *Pseudotsuga menziesii* | native elsewhere (campus batch, 5 December) | 1,678 |
+| Scotch pine, *Pinus sylvestris* | foreign introduced (campus batch, 5 December) | 1,465 |
+| Eastern redbud, *Cercis canadensis* | native elsewhere (campus batch, 5 December) | 1,730 |
+| Dawn redwood, *Metasequoia glyptostroboides* | foreign introduced (campus batch, 5 December) | 1,424 |
+| Silver linden, *Tilia tomentosa* | foreign introduced (campus batch, 5 December) | 1,467 |
+| Sweetgum, *Liquidambar styraciflua* | native elsewhere (campus batch, 5 December) | 1,800 |
+| Common smoketree, *Cotinus coggygria* | foreign introduced (campus batch, 5 December) | 1,285 |
+| Hedge maple, *Acer campestre* | foreign introduced (campus batch, 5 December) | 1,405 |
+| White fringetree, *Chionanthus virginicus* | native elsewhere (campus batch, 5 December) | 1,642 |
+| Callery pear, *Pyrus calleryana* | invasive (campus batch, 5 December) | 1,380 |
+| Common apple, *Malus domestica* | foreign introduced (campus batch, 5 December) | 1,394 |
+| European beech, *Fagus sylvatica* | foreign introduced (campus batch, 5 December) | 1,364 |
+| Katsuratree, *Cercidiphyllum japonicum* | foreign introduced (campus batch, 5 December) | 1,463 |
+| Kentucky coffeetree, *Gymnocladus dioicus* | native elsewhere (campus batch, 5 December) | 1,745 |
+| Kousa dogwood, *Cornus kousa* | foreign introduced (campus batch, 5 December) | 1,513 |
+| Three-flower maple, *Acer triflorum* | foreign introduced (campus batch, 5 December) | 1,672 |
+| Amur corktree, *Phellodendron amurense* | foreign introduced (campus batch, 5 December) | 1,322 |
+| European mountain ash, *Sorbus aucuparia* | foreign introduced (campus batch, 5 December) | 1,388 |
+| Four-winged silverbell, *Halesia tetraptera* | native elsewhere (campus batch, 5 December) | 1,746 |
+| Japanese stewartia, *Stewartia pseudocamellia* | foreign introduced (campus batch, 5 December) | 1,301 |
+| Paperbark maple, *Acer griseum* | foreign introduced (campus batch, 5 December) | 1,425 |
+| White fir, *Abies concolor* | native elsewhere (campus batch, 5 December) | 1,931 |
+| Yellowwood, *Cladrastis kentukea* | native elsewhere (campus batch, 5 December) | 1,763 |
+| Amur maackia, *Maackia amurensis* | foreign introduced (campus batch, 5 December) | 1,311 |
+| Bigleaf magnolia, *Magnolia macrophylla* | native elsewhere (campus batch, 5 December) | 1,751 |
+| European hornbeam, *Carpinus betulus* | foreign introduced (campus batch, 5 December) | 1,442 |
+| Hinoki falsecypress, *Chamaecyparis obtusa* | foreign introduced (campus batch, 5 December) | 1,387 |
+| Japanese maple, *Acer palmatum* | foreign introduced (campus batch, 5 December) | 1,435 |
+| Nordmann fir, *Abies nordmanniana* | foreign introduced (campus batch, 5 December) | 1,408 |
+| Russian olive, *Elaeagnus angustifolia* | invasive (campus batch, 5 December) | 1,455 |
+| Seven-son flower, *Heptacodium miconioides* | foreign introduced (campus batch, 5 December) | 1,450 |
+| Sweetbay magnolia, *Magnolia virginiana* | native elsewhere (campus batch, 5 December) | 1,793 |
+| Turkish filbert, *Corylus colurna* | foreign introduced (campus batch, 5 December) | 1,432 |
+| Wafer ash, *Ptelea trifoliata* | native elsewhere (campus batch, 5 December) | 1,742 |
+| White mulberry, *Morus alba* | invasive (campus batch, 5 December) | 1,445 |
+| Peking willow, *Salix matsudana* | foreign introduced (campus batch, 5 December) | 1,353 |
+| Midland hawthorn, *Crataegus laevigata* | foreign introduced (campus batch, 5 December) | 1,424 |
+| Common honeylocust, *Gleditsia triacanthos* | native elsewhere (campus batch, 5 December) | 1,863 |
+| Scotch elm, *Ulmus glabra* | foreign introduced (campus batch, 5 December) | 1,344 |
+| Sour cherry, *Prunus cerasus* | foreign introduced (campus batch, 5 December) | 1,381 |
+| Tom Thumb cotoneaster, *Cotoneaster 'Tom Thumb'* | hybrid or cultivar no parent (campus batch, 5 December) | 1,403 |
+| Snow Fountains weeping cherry, *Prunus 'Snofozam'* | hybrid or cultivar no parent (campus batch, 5 December) | 1,329 |
+| Green Giant arborvitae, *Thuja 'Green Giant'* | hybrid or cultivar no parent (campus batch, 5 December) | 1,340 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -264,6 +330,25 @@ and Harvard water-use study (sweet birch), the Brownfield Woods foraging study
 and Konza Prairie record (hackberry), the Chippewa National Forest eagle nests
 (red pine), the Tennessee old-field study (sassafras) and the spicebush
 herbivory and pollen-tube studies.
+
+## Campus batch, 5 December 2026: how it was done, and what it cost
+
+All 72 species on the campus map without a section were drafted from memory
+by nine Sonnet helpers (no web), then checked against sources, one Opus
+helper per two or three species. 66 were finished; the six whose checks were
+cut off by the usage limit are in the "left" list below (their drafts were never
+checked and are not kept in the repository, so they start again). Plants from outside North
+America got a shorter section, 1,100 to 1,500 characters; the build now warns
+only outside 1,100 to 2,000. Cost lesson: 24 Opus checkers running at once,
+each making 40 to 100 searches and page fetches, used up a 5-hour limit in
+minutes. Do the checking in small waves (three at a time at most), on Sonnet
+for the common cases, and keep Opus for the species with many trees or
+disputed claims.
+
+Left on campus: English oak (and its Fastigiata cultivar), shingle oak,
+northern pin oak, swamp chestnut oak, Alaska cedar, corneliancherry dogwood;
+and, if not found in the data, any of the cultivar-only pages still showing
+in [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
 
 ## Order of work
 
