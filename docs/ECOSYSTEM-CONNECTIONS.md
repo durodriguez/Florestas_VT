@@ -335,9 +335,8 @@ herbivory and pollen-tube studies.
 
 All 72 species on the campus map without a section were drafted from memory
 by nine Sonnet helpers (no web), then checked against sources, one Opus
-helper per two or three species. 66 were finished; the six whose checks were
-cut off by the usage limit are in the "left" list below (their drafts were never
-checked and are not kept in the repository, so they start again). Plants from outside North
+helper per two or three species. 66 were finished; the checks of six more were
+cut off by the usage limit. Plants from outside North
 America got a shorter section, 1,100 to 1,500 characters; the build now warns
 only outside 1,100 to 2,000. Cost lesson: 24 Opus checkers running at once,
 each making 40 to 100 searches and page fetches, used up a 5-hour limit in
@@ -345,10 +344,10 @@ minutes. Do the checking in small waves (three at a time at most), on Sonnet
 for the common cases, and keep Opus for the species with many trees or
 disputed claims.
 
-Left on campus: English oak (and its Fastigiata cultivar), shingle oak,
-northern pin oak, swamp chestnut oak, Alaska cedar, corneliancherry dogwood;
-and, if not found in the data, any of the cultivar-only pages still showing
-in [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md).
+The last six (English oak, shingle oak, northern pin oak, swamp chestnut oak,
+Alaska cedar, corneliancherry dogwood) were finished the same day with Sonnet
+helpers, two at a time, about eight sources a species. Every campus species
+page now has its section.
 
 ## Order of work
 
