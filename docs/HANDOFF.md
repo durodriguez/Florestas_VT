@@ -136,6 +136,18 @@ Every page also now shows a browser-tab icon: the UVM mark everywhere
 except five tool pages (survey, steward, positions, tracer, imagery), each
 with its own icon drawn to match the survey's (`scripts/make-icons.mjs`).
 
+**6 December 2026, branch `claude/zen-euler-x4t621`:** batch 7, eight natives
+with no mapped tree (American elm, white ash, quaking aspen, shagbark
+hickory, eastern redcedar, Allegheny serviceberry, staghorn sumac, highbush
+blueberry), written by the helper kit in `scripts/ecology-tools/`, no photos.
+Next: the remaining natives not on campus (list: `data/taxa.csv` origin
+`vermont-native`, no row in `ecology.csv`, no trees; red spruce, tamarack,
+American plum, pitch pine, red-osier dogwood, bitternut hickory next), then
+introduced species, then the rest. Details and the one page-text issue
+(blueberry's brown elfin claim) are in ECOSYSTEM-CONNECTIONS.md. Helpers must
+not write scripts into a shared scratchpad root (two did, and one overwrote
+the other's file); give each its own folder.
+
 **Process notes learned the hard way, now in ECOSYSTEM-CONNECTIONS.md:**
 always run `npm run build` (not just `npx vitest run`) before merging — it
 type-checks the tests too, and a type error there silently breaks the

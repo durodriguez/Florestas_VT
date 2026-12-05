@@ -302,6 +302,14 @@ Things the checks have taught so far:
 | Tom Thumb cotoneaster, *Cotoneaster 'Tom Thumb'* | hybrid or cultivar no parent (campus batch, 5 December) | 1,403 |
 | Snow Fountains weeping cherry, *Prunus 'Snofozam'* | hybrid or cultivar no parent (campus batch, 5 December) | 1,329 |
 | Green Giant arborvitae, *Thuja 'Green Giant'* | hybrid or cultivar no parent (campus batch, 5 December) | 1,340 |
+| American elm, *Ulmus americana* | native tree (not on campus, 6 December) | 1,907 |
+| White ash, *Fraxinus americana* | native tree (not on campus, 6 December) | 1,817 |
+| Quaking aspen, *Populus tremuloides* | native tree (not on campus, 6 December) | 1,744 |
+| Shagbark hickory, *Carya ovata* | native tree (not on campus, 6 December) | 1,597 |
+| Eastern redcedar, *Juniperus virginiana* | native tree (not on campus, 6 December) | 1,981 |
+| Allegheny serviceberry, *Amelanchier laevis* | native shrub (not on campus, 6 December) | 1,545 |
+| Staghorn sumac, *Rhus typhina* | native shrub (not on campus, 6 December) | 1,968 |
+| Highbush blueberry, *Vaccinium corymbosum* | native shrub (not on campus, 6 December) | 1,981 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -348,6 +356,32 @@ The last six (English oak, shingle oak, northern pin oak, swamp chestnut oak,
 Alaska cedar, corneliancherry dogwood) were finished the same day with Sonnet
 helpers, two at a time, about eight sources a species. Every campus species
 page now has its section.
+
+## Natives not on campus: batch 7, 6 December 2026
+
+Eight species (the first of about 70 natives with no mapped tree; the count
+includes cultivars and genus-level rows, which borrow their species'
+section). Method: two Sonnet drafters from memory with no web, then two Sonnet
+checkers, four species each, about eight sources a species; never more than
+two helpers at once. The checks changed or dropped 10 to 14 claims a species.
+Examples: white ash's soil-calcium paragraph (no source; cut); shagbark
+hickory's slow-decaying leaves (cut) and regal moth pupating in leaf litter
+(it pupates in soil); the oriole decline tied to Dutch elm disease (Audubon);
+a flicker and a mourning dove cut from redcedar; the drafted claim that
+Tallamy's lists give one number (they differ by version: elms 206 to 215,
+ashes 141 to 149; the section gives the range). Tallamy figures were read
+only in reprints; the originals were not opened. Morton, Missouri Botanical
+Garden, the Gymnosperm Database and eFloras were not opened.
+
+Single-study or single-source points: Wyoming heartrot cavity study (aspen),
+Nebraska 83 percent ground-layer figure (redcedar), Audubon's 40 percent of
+borers eaten by woodpeckers (white ash), Goulart et al. 1993 fertilizer
+experiment (blueberry), the Nature Conservancy elm planting figures.
+Staghorn sumac's pith-nesting bees rest on a New England plant guide for
+staghorn itself, and on Minnesota extension and Illinois Wildflowers for sumac
+generally. Page-text issue found and not changed: highbush blueberry's page
+says its leaves feed brown elfin caterpillars; the sources found name other
+heath-family hosts, not highbush blueberry.
 
 ## Order of work
 
