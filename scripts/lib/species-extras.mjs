@@ -64,10 +64,13 @@ export const PHOTO_PARTS = [...PARTS, 'buds', 'twigs', 'thorns', 'catkins', 'see
 export const MAX_KNOW = 320;
 /**
  * Ecosystem connections: a summary and at most four subheads, 1,500 to 2,000
- * characters in all (owner's decision, 30 November 2026).
+ * characters in all (owner's decision, 30 November 2026). Plants from outside
+ * North America have fewer connections here, so for them a shorter section,
+ * down to 1,100 characters, is allowed (owner, 5 December 2026); the warning
+ * below is for what falls outside 1,100 to 2,000.
  */
 export const ECOLOGY_HEADS = 4;
-export const ECOLOGY_LENGTH = [1500, 2000];
+export const ECOLOGY_LENGTH = [1100, 2000];
 /**
  * Licenses that allow this site's use with credit: public domain, CC0, CC BY,
  * CC BY-SA, and the non-commercial CC BY-NC and CC BY-NC-SA, which fit a free

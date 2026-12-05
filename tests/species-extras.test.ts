@@ -230,8 +230,8 @@ describe('what species pages add by hand', () => {
       expect(withPhotos([photo()], []).errors[0]).toMatch(/has no ecosystem connections/);
     });
 
-    it('warns when a section is outside 1,500 to 2,000 characters or has fewer than three subheads', () => {
-      expect(read(good.slice(0, 3)).warnings.join(' ')).toMatch(/1200 characters/);
+    it('warns when a section is outside 1,100 to 2,000 characters or has fewer than three subheads', () => {
+      expect(read(good.slice(0, 2)).warnings.join(' ')).toMatch(/800 characters/);
       expect(read(good.slice(0, 3)).warnings.join(' ')).toMatch(/2 subhead/);
       expect(read([...good, row('Forest structure', para(500))]).warnings.join(' ')).toMatch(/2100 characters/);
     });
