@@ -22,6 +22,7 @@ stale, which is how this file got untidy in the first place.
 | 24 | [ArbNet arboretum accreditation](#24-arbnet-arboretum-accreditation-open-11-october-2026) | **open** |
 | 25 | [Field-guide illustrations of each tree](#25-field-guide-illustrations-of-each-tree-open-24-november-2026-owner-to-give-further-instructions) | **open** |
 | 26 | [The American chestnuts by the athletic fields](#26-the-american-chestnuts-by-the-athletic-fields-open-27-november-2026-ask-who-planted-them) | **open** |
+| 27 | [Over-specific places and hedged phrasing in ecosystem sections](#27-over-specific-places-and-hedged-phrasing-in-ecosystem-sections-open-6-december-2026) | **open** |
 | 1 | [Rename `memorial`, add `dedication_label`](#1-rename-memorial-add-dedication_label-done-11-september-2026) | done |
 | 2 | [Dedication in the survey app](#2-dedication-in-the-survey-app-done-12-september-2026) | done |
 | 3 | [`geolocation_notes`, right of `lng`](#3-geolocation_notes-right-of-lng-done-11-september-2026) | done |
@@ -1068,6 +1069,25 @@ as American, has leaves downy beneath.
 If it is a resistance trial, it is a story for the trees' records (`story`
 in plants.csv) and a good stop for a tour. Record the planting year in
 `planted_year` once known.
+
+## 27. Over-specific places and hedged phrasing in ecosystem sections [open, 6 December 2026]
+
+The owner read the redbud "Forest structure" paragraph and objected to two
+habits: examples tied to one place that add nothing for a general reader ("as
+under old-field shortleaf pine in North Carolina", "in eastern Kansas it
+arrives 10 to 30 years after fires stop"), and vague hedges such as "one idea
+is that". Redbud is fixed (6 December). The rule is now in
+`scripts/ecology-tools/rules.md` for new sections; the sections already
+written have not been checked.
+
+To do: search `data/ecology.csv` for the pattern, roughly "in [state or
+country]" and "near [place]" used for a single study site, "one idea",
+"it has been suggested", "may", "appears to", "some think", and rewrite or
+cut each. Keep a place where it is the finding (a named study whose result is
+the point, a species that grows in one region). Where a source only
+hypothesizes, say so by naming the source ("The Forest Service suggests ...")
+or drop the sentence; do not trade a vague hedge for a false certainty.
+Rebuild and run the tests afterwards.
 
 ## Finished
 

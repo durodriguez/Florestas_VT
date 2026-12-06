@@ -13,7 +13,9 @@ A section on each species page about what eats the plant, lives on or in it, and
 
 ## Content rules
 - Do NOT repeat what the page already says: the context file lists the description, fun fact, Worth knowing facts, Know it by notes, habitat and pests line. A section may take up a subject the page touches, from a further or different side, never the same sentence again.
-- Say what a study found and where ("in a Norwegian study", "near Chicago"). Counts as the source gives them, saying what they count (Tallamy's caterpillar counts are for a whole genus: "maples as a group, about 285 kinds").
+- Say what a study found and where ("in a Norwegian study", "near Chicago") only when the place is part of the finding. Do not add a state, county or site just to sound concrete ("under old-field pine in North Carolina", "in eastern Kansas"); state the general point instead.
+- No vague hedges ("one idea is that", "it has been suggested", "some think"). Where a source only hypothesizes, say so and name the source ("The Forest Service suggests ..."), or leave the sentence out.
+- Counts as the source gives them, saying what they count (Tallamy's caterpillar counts are for a whole genus: "maples as a group, about 285 kinds").
 - Partners by common name (rosy maple moth, wood thrush). Name real animals, insects and fungi; do not invent.
 - Kind native-elsewhere ("introduced" is measured from Vermont): write it as a native species, on its connections where it grows wild; add a line on how it does planted outside its range only where a source says.
 - Kind foreign-introduced: each paragraph starts with what the plant does in North America, then widens to its home range as far as it deserves. Where the tree does little here, the summary says so plainly.
