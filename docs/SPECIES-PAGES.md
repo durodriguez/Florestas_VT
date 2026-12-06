@@ -129,10 +129,18 @@ used, listed in `scripts/fetch-ranges.mjs`.
 
 The maps are hand-drawn at continental scale, and near a range's edge they
 are only as good as the drawing. Little drew small outlying areas apart from
-some main ranges; he marks one at Burlington for mockernut hickory, which other sources
-disagree about (*Silvics of North America* puts Vermont at its northern
-limit; Wikipedia says it is absent from the state), so `taxa.csv` records no
-origin for it. Tulip tree, marked there too, is native to Vermont but rare
+some main ranges; he marks one at Burlington for mockernut hickory. Settled
+with the owner 6 December 2026: mockernut is recorded as introduced, and its
+map is corrected. The outlier (Charlotte to Colchester) matches herbarium
+sheets of 1879 and 1910 in UVM's Pringle Herbarium; Little also marks one in
+central New Hampshire, and his main range reaches into southern Vermont and
+New Hampshire. The new *Silvics of North America* chapter still names both
+states, but the regional flora (Flora Novae Angliae, through Go Botany) and
+BONAP's county maps count it absent from both, and nothing has been
+recorded there since. `RANGE_EDITS` in `scripts/fetch-ranges.mjs` drops the
+two outliers and cuts the range back at the two states' borders on every
+fetch, and the note it carries is shown under the map. The same list takes
+any later correction of this kind. Tulip tree, marked there too, is native to Vermont but rare
 (S1, endangered, per the Native Plant Trust's Go Botany), and since November
 2026 is recorded as a Vermont native.
 

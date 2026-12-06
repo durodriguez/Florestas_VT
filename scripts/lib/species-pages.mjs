@@ -423,7 +423,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     ? `<div class="range-map"><img src="${esc(maps.range.base)}" alt="">${maps.range.fill}<img src="${esc(maps.range.lines)}" alt=""></div>
       <figcaption><span class="key"><i></i>Grows wild</span>${range.points?.length ? `<span class="key"><i class="dot"></i>${fromRecords ? 'Isolated records' : 'Small isolated stands'}</span>` : ''}</figcaption>`
     : `<div class="range-map"><img src="${esc(shared.rangeBase)}" alt="">${rangeSvg(range)}<img src="${esc(shared.rangeLines)}" alt=""></div>
-      <figcaption><span class="key"><i></i>Grows wild</span><span class="key star">&#9733; Burlington</span><span class="key vt">Vermont</span></figcaption>`}
+      <figcaption><span class="key"><i></i>Grows wild</span><span class="key star">&#9733; Burlington</span><span class="key vt">Vermont</span></figcaption>${range.note ? `
+      <p class="range-note">${esc(range.note)}</p>` : ''}`}
     </figure>
   </section>`;
   } else if (habitat) {
@@ -963,6 +964,7 @@ figure { margin: 0; }
 }
 .of-species { margin: -.3rem 0 .8rem; }
 .range-map, .campus-map { position: relative; }
+.range-note { font-size: .78rem; color: var(--dim); margin: .35rem 0 0; }
 .range-map img, .campus-map img { display: block; width: 100%; height: auto; }
 .range-map img { border-radius: 10px; border: 1px solid var(--border); }
 .range-map img + svg, .range-map img:last-child, .campus-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -4,7 +4,7 @@ Set 6 December 2026. Take the next unfinished batch from the top; do not re-rank
 
 Done batches are marked and left in place, so batch numbers do not change. A species leaves the queue when it has a row in `data/ecology.csv`. Cultivars of a species whose page has a section borrow it and need no work; cultivars whose species is still in the queue come free when it is written. Kinds and lengths are as in `scripts/ecology-tools/rules.md`: native and native-elsewhere 1,500 to 2,000 characters; foreign-introduced, invasive and hybrid-or-cultivar-no-parent 1,100 to 1,500.
 
-Flags: **mockernut hickory** (`carya-tomentosa`) has no origin in `taxa.csv`; settle that with the owner before writing it.
+Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: origin `introduced` (not wild in Vermont; docs/SPECIES-PAGES.md, Native ranges), written as kind `native-elsewhere`, tree length, 1,500 to 2,000.
 
 
 ## Natives not on campus (43; kind `native`)

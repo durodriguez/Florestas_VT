@@ -635,8 +635,8 @@ Most planted first within each group. The progress page counts the section
    Russian olive, white mulberry, then those not yet mapped on campus.
 3. **Introduced species, 190 left:** river birch, Freeman maple, Colorado blue
    spruce, Austrian pine, littleleaf linden, Japanese zelkova, Washington
-   hawthorn, Japanese tree lilac… (mockernut hickory has no origin recorded in
-   `taxa.csv`; settle that first.)
+   hawthorn, Japanese tree lilac… (mockernut hickory: settled 6 December 2026,
+   introduced, written as native-elsewhere at tree length.)
 4. **Cultivars** (marking each species paragraph `yes` or `no` as it is
    written) **and the four busiest genus pages.**
 
