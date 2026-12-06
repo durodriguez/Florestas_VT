@@ -138,9 +138,12 @@ New Hampshire. The new *Silvics of North America* chapter still names both
 states, but the regional flora (Flora Novae Angliae, through Go Botany) and
 BONAP's county maps count it absent from both, and nothing has been
 recorded there since. `RANGE_EDITS` in `scripts/fetch-ranges.mjs` drops the
-two outliers and cuts the range back at the two states' borders on every
-fetch, and the note it carries is shown under the map. The same list takes
-any later correction of this kind. Tulip tree, marked there too, is native to Vermont but rare
+two outliers on every fetch, and the note it carries, shown under the map,
+says the main range's southern Vermont and New Hampshire edge is Little's and
+not accepted by the regional flora. Cutting the range at the state line was
+tried and undone the same day, on the owner's word: it made a political
+border look like the species' limit, a line no source draws. The same list
+takes any later correction of this kind. Tulip tree, marked there too, is native to Vermont but rare
 (S1, endangered, per the Native Plant Trust's Go Botany), and since November
 2026 is recorded as a Vermont native.
 

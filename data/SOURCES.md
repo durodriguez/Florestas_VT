@@ -175,8 +175,9 @@ species are matched under the older name Little used (listed in the script):
 chestnut oak, for one, is *Quercus prinus* in the atlas. Where later
 sources overrule Little, the script corrects his map every time it runs
 (`RANGE_EDITS`) and the page says so under the map. One so far, December
-2026: mockernut hickory is left out of Vermont and New Hampshire, which the
-regional flora (Go Botany) and BONAP count it absent from.
+2026: mockernut hickory's two small outlying areas, near Burlington and in
+central New Hampshire, are left off; the regional flora (Go Botany) and BONAP
+count it absent from both states. The main range is kept as drawn.
 
 **Known limits.** The maps are hand-drawn at continental scale, half a century
 ago, and the USGS warned of digitizing errors in some. They show the range in

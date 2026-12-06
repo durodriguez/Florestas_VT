@@ -4,9 +4,8 @@ import { readFileSync } from 'node:fs';
 import { RANGE_EDITS, applyRangeEdits } from '../scripts/fetch-ranges.mjs';
 
 type Poly = number[][][];
-type Range = { range: Poly[]; absent: Poly[]; note?: string; dropped?: number; clipped?: string[]; where: { states: { name: string }[] } };
+type Range = { range: Poly[]; absent: Poly[]; note?: string; dropped?: number; where: { states: { name: string }[] } };
 const load = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
-const basemap = load('data/ranges/basemap.json') as { states: { name: string; polygons: Poly[] }[] };
 
 /** Whether a point is inside a ring (even-odd). */
 const inRing = (ring: number[][], x: number, y: number) => {
@@ -27,29 +26,21 @@ describe("Corrections to Little's ranges (RANGE_EDITS)", () => {
     }
   });
 
-  it('leave mockernut hickory out of Vermont and New Hampshire, and in Massachusetts', () => {
+  it("drop mockernut hickory's outliers and keep Little's main range as drawn", () => {
     const r = load('data/ranges/carya-tomentosa.json') as Range;
     expect(r.dropped).toBe(2);
-    const names = r.where.states.map((s) => s.name);
-    expect(names).not.toContain('Vermont');
-    expect(names).not.toContain('New Hampshire');
-    expect(names).toContain('Massachusetts');
     expect(inRange(r, -73.21, 44.48)).toBe(false); // Burlington
-    expect(inRange(r, -72.4, 43.0)).toBe(false); // the Connecticut valley in Vermont
-    expect(inRange(r, -72.6, 42.3)).toBe(true); // the same valley in Massachusetts
+    expect(inRange(r, -71.5, 43.6)).toBe(false); // central New Hampshire
+    expect(inRange(r, -72.6, 42.3)).toBe(true); // the Connecticut valley in Massachusetts
+    expect(r.where.states.map((s) => s.name)).toContain('Vermont'); // its southern edge, as Little drew it
   });
 
-  it('drop only whole areas inside a box, and clip at state lines', () => {
+  it('drop only whole areas inside a box', () => {
     const square = (x: number, y: number, d = 0.2): Poly => [[[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]];
     const out = applyRangeEdits({ range: [square(-73.3, 44.4), square(-80, 40)], absent: [] }, { drop: [[-73.6, 44.2, -72.7, 44.7]], note: 'n' });
     expect(out.range).toHaveLength(1);
     expect(out.dropped).toBe(1);
     expect(out.note).toBe('n');
-    // A square straddling the Vermont–Massachusetts line keeps only its Massachusetts half.
-    const clipped = applyRangeEdits({ range: [square(-73.0, 42.5, 0.4)], absent: [] }, { clip: ['Vermont'], note: 'n' }, basemap);
-    const ys = clipped.range.flatMap((p: Poly) => p[0]!.map((c) => c[1]!));
-    expect(Math.max(...ys)).toBeLessThan(42.8);
-    expect(() => applyRangeEdits({ range: [], absent: [] }, { clip: ['Nowhere'] }, basemap)).toThrow();
   });
 
   it('leave a range without an edit as it was', () => {

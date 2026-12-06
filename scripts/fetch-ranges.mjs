@@ -49,8 +49,10 @@ export const SYNONYMS = {
  * Corrections to Little's maps, applied every time they are fetched, so a
  * fetch never brings back what was taken out. `drop` lists boxes, [west,
  * south, east, north] in degrees: any area of the range lying wholly inside
- * one is left off. `clip` names states (basemap.json's names) the range is
- * cut back out of. `note` is shown under the species' map, saying so.
+ * one is left off. `note` is shown under the species' map, saying so. The rest
+ * of Little's drawing is kept as he drew it, even where later sources
+ * disagree near its edge: cutting it at a state line would draw a border
+ * that is no one's finding (tried and undone, December 2026).
  *
  * - Mockernut hickory (owner's decision, 6 December 2026): Little marks small
  *   outlying areas near Burlington (Charlotte to Colchester) and in central
@@ -60,45 +62,21 @@ export const SYNONYMS = {
  *   maps both treat it as absent from Vermont and New Hampshire, and nothing
  *   has been recorded in either state since. Silvics of North America still
  *   lists both states. Little's main range also reaches a little way into
- *   southern Vermont and New Hampshire (the Connecticut valley, southern Lake
- *   Champlain), so it is cut back at their borders too. docs/SPECIES-PAGES.md, Native ranges.
+ *   southern Vermont and New Hampshire; it is kept, and the note says so. docs/SPECIES-PAGES.md, Native ranges.
  */
 export const RANGE_EDITS = {
   'Carya tomentosa': {
     drop: [[-73.6, 44.2, -72.7, 44.7], [-71.8, 43.4, -71.2, 43.8]],
-    clip: ['Vermont', 'New Hampshire'],
-    note: "Little's 1971 atlas also shows it in southern Vermont and New Hampshire, with small outlying areas near Burlington and in central New Hampshire, apparently from old specimens. Current New England floras do not accept it in either state, so they are left off this map.",
+    note: "This is Little's 1971 map, which reaches into southern Vermont and New Hampshire; New England's current flora records it wild in neither state. Two small outlying areas he drew, near Burlington and in central New Hampshire, apparently from old specimens, are left off.",
   },
 };
 
-/**
- * A range with RANGE_EDITS' corrections for it applied; unchanged without.
- * `basemap` (basemap.json's shape) is needed only for `clip`.
- */
-export function applyRangeEdits(out, edit, basemap = null) {
+/** A range with RANGE_EDITS' corrections for it applied; unchanged without. */
+export function applyRangeEdits(out, edit) {
   if (!edit) return out;
-  const inside = (poly) => (edit.drop ?? []).some(([w, s, e, n]) => poly[0].every(([x, y]) => x >= w && x <= e && y >= s && y <= n));
-  let range = out.range.filter((poly) => !inside(poly));
-  const dropped = out.range.length - range.length;
-  if (edit.clip?.length) {
-    const states = basemap.states.filter((st) => edit.clip.includes(st.name));
-    if (states.length !== edit.clip.length) throw new Error(`clip: not all of ${edit.clip.join(', ')} are in the basemap`);
-    // Neighbouring states' outlines do not quite meet (the Connecticut River
-    // between Vermont and New Hampshire), which leaves thin slivers of range
-    // between them; small pieces within the clipped states' box are dropped.
-    const box = states.flatMap((st) => st.polygons.flatMap((poly) => poly[0]));
-    const [w, e] = [Math.min(...box.map((c) => c[0])), Math.max(...box.map((c) => c[0]))];
-    const [s, n] = [Math.min(...box.map((c) => c[1])), Math.max(...box.map((c) => c[1]))];
-    const sliver = (poly) => area(poly[0]) < 0.01 && poly[0].every(([x, y]) => x >= w && x <= e && y >= s && y <= n);
-    // Only areas reaching into the states' box are cut, so the rest of the
-    // range is left exactly as fetched.
-    const reaches = (poly) => poly[0].some(([x, y]) => x >= w && x <= e && y >= s && y <= n);
-    const cutOut = polygonClipping.difference(range.filter(reaches), ...states.map((st) => st.polygons))
-      .map((poly) => poly.map((ring) => ring.map(([x, y]) => [round(x), round(y)])))
-      .filter((poly) => !sliver(poly));
-    range = [...range.filter((poly) => !reaches(poly)), ...cutOut];
-  }
-  return { ...out, range, dropped, ...(edit.clip?.length ? { clipped: edit.clip } : {}), note: edit.note };
+  const inside = (poly) => edit.drop.some(([w, s, e, n]) => poly[0].every(([x, y]) => x >= w && x <= e && y >= s && y <= n));
+  const range = out.range.filter((poly) => !inside(poly));
+  return { ...out, range, dropped: out.range.length - range.length, note: edit.note };
 }
 
 /**
@@ -216,7 +194,7 @@ async function main() {
       atlasCode: code,
       range: merge(features.filter((f) => f.properties.CODE === 1)),
       absent: merge(features.filter((f) => f.properties.CODE === 0)),
-    }, RANGE_EDITS[name], basemap);
+    }, RANGE_EDITS[name]);
     // Which states it covers, for the sentence on its page (describeRange).
     out.where = rangeStates(out, basemap);
     const file = `${name.toLowerCase().replace(/\s+/g, '-')}.json`;
