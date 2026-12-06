@@ -78,7 +78,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 
 ## Introduced, native elsewhere in North America (43; kind `native-elsewhere`)
 
-**Queue batch 8 (A1 to A4 and B1 done 6 December 2026, written with the last three of queue batch 7; B2 to B4 still to do)**
+**Queue batch 8 (done 6 December 2026)**
 - A1. Pawpaw, *Asimina triloba* (`asimina-triloba`)
 - A2. Persimmon, *Diospyros virginiana* (`diospyros-virginiana`)
 - A3. Sourwood, *Oxydendrum arboreum* (`oxydendrum-arboreum`)
@@ -88,7 +88,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Willow oak, *Quercus phellos* (`quercus-phellos`)
 - B4. Shumard oak, *Quercus shumardii* (`quercus-shumardii`)
 
-**Queue batch 9**
+**Queue batch 9 (A1 to A4 and B1 done 6 December 2026, written with the last three of queue batch 8; B2 to B4 still to do)**
 - A1. Post oak, *Quercus stellata* (`quercus-stellata`)
 - A2. Overcup oak, *Quercus lyrata* (`quercus-lyrata`)
 - A3. Laurel oak, *Quercus hemisphaerica* (`quercus-hemisphaerica`)
