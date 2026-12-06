@@ -19,7 +19,7 @@ Flags: **mockernut hickory** (`carya-tomentosa`) has no origin in `taxa.csv`; se
 - B3. Chestnut oak, *Quercus montana* (`quercus-montana`)
 - B4. Red spruce, *Picea rubens* (`picea-rubens`)
 
-**Queue batch 2**
+**Queue batch 2 (done 6 December 2026)**
 - A1. Tamarack, *Larix laricina* (`larix-laricina`)
 - A2. Slippery elm, *Ulmus rubra* (`ulmus-rubra`)
 - A3. Eastern cottonwood, *Populus deltoides* (`populus-deltoides`)

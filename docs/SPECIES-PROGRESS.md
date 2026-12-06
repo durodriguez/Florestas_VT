@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 19 | 87% |
+| Not yet mapped: species | 176 | 27 | 88% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 38 | 85% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 189 | 90% |
+| **All** | 418 | 197 | 90% |
 
 ## Most often missing
 
-- ecosystem connections: 213 pages
+- ecosystem connections: 205 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -161,7 +161,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Siberian peashrub** (`caragana-arborescens`): ecosystem connections
 - [ ] **Smooth hydrangea** (`hydrangea-arborescens`): ecosystem connections
 - [ ] **Speckled alder** (`alnus-incana-rugosa`): ecosystem connections
-- [ ] **Virginia creeper** (`parthenocissus-quinquefolia`): ecosystem connections
 - [ ] **Virginia sweetspire** (`itea-virginica`): ecosystem connections
 - [ ] **Wintercreeper** (`euonymus-fortunei`): ecosystem connections
 - [ ] **American holly** (`ilex-opaca`): ecosystem connections
@@ -175,12 +174,9 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Autumn Gold ginkgo** (`ginkgo-biloba-autumn-gold`): know it by photos (4) (3 of 4)
 - [ ] **Balsam poplar** (`populus-balsamifera`): ecosystem connections
 - [ ] **Bigleaf linden** (`tilia-platyphyllos`): ecosystem connections
-- [ ] **Bitternut hickory** (`carya-cordiformis`): ecosystem connections
 - [ ] **Black alder** (`alnus-glutinosa`): ecosystem connections
 - [ ] **Black maple** (`acer-nigrum`): ecosystem connections
-- [ ] **Black willow** (`salix-nigra`): ecosystem connections
 - [ ] **Bosnian pine** (`pinus-heldreichii`): ecosystem connections
-- [ ] **Butternut** (`juglans-cinerea`): ecosystem connections
 - [ ] **Chinese chestnut** (`castanea-mollissima`): ecosystem connections
 - [ ] **Chinese fringetree** (`chionanthus-retusus`): ecosystem connections
 - [ ] **Chinkapin oak** (`quercus-muehlenbergii`): ecosystem connections
@@ -192,7 +188,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Cucumbertree magnolia** (`magnolia-acuminata`): ecosystem connections
 - [ ] **Devil's walkingstick** (`aralia-spinosa`): ecosystem connections
 - [ ] **Downy serviceberry** (`amelanchier-arborea`): ecosystem connections
-- [ ] **Eastern cottonwood** (`populus-deltoides`): ecosystem connections
 - [ ] **English walnut** (`juglans-regia`): ecosystem connections
 - [ ] **English yew** (`taxus-baccata`): ecosystem connections
 - [ ] **European ash** (`fraxinus-excelsior`): ecosystem connections
@@ -227,7 +222,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Peking willow** (`salix-matsudana`): know it by photos (4) (2 of 4)
 - [ ] **Persian ironwood** (`parrotia-persica`): ecosystem connections
 - [ ] **Persimmon** (`diospyros-virginiana`): ecosystem connections
-- [ ] **Pignut hickory** (`carya-glabra`): ecosystem connections
 - [ ] **Pin cherry** (`prunus-pennsylvanica`): ecosystem connections
 - [ ] **Pitch pine** (`pinus-rigida`): ecosystem connections
 - [ ] **Pond cypress** (`taxodium-ascendens`): ecosystem connections
@@ -244,7 +238,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Shantung maple** (`acer-truncatum`): ecosystem connections
 - [ ] **Siberian elm** (`ulmus-pumila`): ecosystem connections
 - [ ] **Sienna Glen maple** (`acer-x-freemanii-sienna-glen`): know it by notes (none on flowers)
-- [ ] **Slippery elm** (`ulmus-rubra`): ecosystem connections
 - [ ] **Sourwood** (`oxydendrum-arboreum`): ecosystem connections
 - [ ] **Southern catalpa** (`catalpa-bignonioides`): ecosystem connections
 - [ ] **Southern magnolia** (`magnolia-grandiflora`): ecosystem connections
@@ -253,7 +246,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Sweet crabapple** (`malus-coronaria`): ecosystem connections
 - [ ] **Swiss stone pine** (`pinus-cembra`): ecosystem connections
 - [ ] **Sycamore maple** (`acer-pseudoplatanus`): ecosystem connections
-- [ ] **Tamarack** (`larix-laricina`): ecosystem connections
 - [ ] **Tatarian maple** (`acer-tataricum`): ecosystem connections
 - [ ] **Tree of heaven** (`ailanthus-altissima`): ecosystem connections
 - [ ] **Umbrella magnolia** (`magnolia-tripetala`): ecosystem connections

@@ -318,6 +318,14 @@ Things the checks have taught so far:
 | Scarlet oak, *Quercus coccinea* | native tree (queue batch 1, 6 December) | 1,758 |
 | Chestnut oak, *Quercus montana* | native tree (queue batch 1, 6 December) | 1,981 |
 | Red spruce, *Picea rubens* | native tree (queue batch 1, 6 December) | 1,748 |
+| Tamarack, *Larix laricina* | native tree (queue batch 2, 6 December) | 1,799 |
+| Slippery elm, *Ulmus rubra* | native tree (queue batch 2, 6 December) | 1,611 |
+| Eastern cottonwood, *Populus deltoides* | native tree (queue batch 2, 6 December) | 1,778 |
+| Black willow, *Salix nigra* | native tree (queue batch 2, 6 December) | 1,576 |
+| Virginia creeper, *Parthenocissus quinquefolia* | native vine (queue batch 2, 6 December) | 1,616 |
+| Butternut, *Juglans cinerea* | native tree (queue batch 2, 6 December) | 1,680 |
+| Bitternut hickory, *Carya cordiformis* | native tree (queue batch 2, 6 December) | 1,857 |
+| Pignut hickory, *Carya glabra* | native tree (queue batch 2, 6 December) | 1,872 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -423,6 +431,36 @@ Elderberry's page says "underground stems"; MDC, USDA and NC State say root
 suckers. Single-study points: Rochester fruit-fat study (redosier), Hubbard
 Brook calcium watershed (red spruce), Webster and Nielsen 1984 (scarlet oak's
 ant-tended hairstreak), Kentucky bee ranking (winterberry).
+
+## Queue batch 2, 6 December 2026
+
+Tamarack, slippery elm, eastern cottonwood, black willow, Virginia creeper,
+butternut, bitternut hickory, pignut hickory. Same method as batch 1. Two
+helper reports were about 120,000 to 130,000 tokens each for four species, a
+little under batch 1's.
+
+What the checks corrected: Virginia creeper's berries are medium in fat
+(20 to 25 percent, Jenkins Arboretum), not low as drafted, and its bird names
+were cut because only a search summary named them; pignut hickory's thick
+bark does not protect it, FEIS says hickory's tight bark scars *more* than
+most; bitternut's mycorrhiza claim, the butternut's walnut sphinx, bears and
+pine claims, and hickory luna-moth and horned-devil repeats were cut. Tallamy
+counts as the 2009 reprint gives them: hickories 235, walnuts 129
+(black walnut and butternut together), Virginia creeper's genus 32, poplars
+368, willows 455, elms 213. Two summaries repeated their count and were
+trimmed. Spot-checked by hand against the Forest Service: pignut nuts "highly
+palatable" and hickory bark scarring, and the 65 percent weevil loss in
+Silvics. All held.
+
+**Page-text issues, not changed:** bitternut's page says its nuts are "too
+bitter for anything but squirrels" (FEIS, Silvics and Illinois Wildflowers say
+wildlife make little use of them, and none single out squirrels); pignut's
+page says its nuts are usually bitter, but FEIS calls them highly palatable
+(UF/IFAS says bitter, so the sources disagree); Virginia creeper's page says
+the berries are "harmless to birds", which was not checked. Single-source
+points: great gray owl nesting in tamarack (UNH, "reportedly"), the Ohio
+Indiana-bat study (bitternut, not used), the southern Illinois tanager and
+cuckoo foraging study (bitternut).
 
 ## Order of work
 
