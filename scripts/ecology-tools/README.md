@@ -4,6 +4,7 @@ Used for the 5 December 2026 campus batch (72 species). `$WORK` is any scratch
 folder (a session's scratchpad); make `drafts/`, `checked/` and `ctx/` in it.
 
 1. `python3 scripts/ecology-tools/mkctx.py $WORK <ids>` writes each page's existing text.
+1b. `python3 scripts/ecology-tools/fetch_sources.py $WORK <ids>` writes a short source pack per species, `$WORK/src/<id>.txt` (2,000 to 16,000 characters: Tallamy genus count, FEIS, Silvics, Illinois Wildflowers, NC State, Trees and Shrubs Online). Run it AFTER drafting, never before: the drafter must not see it. The checker reads it first and searches only for gaps.
 2. Drafter (Sonnet, no web): reads `rules.md` and `examples.txt`, writes `$WORK/drafts/<id>.json`.
 3. Checker (Sonnet; Opus only for heavily planted species): reads `checker.md`, writes `$WORK/checked/<id>.json`.
 4. `python3 scripts/ecology-tools/assemble.py $WORK <ids>`, then `npm run data`, `npm run build`, `npx vitest run`.
