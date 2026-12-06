@@ -128,14 +128,14 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Fraser fir, *Abies fraseri* (`abies-fraseri`)
 - B4. Grand fir, *Abies grandis* (`abies-grandis`)
 
-**Queue batch 13**
+**Queue batch 13 (done 6 December 2026)**
 - A1. Coast redwood, *Sequoia sempervirens* (`sequoia-sempervirens`)
 - A2. Giant sequoia, *Sequoiadendron giganteum* (`sequoiadendron-giganteum`)
 - A3. Osage orange, *Maclura pomifera* (`maclura-pomifera`)
 
 ## Introduced hybrids (14; kind `hybrid`)
 
-**Queue batch 14**
+**Queue batch 14 (done 6 December 2026; Yoshino, magnolias, Meserve holly and Ware oak are short, see HANDOFF)**
 - A1. London planetree, *Platanus x acerifolia* (`platanus-x-acerifolia`)
 - A2. Yoshino cherry, *Prunus x yedoensis* (`prunus-x-yedoensis`)
 - A3. Saucer magnolia, *Magnolia x soulangiana* (`magnolia-x-soulangiana`)
@@ -145,7 +145,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Hybrid witchhazel, *Hamamelis x intermedia* (`hamamelis-x-intermedia`)
 - B4. Blue holly, *Ilex x meserveae* (`ilex-x-meserveae`)
 
-**Queue batch 15**
+**Queue batch 15 (done 6 December 2026)**
 - A1. European linden, *Tilia x europaea* (`tilia-x-europaea`)
 - A2. Spaeth alder, *Alnus x spaethii* (`alnus-x-spaethii`)
 - A3. Crimson Spire oak, *Quercus x bimundorum* (`quercus-x-bimundorum`)
