@@ -136,7 +136,9 @@ Every page also now shows a browser-tab icon: the UVM mark everywhere
 except five tool pages (survey, steward, positions, tracer, imagery), each
 with its own icon drawn to match the survey's (`scripts/make-icons.mjs`).
 
-**6 December 2026, branch `claude/zen-euler-x4t621`:** batch 7, eight natives
+**Merged to `master` 6 December 2026 (owner said "merge it"); work continues on a new branch from `master`.**
+**Where to resume:** the next unmarked batch in [ECOSYSTEM-QUEUE.md](ECOSYSTEM-QUEUE.md) is queue batch 6 (only three left: cockspur hawthorn, apple serviceberry, mockernut hickory), best combined with the first invasives of queue batch 7 to make eight. Open question for the owner first: mockernut hickory's origin is blank in `taxa.csv`. Length guide (owner, 6 December): native trees 1,500-2,000 characters; native non-trees, foreign-introduced and hybrids 1,100-1,500. Maidenhair (1,653) is slightly over that and could be trimmed to ~1,400 by cutting the single-source bird-nest claim, the "minimal" erosion clause and shortening the soil-disagreement sentence; ninebark (994) is below the build floor and is deliberately short. Method, helper limits (Sonnet only, two at a time, 3-4 species each) and per-batch steps: ECOSYSTEM-CONNECTIONS.md and `scripts/ecology-tools/README.md`.
+**6 December 2026, branch `claude/zen-euler-x4t621` (now merged):** batch 7, eight natives
 with no mapped tree (American elm, white ash, quaking aspen, shagbark
 hickory, eastern redcedar, Allegheny serviceberry, staghorn sumac, highbush
 blueberry), written by the helper kit in `scripts/ecology-tools/`, no photos.
