@@ -16,7 +16,7 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
 | Not yet mapped: species | 176 | 135 | 97% |
-| Not yet mapped: hybrids | 16 | 7 | 87% |
+| Not yet mapped: hybrids | 16 | 7 | 88% |
 | Not yet mapped: cultivars and forms | 87 | 44 | 89% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
 | **All** | 418 | 318 | 96% |
@@ -25,7 +25,7 @@ from and count as filled. The same list, with links, is on the site at
 
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
-- ecosystem connections: 15 pages
+- ecosystem connections: 14 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
 - where it grows wild: 1 pages
@@ -42,7 +42,7 @@ from and count as filled. The same list, with links, is on the site at
 
 ## Not yet mapped: pages with gaps
 
-- [ ] **Hybrid paperbark maple** (`acer-griseum-x-maximowiczianum`): where it grows wild; ecosystem connections; crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
+- [ ] **Hybrid paperbark maple** (`acer-griseum-x-maximowiczianum`): where it grows wild; crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Ann magnolia** (`magnolia-ann`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
 - [ ] **PJM rhododendron** (`rhododendron-pjm`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
 - [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
