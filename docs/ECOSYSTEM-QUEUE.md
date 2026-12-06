@@ -59,14 +59,14 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Northern maidenhair fern, *Adiantum pedatum* (`adiantum-pedatum`)
 - B4. New York fern, *Amauropelta noveboracensis* (`amauropelta-noveboracensis`)
 
-**Queue batch 6**
+**Queue batch 6 (done 6 December 2026, with five invasives from batch 7)**
 - A1. Cockspur hawthorn, *Crataegus crus-galli* (`crataegus-crus-galli`)
 - A2. Apple serviceberry, *Amelanchier x grandiflora* (`amelanchier-x-grandiflora`)
 - A3. Mockernut hickory, *Carya tomentosa* (`carya-tomentosa`)
 
 ## Invasives not on campus (8; kind `invasive`)
 
-**Queue batch 7**
+**Queue batch 7 (A1 to A4 and B1 done 6 December 2026, written with queue batch 6; B2 to B4 still to do, best combined with the first five of batch 8)**
 - A1. Japanese barberry, *Berberis thunbergii* (`berberis-thunbergii`)
 - A2. Burning bush, *Euonymus alatus* (`euonymus-alatus`)
 - A3. Tree of heaven, *Ailanthus altissima* (`ailanthus-altissima`)

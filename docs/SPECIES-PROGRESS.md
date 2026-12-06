@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 44 | 89% |
+| Not yet mapped: species | 176 | 51 | 90% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
-| Not yet mapped: cultivars and forms | 87 | 38 | 85% |
+| Not yet mapped: cultivars and forms | 87 | 39 | 86% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 214 | 91% |
+| **All** | 418 | 222 | 91% |
 
 ## Most often missing
 
-- ecosystem connections: 181 pages
+- ecosystem connections: 171 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -55,7 +55,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Verdant Hills boxwood** (`buxus-verdant-hills`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Accolade elm** (`ulmus-morton`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Arnold horsechestnut** (`aesculus-x-arnoldiana`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Autumn Brilliance serviceberry** (`amelanchier-x-grandiflora-autumn-brilliance`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on bark, flowers)
 - [ ] **Cameo magnolia** (`magnolia-cameo`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Crimson Spire oak** (`quercus-x-bimundorum`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Donald Wyman crabapple** (`malus-donald-wyman`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
@@ -91,8 +90,8 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Pleniflora Japanese kerria** (`kerria-japonica-pleniflora`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Show Off forsythia** (`forsythia-x-intermedia-mindor`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **White Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodtwo`): ecosystem connections; know it by photos (4) (3 of 4)
-- [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Atlas cedar** (`cedrus-atlantica`): ecosystem connections; know it by photos (4) (1 of 4)
+- [ ] **Autumn Brilliance serviceberry** (`amelanchier-x-grandiflora-autumn-brilliance`): know it by photos (4) (2 of 4); know it by notes (none on bark, flowers)
 - [ ] **Blue ash** (`fraxinus-quadrangulata`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Cedar of Lebanon** (`cedrus-libani`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Chinese juniper** (`juniperus-chinensis`): ecosystem connections; know it by photos (4) (3 of 4)
@@ -120,10 +119,8 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Trident maple** (`acer-buergeranum`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Weeping cherry** (`prunus-subhirtella`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): ecosystem connections; know it by photos (4) (3 of 4)
-- [ ] **Amur honeysuckle** (`lonicera-maackii`): ecosystem connections
 - [ ] **Blackhaw** (`viburnum-prunifolium`): ecosystem connections
 - [ ] **Bottlebrush buckeye** (`aesculus-parviflora`): ecosystem connections
-- [ ] **Burning bush** (`euonymus-alatus`): ecosystem connections
 - [ ] **Bush honeysuckle** (`diervilla-lonicera`): know it by photos (4) (3 of 4)
 - [ ] **Carolina allspice** (`calycanthus-floridus`): ecosystem connections
 - [ ] **Catawba rhododendron** (`rhododendron-catawbiense`): ecosystem connections
@@ -131,15 +128,12 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (2 of 4)
 - [ ] **Common privet** (`ligustrum-vulgare`): ecosystem connections
 - [ ] **Creeping juniper** (`juniperus-horizontalis`): know it by photos (4) (3 of 4)
-- [ ] **Dwarf burning bush** (`euonymus-alatus-compactus`): ecosystem connections
 - [ ] **Hybrid witchhazel** (`hamamelis-x-intermedia`): ecosystem connections
 - [ ] **Inkberry** (`ilex-glabra`): ecosystem connections
-- [ ] **Japanese barberry** (`berberis-thunbergii`): ecosystem connections
 - [ ] **Japanese spirea** (`spiraea-japonica`): ecosystem connections
 - [ ] **Lady fern** (`athyrium-filix-femina`): know it by photos (4) (2 of 4)
 - [ ] **Mariesii doublefile viburnum** (`viburnum-plicatum-tomentosum-mariesii`): ecosystem connections
 - [ ] **Mugo pine** (`pinus-mugo`): ecosystem connections
-- [ ] **Multiflora rose** (`rosa-multiflora`): ecosystem connections
 - [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (1 of 4)
 - [ ] **Northern maidenhair fern** (`adiantum-pedatum`): know it by photos (4) (2 of 4)
 - [ ] **Oakleaf hydrangea** (`hydrangea-quercifolia`): ecosystem connections
@@ -158,6 +152,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **American smoketree** (`cotinus-obovatus`): ecosystem connections
 - [ ] **Amur chokecherry** (`prunus-maackii`): ecosystem connections
 - [ ] **Amur maple** (`acer-ginnala`): ecosystem connections
+- [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): know it by photos (4) (2 of 4)
 - [ ] **Armstrong Freeman maple** (`acer-x-freemanii-armstrong`): know it by notes (none on flowers)
 - [ ] **Atlantic white cedar** (`chamaecyparis-thyoides`): ecosystem connections
 - [ ] **Autumn Blaze maple** (`acer-x-freemanii-autumn-blaze`): know it by notes (none on flowers)
@@ -168,7 +163,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Chinese chestnut** (`castanea-mollissima`): ecosystem connections
 - [ ] **Chinese fringetree** (`chionanthus-retusus`): ecosystem connections
 - [ ] **Coast redwood** (`sequoia-sempervirens`): ecosystem connections
-- [ ] **Cockspur hawthorn** (`crataegus-crus-galli`): ecosystem connections
 - [ ] **Common larch** (`larix-decidua`): ecosystem connections
 - [ ] **Common pear** (`pyrus-communis`): ecosystem connections
 - [ ] **Contorted hazelnut** (`corylus-avellana`): ecosystem connections
@@ -199,7 +193,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Manchurian alder** (`alnus-hirsuta`): ecosystem connections
 - [ ] **Meader persimmon** (`diospyros-virginiana-meader`): ecosystem connections
 - [ ] **Mimosa** (`albizia-julibrissin`): ecosystem connections
-- [ ] **Mockernut hickory** (`carya-tomentosa`): ecosystem connections
 - [ ] **Ohio buckeye** (`aesculus-glabra`): ecosystem connections
 - [ ] **Oriental spruce** (`picea-orientalis`): ecosystem connections
 - [ ] **Osage orange** (`maclura-pomifera`): ecosystem connections
@@ -230,7 +223,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Swiss stone pine** (`pinus-cembra`): ecosystem connections
 - [ ] **Sycamore maple** (`acer-pseudoplatanus`): ecosystem connections
 - [ ] **Tatarian maple** (`acer-tataricum`): ecosystem connections
-- [ ] **Tree of heaven** (`ailanthus-altissima`): ecosystem connections
 - [ ] **Umbrella magnolia** (`magnolia-tripetala`): ecosystem connections
 - [ ] **Weeping willow** (`salix-babylonica`): ecosystem connections
 - [ ] **White poplar** (`populus-alba`): ecosystem connections
