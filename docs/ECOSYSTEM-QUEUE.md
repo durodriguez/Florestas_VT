@@ -49,7 +49,7 @@ Flags: **mockernut hickory** (`carya-tomentosa`) has no origin in `taxa.csv`; se
 - B3. Balsam poplar, *Populus balsamifera* (`populus-balsamifera`)
 - B4. Common juniper, *Juniperus communis* (`juniperus-communis`)
 
-**Queue batch 5**
+**Queue batch 5 (done 6 December 2026)**
 - A1. American bladdernut, *Staphylea trifolia* (`staphylea-trifolia`)
 - A2. Fragrant sumac, *Rhus aromatica* (`rhus-aromatica`)
 - A3. Bush honeysuckle, *Diervilla lonicera* (`diervilla-lonicera`)

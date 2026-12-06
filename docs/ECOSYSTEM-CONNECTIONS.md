@@ -342,6 +342,14 @@ Things the checks have taught so far:
 | Red mulberry, *Morus rubra* | native tree (queue batch 4, 6 December) | 1,975 |
 | Balsam poplar, *Populus balsamifera* | native tree (queue batch 4, 6 December) | 1,958 |
 | Common juniper, *Juniperus communis* | native shrub (queue batch 4, 6 December) | 1,907 |
+| American bladdernut, *Staphylea trifolia* | native shrub (queue batch 5, 6 December) | 1,413 |
+| Fragrant sumac, *Rhus aromatica* | native shrub (queue batch 5, 6 December) | 1,696 |
+| Bush honeysuckle, *Diervilla lonicera* | native shrub (queue batch 5, 6 December) | 1,413 |
+| Creeping juniper, *Juniperus horizontalis* | native shrub (queue batch 5, 6 December) | 1,978 |
+| Christmas fern, *Polystichum acrostichoides* | native fern (queue batch 5, 6 December) | 1,287 |
+| Lady fern, *Athyrium filix-femina* | native fern (queue batch 5, 6 December) | 1,258 |
+| Northern maidenhair fern, *Adiantum pedatum* | native fern (queue batch 5, 6 December) | 752 |
+| New York fern, *Amauropelta noveboracensis* | native fern (queue batch 5, 6 December) | 1,583 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -557,6 +565,45 @@ State's page for swamp cottonwood, so `fetch_sources.py` now rejects an NC
 State or Trees and Shrubs page that does not name the species. Single-study
 and single-source points: British juniper carpet moth, the *Phytophthora*
 dieback, the Massachusetts brochure, the Tanana tannin abstract.
+
+## Queue batch 5, 6 December 2026
+
+American bladdernut, fragrant sumac, bush honeysuckle, creeping juniper,
+Christmas fern, lady fern, northern maidenhair fern, New York fern. Source
+packs again. These are thin species: the shrub checker made 29 fetches beyond
+the pack and 156,000 tokens, the fern checker 26 beyond the pack and 129,000
+tokens. Four sections run under 1,500 characters and one under the build's
+1,100 floor: **maidenhair 752** (warns), New York fern 1,583, lady fern 1,258,
+Christmas fern 1,287, bladdernut 1,413 and bush honeysuckle 1,413. The
+checkers cut rather than pad (owner's rule), and the sources simply have
+little on them: Illinois Wildflowers calls what is known of lady and
+maidenhair ferns' animal associations "limited".
+
+What the checks corrected: *Andrena rhois*, the drafted sumac specialist bee,
+does not exist in the sources found (cut); hummingbirds on bush honeysuckle
+and the hummingbird clearwing moth (no source; the snowberry clearwing is
+documented, Illinois DNR and New York Metropolitan Flora); fern moths and
+sawflies on Christmas, lady and maidenhair ferns (cut; the pink-shaded fern
+moth is confirmed only on New York fern); the Pennsylvania study (Horsley,
+Stout and deCalesta 2003) names black cherry, not sugar maple, as the seedling
+the ferns interfere with; the maidenhair calcium claim (sources disagree);
+mycorrhiza on all four ferns (no source); creeping juniper's hairstreak
+(only a hybrid record) and its snakes and lizards (cut). Bladdernut's
+floating capsules rest on Missouri's conservation department alone. Sumac:
+sources disagree on browsing (moose and deer browse sumacs generally,
+Illinois Wildflowers; NC State rates fragrant sumac deer and rabbit
+resistant), and the text says so.
+
+**Page-text issues, not changed:** fragrant sumac's page says it is wild "from
+Vermont"; Native Plant Trust rates it uncommon there (S3) and says the eastern
+populations are considered introduced. Christmas fern's page says deer browse
+it only lightly; Illinois Wildflowers, Northern Woodlands and Maryland
+Extension say deer take it mainly in hard winters, and Maryland says
+overpopulated herds now graze it. Single-source points: lady fern's spore
+bank (one Spanish pine wood); New York fern's under-0.5-percent light
+(Penn State, for three ferns together); Christmas fern's ovenbird and veery
+nests (Northern Woodlands); creeping juniper's Montana grouse and mule deer
+percentages (FEIS).
 
 ## Order of work
 
