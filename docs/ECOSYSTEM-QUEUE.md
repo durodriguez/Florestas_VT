@@ -185,7 +185,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`)
 - B4. Bosnian pine, *Pinus heldreichii* (`pinus-heldreichii`)
 
-**Queue batch 19**
+**Queue batch 19 (done 6 December 2026)**
 - A1. Wintercreeper, *Euonymus fortunei* (`euonymus-fortunei`)
 - A2. Boston ivy, *Parthenocissus tricuspidata* (`parthenocissus-tricuspidata`)
 - A3. Old-fashioned weigela, *Weigela florida* (`weigela-florida`)
@@ -195,7 +195,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Goldenrain tree, *Koelreuteria paniculata* (`koelreuteria-paniculata`)
 - B4. Japanese pagoda tree, *Styphnolobium japonicum* (`styphnolobium-japonicum`)
 
-**Queue batch 20**
+**Queue batch 20 (done 6 December 2026; the two elms, hardy rubber tree, Persian ironwood and Mongolian linden are short)**
 - A1. Persian ironwood, *Parrotia persica* (`parrotia-persica`)
 - A2. Hardy rubber tree, *Eucommia ulmoides* (`eucommia-ulmoides`)
 - A3. Lacebark elm, *Ulmus parvifolia* (`ulmus-parvifolia`)
@@ -205,7 +205,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Mimosa, *Albizia julibrissin* (`albizia-julibrissin`)
 - B4. Black alder, *Alnus glutinosa* (`alnus-glutinosa`)
 
-**Queue batch 21**
+**Queue batch 21 (done 6 December 2026; Korean maple is very short, see HANDOFF)**
 - A1. Manchurian alder, *Alnus hirsuta* (`alnus-hirsuta`)
 - A2. Tatarian maple, *Acer tataricum* (`acer-tataricum`)
 - A3. Trident maple, *Acer buergerianum* (`acer-buergeranum`)
