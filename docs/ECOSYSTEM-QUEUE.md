@@ -155,7 +155,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 
 ## Introduced from outside North America (69; kind `foreign-introduced`)
 
-**Queue batch 16**
+**Queue batch 16 (done 6 December 2026; pear is short)**
 - A1. Weeping willow, *Salix babylonica* (`salix-babylonica`)
 - A2. White willow, *Salix alba* (`salix-alba`)
 - A3. Flowering cherry, *Prunus serrulata* (`prunus-serrulata`)
@@ -165,7 +165,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. English walnut, *Juglans regia* (`juglans-regia`)
 - B4. European ash, *Fraxinus excelsior* (`fraxinus-excelsior`)
 
-**Queue batch 17**
+**Queue batch 17 (done 6 December 2026; four are just under the floor)**
 - A1. Sycamore maple, *Acer pseudoplatanus* (`acer-pseudoplatanus`)
 - A2. Common larch, *Larix decidua* (`larix-decidua`)
 - A3. English yew, *Taxus baccata* (`taxus-baccata`)
@@ -175,7 +175,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Atlas cedar, *Cedrus atlantica* (`cedrus-atlantica`)
 - B4. Japanese cedar, *Cryptomeria japonica* (`cryptomeria-japonica`)
 
-**Queue batch 18**
+**Queue batch 18 (done 6 December 2026; all eight are under the floor, see HANDOFF)**
 - A1. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`)
 - A2. Serbian spruce, *Picea omorika* (`picea-omorika`)
 - A3. Oriental spruce, *Picea orientalis* (`picea-orientalis`)
