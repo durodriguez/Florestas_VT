@@ -215,7 +215,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Japanese angelica tree, *Aralia elata* (`aralia-elata`)
 - B4. Siberian peashrub, *Caragana arborescens* (`caragana-arborescens`)
 
-**Queue batch 22**
+**Queue batch 22 (done 6 December 2026)**
 - A1. Chinese redbud, *Cercis chinensis* (`cercis-chinensis`)
 - A2. Chinese fringetree, *Chionanthus retusus* (`chionanthus-retusus`)
 - A3. Japanese clethra, *Clethra barbinervis* (`clethra-barbinervis`)
@@ -225,7 +225,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`)
 - B4. Chinese juniper, *Juniperus chinensis* (`juniperus-chinensis`)
 
-**Queue batch 23**
+**Queue batch 23 (done 6 December 2026)**
 - A1. Star magnolia, *Magnolia stellata* (`magnolia-stellata`)
 - A2. Japanese flowering crabapple, *Malus floribunda* (`malus-floribunda`)
 - A3. Sargent crabapple, *Malus sargentii* (`malus-sargentii`)
@@ -235,7 +235,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. European bird cherry, *Prunus padus* (`prunus-padus`)
 - B4. Sawtooth oak, *Quercus acutissima* (`quercus-acutissima`)
 
-**Queue batch 24**
+**Queue batch 24 (done 6 December 2026)**
 - A1. Ghost bramble, *Rubus thibetanus* (`rubus-thibetanus`)
 - A2. Japanese snowbell, *Styrax japonicus* (`styrax-japonicus`)
 - A3. Peking lilac, *Syringa pekinensis* (`syringa-pekinensis`)
@@ -244,7 +244,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 
 ## Cultivars whose species has no page of its own (18; kind `hybrid-or-cultivar-no-parent`)
 
-**Queue batch 25**
+**Queue batch 25 (done 6 December 2026)**
 - A1. Speckled alder, *Alnus incana subsp. rugosa* (`alnus-incana-rugosa`)
 - A2. Royal Frost birch, *Betula 'Penci 2'* (`betula-penci-2`)
 - A3. Verdant Hills boxwood, *Buxus 'Verdant Hills'* (`buxus-verdant-hills`)
@@ -254,7 +254,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Blue Chiffon rose of Sharon, *Hibiscus syriacus 'Notwoodthree'* (`hibiscus-syriacus-notwoodthree`)
 - B4. White Chiffon rose of Sharon, *Hibiscus syriacus 'Notwoodtwo'* (`hibiscus-syriacus-notwoodtwo`)
 
-**Queue batch 26**
+**Queue batch 26 (done 6 December 2026)**
 - A1. Adagio maiden grass, *Miscanthus sinensis 'Adagio'* (`miscanthus-sinensis-adagio`)
 - A2. Gracillimus maiden grass, *Miscanthus sinensis 'Gracillimus'* (`miscanthus-sinensis-gracillimus`)
 - A3. Dwarf Everbearing black mulberry, *Morus nigra 'Dwarf Everbearing'* (`morus-nigra-dwarf-everbearing`)
@@ -264,7 +264,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Triple Crown thornless blackberry, *Rubus 'Triple Crown'* (`rubus-triple-crown`)
 - B4. Miss Kim lilac, *Syringa pubescens subsp. patula 'Miss Kim'* (`syringa-pubescens-patula-miss-kim`)
 
-**Queue batch 27**
+**Queue batch 27 (done 6 December 2026)**
 - A1. Harvest Gold linden, *Tilia 'Harvest Gold'* (`tilia-x-mongolica`)
 - A2. Mariesii doublefile viburnum, *Viburnum plicatum f. tomentosum 'Mariesii'* (`viburnum-plicatum-tomentosum-mariesii`)
 
