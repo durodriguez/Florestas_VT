@@ -140,7 +140,7 @@ with its own icon drawn to match the survey's (`scripts/make-icons.mjs`).
 with no mapped tree (American elm, white ash, quaking aspen, shagbark
 hickory, eastern redcedar, Allegheny serviceberry, staghorn sumac, highbush
 blueberry), written by the helper kit in `scripts/ecology-tools/`, no photos.
-Next: **take the next batch from [ECOSYSTEM-QUEUE.md](ECOSYSTEM-QUEUE.md)**, which fixes the order for every species still without a section. (Older note: the remaining natives not on campus (list: `data/taxa.csv` origin
+Queue batch 1 (redosier dogwood, winterberry, elderberry, chokecherry, black, scarlet and chestnut oak, red spruce) was done the same day; the Ragin' Red cultivar looks mis-identified (see ECOSYSTEM-CONNECTIONS.md). Next: **take the next unmarked batch from [ECOSYSTEM-QUEUE.md](ECOSYSTEM-QUEUE.md)**, which fixes the order for every species still without a section. (Older note: the remaining natives not on campus (list: `data/taxa.csv` origin
 `vermont-native`, no row in `ecology.csv`, no trees; red spruce, tamarack,
 American plum, pitch pine, red-osier dogwood, bitternut hickory next), then
 introduced species, then the rest.) Details and the one page-text issue

@@ -310,6 +310,14 @@ Things the checks have taught so far:
 | Allegheny serviceberry, *Amelanchier laevis* | native shrub (not on campus, 6 December) | 1,545 |
 | Staghorn sumac, *Rhus typhina* | native shrub (not on campus, 6 December) | 1,968 |
 | Highbush blueberry, *Vaccinium corymbosum* | native shrub (not on campus, 6 December) | 1,981 |
+| Redosier dogwood, *Cornus sericea* | native shrub (queue batch 1, 6 December) | 1,727 |
+| Winterberry, *Ilex verticillata* | native shrub (queue batch 1, 6 December) | 1,509 |
+| American elderberry, *Sambucus canadensis* | native shrub (queue batch 1, 6 December) | 1,505 |
+| Chokecherry, *Prunus virginiana* | native shrub (queue batch 1, 6 December) | 1,624 |
+| Black oak, *Quercus velutina* | native tree (queue batch 1, 6 December) | 1,984 |
+| Scarlet oak, *Quercus coccinea* | native tree (queue batch 1, 6 December) | 1,758 |
+| Chestnut oak, *Quercus montana* | native tree (queue batch 1, 6 December) | 1,981 |
+| Red spruce, *Picea rubens* | native tree (queue batch 1, 6 December) | 1,748 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -381,6 +389,36 @@ staghorn itself, and on Minnesota extension and Illinois Wildflowers for sumac
 generally. Page-text issue found and not changed: highbush blueberry's page
 says its leaves feed brown elfin caterpillars; the sources found name other
 heath-family hosts, not highbush blueberry.
+
+## Queue batch 1, 6 December 2026
+
+Redosier dogwood, winterberry, American elderberry, chokecherry, black oak,
+scarlet oak, chestnut oak, red spruce. Same method (two Sonnet drafters, two
+Sonnet checkers), with each checker told which sites are dead from a cloud
+session and asked to keep a verbatim quote per claim; two figures spot-checked
+against FEIS by hand (scarlet oak cavities 21.2 percent; chestnut oak acorns
+0.5 percent buried) and both held.
+
+What the checks corrected: winterberry's frost-softened berries and spring azure
+on holly (no source; dropped); the dogwood sawfly (no source); the Tallamy
+count for cherries and plums is 429, not the remembered 456; black oak is
+intermediate, not intolerant, in shade; the Millbrook mouse-and-tick study is
+about oaks generally and already on the red oak page; the red spruce
+acid-rain paragraph duplicated the page's pests line and was replaced by the
+Hubbard Brook calcium experiment. Elderberry's nectar is hedged because
+sources disagree.
+
+**Page-data issue, not changed:** `cornus-sericea-ragin-red` is described on
+its page as a redosier dogwood with red winter stems, but nurseries list
+'Ragin' Red' as *Cornus florida* 'JN13' (patent PP29,424), a flowering
+dogwood with dark red bracts. Until the owner decides, every redosier
+paragraph is marked `cultivars` `no`, so the cultivar borrows nothing.
+Chokecherry's *Wildlife shelter* paragraph is `no` for 'Canada Red' (NDSU says
+it was grafted to reduce suckering). Winterberry has no section on a cultivar.
+Elderberry's page says "underground stems"; MDC, USDA and NC State say root
+suckers. Single-study points: Rochester fruit-fat study (redosier), Hubbard
+Brook calcium watershed (red spruce), Webster and Nielsen 1984 (scarlet oak's
+ant-tended hairstreak), Kentucky bee ranking (winterberry).
 
 ## Order of work
 
