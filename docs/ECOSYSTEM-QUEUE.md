@@ -66,7 +66,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 
 ## Invasives not on campus (8; kind `invasive`)
 
-**Queue batch 7 (A1 to A4 and B1 done 6 December 2026, written with queue batch 6; B2 to B4 still to do, best combined with the first five of batch 8)**
+**Queue batch 7 (done 6 December 2026)**
 - A1. Japanese barberry, *Berberis thunbergii* (`berberis-thunbergii`)
 - A2. Burning bush, *Euonymus alatus* (`euonymus-alatus`)
 - A3. Tree of heaven, *Ailanthus altissima* (`ailanthus-altissima`)
@@ -78,7 +78,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 
 ## Introduced, native elsewhere in North America (43; kind `native-elsewhere`)
 
-**Queue batch 8**
+**Queue batch 8 (A1 to A4 and B1 done 6 December 2026, written with the last three of queue batch 7; B2 to B4 still to do)**
 - A1. Pawpaw, *Asimina triloba* (`asimina-triloba`)
 - A2. Persimmon, *Diospyros virginiana* (`diospyros-virginiana`)
 - A3. Sourwood, *Oxydendrum arboreum* (`oxydendrum-arboreum`)

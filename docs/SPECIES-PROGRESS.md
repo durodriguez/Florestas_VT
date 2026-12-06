@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 51 | 90% |
+| Not yet mapped: species | 176 | 59 | 90% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
-| Not yet mapped: cultivars and forms | 87 | 39 | 86% |
+| Not yet mapped: cultivars and forms | 87 | 40 | 86% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 222 | 91% |
+| **All** | 418 | 231 | 92% |
 
 ## Most often missing
 
-- ecosystem connections: 171 pages
+- ecosystem connections: 162 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -151,7 +151,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **American holly** (`ilex-opaca`): ecosystem connections
 - [ ] **American smoketree** (`cotinus-obovatus`): ecosystem connections
 - [ ] **Amur chokecherry** (`prunus-maackii`): ecosystem connections
-- [ ] **Amur maple** (`acer-ginnala`): ecosystem connections
 - [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): know it by photos (4) (2 of 4)
 - [ ] **Armstrong Freeman maple** (`acer-x-freemanii-armstrong`): know it by notes (none on flowers)
 - [ ] **Atlantic white cedar** (`chamaecyparis-thyoides`): ecosystem connections
@@ -166,7 +165,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Common larch** (`larix-decidua`): ecosystem connections
 - [ ] **Common pear** (`pyrus-communis`): ecosystem connections
 - [ ] **Contorted hazelnut** (`corylus-avellana`): ecosystem connections
-- [ ] **Cucumbertree magnolia** (`magnolia-acuminata`): ecosystem connections
 - [ ] **Devil's walkingstick** (`aralia-spinosa`): ecosystem connections
 - [ ] **English walnut** (`juglans-regia`): ecosystem connections
 - [ ] **English yew** (`taxus-baccata`): ecosystem connections
@@ -191,16 +189,13 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Loebner magnolia** (`magnolia-x-loebneri`): ecosystem connections
 - [ ] **London planetree** (`platanus-x-acerifolia`): ecosystem connections
 - [ ] **Manchurian alder** (`alnus-hirsuta`): ecosystem connections
-- [ ] **Meader persimmon** (`diospyros-virginiana-meader`): ecosystem connections
 - [ ] **Mimosa** (`albizia-julibrissin`): ecosystem connections
 - [ ] **Ohio buckeye** (`aesculus-glabra`): ecosystem connections
 - [ ] **Oriental spruce** (`picea-orientalis`): ecosystem connections
 - [ ] **Osage orange** (`maclura-pomifera`): ecosystem connections
-- [ ] **Pawpaw** (`asimina-triloba`): ecosystem connections
 - [ ] **Pecan** (`carya-illinoinensis`): ecosystem connections
 - [ ] **Peking willow** (`salix-matsudana`): know it by photos (4) (2 of 4)
 - [ ] **Persian ironwood** (`parrotia-persica`): ecosystem connections
-- [ ] **Persimmon** (`diospyros-virginiana`): ecosystem connections
 - [ ] **Pond cypress** (`taxodium-ascendens`): ecosystem connections
 - [ ] **Post oak** (`quercus-stellata`): ecosystem connections
 - [ ] **Princeton Sentry ginkgo** (`ginkgo-biloba-princeton-sentry`): know it by photos (4) (3 of 4)
@@ -212,11 +207,8 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Scarlet oak** (`quercus-coccinea`): know it by photos (4) (3 of 4)
 - [ ] **Serbian spruce** (`picea-omorika`): ecosystem connections
 - [ ] **Shantung maple** (`acer-truncatum`): ecosystem connections
-- [ ] **Siberian elm** (`ulmus-pumila`): ecosystem connections
 - [ ] **Sienna Glen maple** (`acer-x-freemanii-sienna-glen`): know it by notes (none on flowers)
-- [ ] **Sourwood** (`oxydendrum-arboreum`): ecosystem connections
 - [ ] **Southern catalpa** (`catalpa-bignonioides`): ecosystem connections
-- [ ] **Southern magnolia** (`magnolia-grandiflora`): ecosystem connections
 - [ ] **Star magnolia** (`magnolia-stellata`): ecosystem connections
 - [ ] **Sugarberry** (`celtis-laevigata`): ecosystem connections
 - [ ] **Sweet crabapple** (`malus-coronaria`): ecosystem connections
@@ -225,7 +217,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Tatarian maple** (`acer-tataricum`): ecosystem connections
 - [ ] **Umbrella magnolia** (`magnolia-tripetala`): ecosystem connections
 - [ ] **Weeping willow** (`salix-babylonica`): ecosystem connections
-- [ ] **White poplar** (`populus-alba`): ecosystem connections
 - [ ] **White willow** (`salix-alba`): ecosystem connections
 - [ ] **Wichita Blue juniper** (`juniperus-scopulorum-wichita-blue`): ecosystem connections
 - [ ] **Willow oak** (`quercus-phellos`): ecosystem connections
