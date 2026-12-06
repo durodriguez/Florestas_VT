@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 84 | 92% |
+| Not yet mapped: species | 176 | 86 | 92% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 41 | 86% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 257 | 93% |
+| **All** | 418 | 259 | 93% |
 
 ## Most often missing
 
-- ecosystem connections: 128 pages
+- ecosystem connections: 125 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -93,7 +93,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Chinese juniper** (`juniperus-chinensis`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Copper Curls Peking lilac** (`syringa-pekinensis-copper-curls`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Elizabeth magnolia** (`magnolia-elizabeth`): ecosystem connections; know it by photos (4) (1 of 4)
-- [ ] **Fraser fir** (`abies-fraseri`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Hardy rubber tree** (`eucommia-ulmoides`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Japanese elm** (`ulmus-davidiana-japonica`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Japanese flowering crabapple** (`malus-floribunda`): ecosystem connections; know it by photos (4) (2 of 4)
@@ -155,10 +154,10 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **European bird cherry** (`prunus-padus`): ecosystem connections
 - [ ] **European linden** (`tilia-x-europaea`): ecosystem connections
 - [ ] **Flowering cherry** (`prunus-serrulata`): ecosystem connections
+- [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (2 of 4)
 - [ ] **Giant sequoia** (`sequoiadendron-giganteum`): ecosystem connections
 - [ ] **Golden weeping willow** (`salix-alba-tristis`): ecosystem connections
 - [ ] **Goldenrain tree** (`koelreuteria-paniculata`): ecosystem connections
-- [ ] **Grand fir** (`abies-grandis`): ecosystem connections
 - [ ] **Japanese angelica tree** (`aralia-elata`): ecosystem connections
 - [ ] **Japanese cedar** (`cryptomeria-japonica`): ecosystem connections
 - [ ] **Japanese clethra** (`clethra-barbinervis`): ecosystem connections
@@ -168,7 +167,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Japanese white pine** (`pinus-parviflora`): ecosystem connections
 - [ ] **Lacebark pine** (`pinus-bungeana`): ecosystem connections
 - [ ] **Laurel oak** (`quercus-hemisphaerica`): know it by photos (4) (3 of 4)
-- [ ] **Limber pine** (`pinus-flexilis`): ecosystem connections
 - [ ] **Loebner magnolia** (`magnolia-x-loebneri`): ecosystem connections
 - [ ] **London planetree** (`platanus-x-acerifolia`): ecosystem connections
 - [ ] **Manchurian alder** (`alnus-hirsuta`): ecosystem connections

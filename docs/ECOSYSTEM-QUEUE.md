@@ -118,7 +118,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Shellbark hickory, *Carya laciniosa* (`carya-laciniosa`)
 - B4. American smoketree, *Cotinus obovatus* (`cotinus-obovatus`)
 
-**Queue batch 12 (A1 to B1 done 6 December 2026, with B2 to B4 to do)**
+**Queue batch 12 (A1 to B4 done 6 December 2026; batch complete)**
 - A1. Green hawthorn, *Crataegus viridis* (`crataegus-viridis`)
 - A2. Blue ash, *Fraxinus quadrangulata* (`fraxinus-quadrangulata`)
 - A3. Atlantic white cedar, *Chamaecyparis thyoides* (`chamaecyparis-thyoides`)
