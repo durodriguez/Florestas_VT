@@ -23,12 +23,12 @@ from and count as filled. The same list, with links, is on the site at
 
 ## Most often missing
 
-- ecosystem connections: 214 pages
-- know it by photos (4): 93 pages
+- ecosystem connections: 213 pages
+- know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
+- worth knowing (3): 2 pages
 - where it grows wild: 1 pages
-- worth knowing (3): 1 pages
 
 ## On campus: pages with gaps
 
@@ -120,6 +120,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Peach** (`prunus-persica`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Peking lilac** (`syringa-pekinensis`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Purple leaf plum** (`prunus-cerasifera`): ecosystem connections; know it by photos (4) (3 of 4)
+- [ ] **Ragin' Red flowering dogwood** (`cornus-florida-ragin-red`): worth knowing (3) (2 of 3); know it by photos (4) (3 of 4)
 - [ ] **Russian hawthorn** (`crataegus-ambigua`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Shellbark hickory** (`carya-laciniosa`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Shumard oak** (`quercus-shumardii`): ecosystem connections; know it by photos (4) (3 of 4)
@@ -153,7 +154,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Old-fashioned weigela** (`weigela-florida`): ecosystem connections
 - [ ] **Ostrich fern** (`matteuccia-struthiopteris`): know it by photos (4) (2 of 4)
 - [ ] **Panicle hydrangea** (`hydrangea-paniculata`): ecosystem connections
-- [ ] **Ragin Red redosier dogwood** (`cornus-sericea-ragin-red`): ecosystem connections
 - [ ] **Red buckeye** (`aesculus-pavia`): ecosystem connections
 - [ ] **Sargent crabapple** (`malus-sargentii`): ecosystem connections
 - [ ] **Shadblow serviceberry** (`amelanchier-canadensis`): ecosystem connections

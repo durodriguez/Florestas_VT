@@ -408,12 +408,16 @@ acid-rain paragraph duplicated the page's pests line and was replaced by the
 Hubbard Brook calcium experiment. Elderberry's nectar is hedged because
 sources disagree.
 
-**Page-data issue, not changed:** `cornus-sericea-ragin-red` is described on
-its page as a redosier dogwood with red winter stems, but nurseries list
-'Ragin' Red' as *Cornus florida* 'JN13' (patent PP29,424), a flowering
-dogwood with dark red bracts. Until the owner decides, every redosier
-paragraph is marked `cultivars` `no`, so the cultivar borrows nothing.
-Chokecherry's *Wildlife shelter* paragraph is `no` for 'Canada Red' (NDSU says
+**Ragin' Red corrected (owner, 6 December 2026):** the plant was filed as a
+redosier dogwood. It is *Cornus florida* 'JN13' (US plant patent PP29,424:
+open-pollinated seedling from Belvidere, Tennessee, selected 2011; developing
+leaves dark red, autumn leaves dark red to orange; sellers call the bracts
+the reddest of any dogwood; Sooner Plant Farm and Wayside Gardens give zones
+5 to 8, 20 to 25 feet tall). Its taxa row is now `cornus-florida-ragin-red`
+with its own description and fun fact (checked against the patent and
+Sooner Plant Farm), and it borrows flowering dogwood's section. Redosier
+dogwood's paragraphs are `cultivars` blank again. The owner has a specimen
+bought from Sooner Plant Farm; it is not yet on the map. Chokecherry's *Wildlife shelter* paragraph is `no` for 'Canada Red' (NDSU says
 it was grafted to reduce suckering). Winterberry has no section on a cultivar.
 Elderberry's page says "underground stems"; MDC, USDA and NC State say root
 suckers. Single-study points: Rochester fruit-fat study (redosier), Hubbard

@@ -450,7 +450,7 @@ this section is ticked.
 - [x] **Princeton Sentry ginkgo** (*Ginkgo biloba 'Princeton Sentry'*, `ginkgo-biloba-princeton-sentry`): fun fact
 - [x] **Purple leaf plum** (*Prunus cerasifera*, `prunus-cerasifera`): fun fact
 - [x] **Quaking aspen** (*Populus tremuloides*, `populus-tremuloides`): fun fact
-- [x] **Ragin Red redosier dogwood** (*Cornus sericea 'Ragin Red'*, `cornus-sericea-ragin-red`): description + fun fact
+- [x] **Ragin Red redosier dogwood** (*Cornus sericea 'Ragin Red'*, `cornus-florida-ragin-red`): description + fun fact
 - [x] **Red maple** (*Acer rubrum*, `acer-rubrum`): description + fun fact
 - [x] **Red mulberry** (*Morus rubra*, `morus-rubra`): fun fact
 - [x] **Red Sunset red maple** (*Acer rubrum 'Red Sunset'*, `acer-rubrum-red-sunset`): fun fact

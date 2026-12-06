@@ -156,7 +156,7 @@ growth: there is no one species to describe.
 | cornus-officinalis | sun to part shade | medium | NC State; Morton |
 | cornus-racemosa | sun to part shade | slow | NC State; Morton |
 | cornus-sericea | sun to part shade | fast | NC State; Morton |
-| cornus-sericea-ragin-red | sun to part shade | fast | as cornus-sericea |
+| cornus-florida-ragin-red | part shade | medium | as cornus-florida |
 | corylus-avellana | sun to part shade | medium | NC State |
 | corylus-colurna | sun to part shade | slow to medium | NC State |
 | cotinus-coggygria | full sun | medium to fast | NC State |
