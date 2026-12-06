@@ -39,7 +39,7 @@ Flags: **mockernut hickory** (`carya-tomentosa`) has no origin in `taxa.csv`; se
 - B3. Black chokeberry, *Aronia melanocarpa* (`aronia-melanocarpa`)
 - B4. Buttonbush, *Cephalanthus occidentalis* (`cephalanthus-occidentalis`)
 
-**Queue batch 4**
+**Queue batch 4 (done 6 December 2026)**
 - A1. Pitch pine, *Pinus rigida* (`pinus-rigida`)
 - A2. Black maple, *Acer nigrum* (`acer-nigrum`)
 - A3. Pin cherry, *Prunus pensylvanica* (`prunus-pennsylvanica`)

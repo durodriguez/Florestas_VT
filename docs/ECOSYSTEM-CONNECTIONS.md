@@ -334,6 +334,14 @@ Things the checks have taught so far:
 | Shadblow serviceberry, *Amelanchier canadensis* | native shrub (queue batch 3, 6 December) | 1,914 |
 | Black chokeberry, *Aronia melanocarpa* | native shrub (queue batch 3, 6 December) | 1,598 |
 | Buttonbush, *Cephalanthus occidentalis* | native shrub (queue batch 3, 6 December) | 1,925 |
+| Pitch pine, *Pinus rigida* | native tree (queue batch 4, 6 December) | 1,979 |
+| Black maple, *Acer nigrum* | native tree (queue batch 4, 6 December) | 1,727 |
+| Pin cherry, *Prunus pensylvanica* | native tree (queue batch 4, 6 December) | 1,900 |
+| American plum, *Prunus americana* | native tree (queue batch 4, 6 December) | 1,853 |
+| Chinkapin oak, *Quercus muehlenbergii* | native tree (queue batch 4, 6 December) | 1,939 |
+| Red mulberry, *Morus rubra* | native tree (queue batch 4, 6 December) | 1,975 |
+| Balsam poplar, *Populus balsamifera* | native tree (queue batch 4, 6 December) | 1,958 |
+| Common juniper, *Juniperus communis* | native shrub (queue batch 4, 6 December) | 1,907 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -513,6 +521,42 @@ or drop the warning. Single-source points: the Burgess et al. 2014
 apomixis counts for shadblow (seen as an abstract snippet only); the New York
 1996 leaf-beetle date (dontmovefirewood.org); nannyberry's nest-site list is
 for viburnums as a group, and says so.
+
+## Queue batch 4, 6 December 2026
+
+Pitch pine, black maple, pin cherry, American plum, chinkapin oak, red
+mulberry, balsam poplar, common juniper. Source packs again. Checkers used
+156,000 and 157,000 tokens, 22 and 47 tool calls, 3.8 and 6.7 minutes: more
+tokens than batch 3's (117,000 and 120,000), because the packs were bigger
+(8,700 to 20,000 characters against 2,600 to 16,000) and these species have
+more to check; searching was still well under batches 1 and 2.
+
+What the checks corrected: black maple's sapsucker, hummingbird and
+calcium-litter claims are known for maples in general, not shown for black
+maple, so were cut; pin cherry's Hubbard Brook claim was cut (FEIS says only
+that it "sequesters nutrients that might otherwise be lost"); the pitch pine
+southern-beetle spread, pine devil moth, Vermont sites and mine-spoil
+plantings were dropped, and the Massachusetts barrens brochure credits scrub
+oak, not pitch pine, with feeding 16 of 56 moths of concern; the drafter's
+"about 370" poplar count is 358; litter claims for chinkapin, red mulberry
+and balsam poplar were all dropped, and the one study found on balsam poplar
+(Schimel, Cates and Ruess 1998, Tanana floodplain; abstract only) points the
+other way: its tannins slow decomposition in alder soils. Juniper's gall
+midge, rust and arbuscular mycorrhiza claims were dropped; Britain's juniper
+carpet moth and the *Phytophthora* decline are kept, each on one source.
+Tallamy counts are the January 2022 reprint's: oaks 518, poplars 358, pines
+191, maples 287, cherries and plums 429; it has no entry for *Morus* or
+*Juniperus*, and the text gives none. Spot-checked by hand: pin cherry's "at
+least 25 nongame birds" in FEIS, and the Tallamy counts in the PDF.
+
+**Page-text issues, not changed:** red mulberry's page blames hybridization for
+its scarcity, while Silvics and FEIS say "possibly a bacterial disease"; the
+chinkapin fun fact says its acorns have "far less tannin than most", which
+the checker could not verify either way. The pack for balsam poplar held NC
+State's page for swamp cottonwood, so `fetch_sources.py` now rejects an NC
+State or Trees and Shrubs page that does not name the species. Single-study
+and single-source points: British juniper carpet moth, the *Phytophthora*
+dieback, the Massachusetts brochure, the Tanana tannin abstract.
 
 ## Order of work
 

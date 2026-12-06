@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 35 | 88% |
+| Not yet mapped: species | 176 | 42 | 89% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 38 | 85% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 205 | 91% |
+| **All** | 418 | 212 | 91% |
 
 ## Most often missing
 
-- ecosystem connections: 197 pages
+- ecosystem connections: 189 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -82,7 +82,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Bush honeysuckle** (`diervilla-lonicera`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Chinese redbud** (`cercis-chinensis`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Christmas fern** (`polystichum-acrostichoides`): ecosystem connections; know it by photos (4) (1 of 4)
-- [ ] **Common juniper** (`juniperus-communis`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Creeping cotoneaster** (`cotoneaster-adpressus`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Creeping juniper** (`juniperus-horizontalis`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Dwarf fothergilla** (`fothergilla-gardenii`): ecosystem connections; know it by photos (4) (3 of 4)
@@ -134,6 +133,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Burning bush** (`euonymus-alatus`): ecosystem connections
 - [ ] **Carolina allspice** (`calycanthus-floridus`): ecosystem connections
 - [ ] **Catawba rhododendron** (`rhododendron-catawbiense`): ecosystem connections
+- [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (2 of 4)
 - [ ] **Common privet** (`ligustrum-vulgare`): ecosystem connections
 - [ ] **Dwarf burning bush** (`euonymus-alatus-compactus`): ecosystem connections
 - [ ] **Fragrant sumac** (`rhus-aromatica`): ecosystem connections
@@ -157,7 +157,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Virginia sweetspire** (`itea-virginica`): ecosystem connections
 - [ ] **Wintercreeper** (`euonymus-fortunei`): ecosystem connections
 - [ ] **American holly** (`ilex-opaca`): ecosystem connections
-- [ ] **American plum** (`prunus-americana`): ecosystem connections
 - [ ] **American smoketree** (`cotinus-obovatus`): ecosystem connections
 - [ ] **Amur chokecherry** (`prunus-maackii`): ecosystem connections
 - [ ] **Amur maple** (`acer-ginnala`): ecosystem connections
@@ -165,14 +164,11 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Atlantic white cedar** (`chamaecyparis-thyoides`): ecosystem connections
 - [ ] **Autumn Blaze maple** (`acer-x-freemanii-autumn-blaze`): know it by notes (none on flowers)
 - [ ] **Autumn Gold ginkgo** (`ginkgo-biloba-autumn-gold`): know it by photos (4) (3 of 4)
-- [ ] **Balsam poplar** (`populus-balsamifera`): ecosystem connections
 - [ ] **Bigleaf linden** (`tilia-platyphyllos`): ecosystem connections
 - [ ] **Black alder** (`alnus-glutinosa`): ecosystem connections
-- [ ] **Black maple** (`acer-nigrum`): ecosystem connections
 - [ ] **Bosnian pine** (`pinus-heldreichii`): ecosystem connections
 - [ ] **Chinese chestnut** (`castanea-mollissima`): ecosystem connections
 - [ ] **Chinese fringetree** (`chionanthus-retusus`): ecosystem connections
-- [ ] **Chinkapin oak** (`quercus-muehlenbergii`): ecosystem connections
 - [ ] **Coast redwood** (`sequoia-sempervirens`): ecosystem connections
 - [ ] **Cockspur hawthorn** (`crataegus-crus-galli`): ecosystem connections
 - [ ] **Common larch** (`larix-decidua`): ecosystem connections
@@ -214,13 +210,10 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Peking willow** (`salix-matsudana`): know it by photos (4) (2 of 4)
 - [ ] **Persian ironwood** (`parrotia-persica`): ecosystem connections
 - [ ] **Persimmon** (`diospyros-virginiana`): ecosystem connections
-- [ ] **Pin cherry** (`prunus-pennsylvanica`): ecosystem connections
-- [ ] **Pitch pine** (`pinus-rigida`): ecosystem connections
 - [ ] **Pond cypress** (`taxodium-ascendens`): ecosystem connections
 - [ ] **Post oak** (`quercus-stellata`): ecosystem connections
 - [ ] **Princeton Sentry ginkgo** (`ginkgo-biloba-princeton-sentry`): know it by photos (4) (3 of 4)
 - [ ] **Red horsechestnut** (`aesculus-x-carnea`): ecosystem connections
-- [ ] **Red mulberry** (`morus-rubra`): ecosystem connections
 - [ ] **Rocky Mountain juniper** (`juniperus-scopulorum`): ecosystem connections
 - [ ] **Saucer magnolia** (`magnolia-x-soulangiana`): ecosystem connections
 - [ ] **Sawara falsecypress** (`chamaecyparis-pisifera`): ecosystem connections

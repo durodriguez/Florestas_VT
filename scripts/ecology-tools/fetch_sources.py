@@ -158,9 +158,9 @@ def main():
                     else: missed.append(f'IW {kind}')
         else: missed.append('Illinois Wildflowers')
         u = f'https://plants.ces.ncsu.edu/plants/{genus.lower()}-{sp.lower()}/'; h = curl(u)
-        (secs.append(('NC STATE PLANT TOOLBOX', u, keep(text(h), 4000))), got.append(u)) if h else missed.append('NC State')
+        (secs.append(('NC STATE PLANT TOOLBOX', u, keep(text(h), 4000))), got.append(u)) if h and sci.lower() in text(h).lower() else missed.append('NC State (page missing or for another species)')
         u = f'https://www.treesandshrubsonline.org/articles/{genus.lower()}/{genus.lower()}-{sp.lower()}/'; h = curl(u)
-        (secs.append(('TREES AND SHRUBS ONLINE', u, keep(text(h), 4000))), got.append(u)) if h else missed.append('Trees and Shrubs Online')
+        (secs.append(('TREES AND SHRUBS ONLINE', u, keep(text(h), 4000))), got.append(u)) if h and sci.lower() in text(h).lower() else missed.append('Trees and Shrubs Online (page missing or for another species)')
         body = [f'# SOURCE PACK for {common} ({sci}), id {t}',
                 'Filtered excerpts, not whole pages. Quote from these only what you can see here; search for anything missing.',
                 'Not found by the script: ' + (', '.join(missed) or 'nothing'), '']
