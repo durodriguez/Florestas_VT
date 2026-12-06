@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 64 | 91% |
+| Not yet mapped: species | 176 | 72 | 91% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 40 | 86% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 236 | 92% |
+| **All** | 418 | 244 | 92% |
 
 ## Most often missing
 
-- ecosystem connections: 154 pages
+- ecosystem connections: 143 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -75,17 +75,14 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Adagio maiden grass** (`miscanthus-sinensis-adagio`): ecosystem connections; know it by photos (4) (1 of 4)
 - [ ] **Blue Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodthree`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Blue holly** (`ilex-x-meserveae`): ecosystem connections; know it by photos (4) (3 of 4)
-- [ ] **Blue Mist dwarf fothergilla** (`fothergilla-gardenii-blue-mist`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Boston ivy** (`parthenocissus-tricuspidata`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Brilliance autumn fern** (`dryopteris-erythrosora-brilliance`): ecosystem connections; know it by photos (4) (1 of 4)
 - [ ] **Chinese redbud** (`cercis-chinensis`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Creeping cotoneaster** (`cotoneaster-adpressus`): ecosystem connections; know it by photos (4) (2 of 4)
-- [ ] **Dwarf fothergilla** (`fothergilla-gardenii`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Fall Gold raspberry** (`rubus-idaeus-fall-gold`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Ghost bramble** (`rubus-thibetanus`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Gracillimus maiden grass** (`miscanthus-sinensis-gracillimus`): ecosystem connections; know it by photos (4) (1 of 4)
 - [ ] **Japanese kerria** (`kerria-japonica`): ecosystem connections; know it by photos (4) (3 of 4)
-- [ ] **Large fothergilla** (`fothergilla-major`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Miss Kim lilac** (`syringa-pubescens-patula-miss-kim`): ecosystem connections; know it by photos (4) (1 of 4)
 - [ ] **Pleniflora Japanese kerria** (`kerria-japonica-pleniflora`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Show Off forsythia** (`forsythia-x-intermedia-mindor`): ecosystem connections; know it by photos (4) (2 of 4)
@@ -117,35 +114,30 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Weeping cherry** (`prunus-subhirtella`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Blackhaw** (`viburnum-prunifolium`): ecosystem connections
-- [ ] **Bottlebrush buckeye** (`aesculus-parviflora`): ecosystem connections
+- [ ] **Blue Mist dwarf fothergilla** (`fothergilla-gardenii-blue-mist`): know it by photos (4) (3 of 4)
 - [ ] **Bush honeysuckle** (`diervilla-lonicera`): know it by photos (4) (3 of 4)
-- [ ] **Carolina allspice** (`calycanthus-floridus`): ecosystem connections
 - [ ] **Catawba rhododendron** (`rhododendron-catawbiense`): ecosystem connections
 - [ ] **Christmas fern** (`polystichum-acrostichoides`): know it by photos (4) (1 of 4)
 - [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (2 of 4)
 - [ ] **Common privet** (`ligustrum-vulgare`): ecosystem connections
 - [ ] **Creeping juniper** (`juniperus-horizontalis`): know it by photos (4) (3 of 4)
+- [ ] **Dwarf fothergilla** (`fothergilla-gardenii`): know it by photos (4) (3 of 4)
 - [ ] **Hybrid witchhazel** (`hamamelis-x-intermedia`): ecosystem connections
-- [ ] **Inkberry** (`ilex-glabra`): ecosystem connections
 - [ ] **Japanese spirea** (`spiraea-japonica`): ecosystem connections
 - [ ] **Lady fern** (`athyrium-filix-femina`): know it by photos (4) (2 of 4)
+- [ ] **Large fothergilla** (`fothergilla-major`): know it by photos (4) (3 of 4)
 - [ ] **Mariesii doublefile viburnum** (`viburnum-plicatum-tomentosum-mariesii`): ecosystem connections
 - [ ] **Mugo pine** (`pinus-mugo`): ecosystem connections
 - [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (1 of 4)
 - [ ] **Northern maidenhair fern** (`adiantum-pedatum`): know it by photos (4) (2 of 4)
-- [ ] **Oakleaf hydrangea** (`hydrangea-quercifolia`): ecosystem connections
 - [ ] **Old-fashioned weigela** (`weigela-florida`): ecosystem connections
 - [ ] **Ostrich fern** (`matteuccia-struthiopteris`): know it by photos (4) (2 of 4)
 - [ ] **Panicle hydrangea** (`hydrangea-paniculata`): ecosystem connections
-- [ ] **Red buckeye** (`aesculus-pavia`): ecosystem connections
 - [ ] **Sargent crabapple** (`malus-sargentii`): ecosystem connections
 - [ ] **Siberian iris** (`iris-sibirica`): ecosystem connections
 - [ ] **Siberian peashrub** (`caragana-arborescens`): ecosystem connections
-- [ ] **Smooth hydrangea** (`hydrangea-arborescens`): ecosystem connections
 - [ ] **Speckled alder** (`alnus-incana-rugosa`): ecosystem connections
-- [ ] **Virginia sweetspire** (`itea-virginica`): ecosystem connections
 - [ ] **Wintercreeper** (`euonymus-fortunei`): ecosystem connections
-- [ ] **American holly** (`ilex-opaca`): ecosystem connections
 - [ ] **American smoketree** (`cotinus-obovatus`): ecosystem connections
 - [ ] **Amur chokecherry** (`prunus-maackii`): ecosystem connections
 - [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): know it by photos (4) (2 of 4)

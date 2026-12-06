@@ -88,7 +88,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Willow oak, *Quercus phellos* (`quercus-phellos`)
 - B4. Shumard oak, *Quercus shumardii* (`quercus-shumardii`)
 
-**Queue batch 9 (A1 to A4 and B1 done 6 December 2026, written with the last three of queue batch 8; B2 to B4 still to do)**
+**Queue batch 9 (done 6 December 2026)**
 - A1. Post oak, *Quercus stellata* (`quercus-stellata`)
 - A2. Overcup oak, *Quercus lyrata* (`quercus-lyrata`)
 - A3. Laurel oak, *Quercus hemisphaerica* (`quercus-hemisphaerica`)
@@ -98,7 +98,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Bottlebrush buckeye, *Aesculus parviflora* (`aesculus-parviflora`)
 - B4. American holly, *Ilex opaca* (`ilex-opaca`)
 
-**Queue batch 10**
+**Queue batch 10 (A1 to A4, B1 and B2 done 6 December 2026; B3 and B4 to do)**
 - A1. Inkberry, *Ilex glabra* (`ilex-glabra`)
 - A2. Smooth hydrangea, *Hydrangea arborescens* (`hydrangea-arborescens`)
 - A3. Oakleaf hydrangea, *Hydrangea quercifolia* (`hydrangea-quercifolia`)
