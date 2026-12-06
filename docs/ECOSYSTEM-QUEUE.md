@@ -269,7 +269,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - A2. Mariesii doublefile viburnum, *Viburnum plicatum f. tomentosum 'Mariesii'* (`viburnum-plicatum-tomentosum-mariesii`)
 
 ## Genus pages (named only to genus) (25; kind `genus`)
-Genus pages draw on the genus as a whole and need the owner's say on format first. Not for a helper batch yet.
+Genus pages draw on the genus as a whole. Started 6 December 2026 at the owner's word: crabapple, elm, ash and serviceberry are written (the four busiest); 21 remain. Format used: a summary and 3 or 4 subheads, each claim labelled as being about the genus or about a named species within it, using only claims checked against pages that opened; trees at 1,500-2,000 characters, crabapple (introduced) at 1,100-1,500.
 
 `acer-griseum-x-maximowiczianum`, `acer-sp`, `amelanchier-sp`, `cornus-sp`, `crataegus-sp`, `forsythia-sp`, `fraxinus-sp`, `iris-sp`, `juniperus-sp`, `larix-sp`, `magnolia-sp`, `malus-sp`, `morus-sp`, `picea-sp`, `prunus-sp`, `pyrus-sp`, `rhamnus-sp`, `rhododendron-sp`, `salix-sp`, `spiraea-sp`, `syringa-sp`, `taxus-sp`, `thuja-sp`, `ulmus-sp`, `unknown`
 
