@@ -20,6 +20,11 @@ Set as *Where it grows wild* is: plain prose under subheads, no map.
 - **1,500 to 2,000 characters in all.** The build warns outside that range
   and with fewer than three subheads; it refuses a fifth subhead, a second
   summary, a section with no summary, and a row without a source.
+- **Length by kind (owner, 6 December 2026).** Native trees: 1,500 to 2,000.
+  Native non-trees (shrubs, vines, ferns, perennials, grasses), foreign-introduced
+  species and hybrids: 1,100 to 1,500. The owner prefers substantive and
+  shorter to long and thin. The build's own window stays 1,100 to 2,000, so
+  it needs no change; the shorter target is a drafting guide, not a build rule.
 - **Sentence case** for subheads, as every heading on the site.
 
 ### Subheads

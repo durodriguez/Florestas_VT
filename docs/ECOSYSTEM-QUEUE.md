@@ -273,3 +273,5 @@ Genus pages draw on the genus as a whole and need the owner's say on format firs
 
 `acer-griseum-x-maximowiczianum`, `acer-sp`, `amelanchier-sp`, `cornus-sp`, `crataegus-sp`, `forsythia-sp`, `fraxinus-sp`, `iris-sp`, `juniperus-sp`, `larix-sp`, `magnolia-sp`, `malus-sp`, `morus-sp`, `picea-sp`, `prunus-sp`, `pyrus-sp`, `rhamnus-sp`, `rhododendron-sp`, `salix-sp`, `spiraea-sp`, `syringa-sp`, `taxus-sp`, `thuja-sp`, `ulmus-sp`, `unknown`
 
+
+Length guide (owner, 6 December 2026): native trees 1,500-2,000 characters; native shrubs, vines, ferns and other non-trees 1,100-1,500, like the foreign-introduced species. Shorter and substantive beats long and thin.

@@ -6,7 +6,8 @@ A section on each species page about what eats the plant, lives on or in it, and
 - ONE summary paragraph (heading blank): 3 sentences, names the main connections in plain words. Each point is then taken up under a subhead.
 - Then 3 subheads (4 only for a native with plenty to say), each ONE paragraph. Sentence-case subheads, chosen from this list: Pollinators and insects; Wildlife food; Wildlife shelter; Wildlife habitat; Soil and nutrient cycling; Forest structure; Light and competition; Floodplains; Stream banks; Insects and fungi; Insects; Forest food web; Wildlife food and shelter; Browse; Soil and fungi. Two topics may share one (Insects and fungi). No narrow species-specific subheads. Order by what matters most for the species.
 - LENGTH, whole section (summary + paragraphs), counted in characters:
-  * kind native-elsewhere: 1,500-2,000 (summary ~300, paragraphs 300-500).
+  * kind native-elsewhere, TREES (plant_type deciduous-tree or evergreen-tree): 1,500-2,000 (summary ~300, paragraphs 300-500).
+  * kind native-elsewhere, NON-TREES (shrub, vine, fern/perennial, grass; owner, 6 December 2026): 1,100-1,500, same as the foreign-introduced range. Substantive and shorter beats long and thin; do not pad.
   * kind foreign-introduced or invasive: 1,100-1,500 (summary ~250, paragraphs 250-400). These plants simply have fewer connections here; do not pad.
   * kind hybrid-or-cultivar-no-parent: 1,100-1,500, drawing on both parents (or the genus) and saying so.
 
