@@ -98,7 +98,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Bottlebrush buckeye, *Aesculus parviflora* (`aesculus-parviflora`)
 - B4. American holly, *Ilex opaca* (`ilex-opaca`)
 
-**Queue batch 10 (A1 to A4, B1 and B2 done 6 December 2026; B3 and B4 to do)**
+**Queue batch 10 (done 6 December 2026)**
 - A1. Inkberry, *Ilex glabra* (`ilex-glabra`)
 - A2. Smooth hydrangea, *Hydrangea arborescens* (`hydrangea-arborescens`)
 - A3. Oakleaf hydrangea, *Hydrangea quercifolia* (`hydrangea-quercifolia`)
@@ -108,7 +108,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Large fothergilla, *Fothergilla major* (`fothergilla-major`)
 - B4. Blackhaw, *Viburnum prunifolium* (`viburnum-prunifolium`)
 
-**Queue batch 11**
+**Queue batch 11 (A1 to A4 and B1 done 6 December 2026, with B2 to B4 to do)**
 - A1. Catawba rhododendron, *Rhododendron catawbiense* (`rhododendron-catawbiense`)
 - A2. Devil's walkingstick, *Aralia spinosa* (`aralia-spinosa`)
 - A3. Sweet crabapple, *Malus coronaria* (`malus-coronaria`)

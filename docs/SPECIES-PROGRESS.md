@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 72 | 91% |
+| Not yet mapped: species | 176 | 77 | 92% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 40 | 86% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 244 | 92% |
+| **All** | 418 | 249 | 92% |
 
 ## Most often missing
 
-- ecosystem connections: 143 pages
+- ecosystem connections: 138 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -113,10 +113,8 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Trident maple** (`acer-buergeranum`): ecosystem connections; know it by photos (4) (2 of 4)
 - [ ] **Weeping cherry** (`prunus-subhirtella`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): ecosystem connections; know it by photos (4) (3 of 4)
-- [ ] **Blackhaw** (`viburnum-prunifolium`): ecosystem connections
 - [ ] **Blue Mist dwarf fothergilla** (`fothergilla-gardenii-blue-mist`): know it by photos (4) (3 of 4)
 - [ ] **Bush honeysuckle** (`diervilla-lonicera`): know it by photos (4) (3 of 4)
-- [ ] **Catawba rhododendron** (`rhododendron-catawbiense`): ecosystem connections
 - [ ] **Christmas fern** (`polystichum-acrostichoides`): know it by photos (4) (1 of 4)
 - [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (2 of 4)
 - [ ] **Common privet** (`ligustrum-vulgare`): ecosystem connections
@@ -154,7 +152,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Common larch** (`larix-decidua`): ecosystem connections
 - [ ] **Common pear** (`pyrus-communis`): ecosystem connections
 - [ ] **Contorted hazelnut** (`corylus-avellana`): ecosystem connections
-- [ ] **Devil's walkingstick** (`aralia-spinosa`): ecosystem connections
 - [ ] **English walnut** (`juglans-regia`): ecosystem connections
 - [ ] **English yew** (`taxus-baccata`): ecosystem connections
 - [ ] **European ash** (`fraxinus-excelsior`): ecosystem connections
@@ -198,10 +195,8 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Shantung maple** (`acer-truncatum`): ecosystem connections
 - [ ] **Shumard oak** (`quercus-shumardii`): know it by photos (4) (3 of 4)
 - [ ] **Sienna Glen maple** (`acer-x-freemanii-sienna-glen`): know it by notes (none on flowers)
-- [ ] **Southern catalpa** (`catalpa-bignonioides`): ecosystem connections
 - [ ] **Star magnolia** (`magnolia-stellata`): ecosystem connections
 - [ ] **Sugarberry** (`celtis-laevigata`): ecosystem connections
-- [ ] **Sweet crabapple** (`malus-coronaria`): ecosystem connections
 - [ ] **Swiss stone pine** (`pinus-cembra`): ecosystem connections
 - [ ] **Sycamore maple** (`acer-pseudoplatanus`): ecosystem connections
 - [ ] **Tatarian maple** (`acer-tataricum`): ecosystem connections
