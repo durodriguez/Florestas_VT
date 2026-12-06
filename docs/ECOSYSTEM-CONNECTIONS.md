@@ -348,7 +348,7 @@ Things the checks have taught so far:
 | Creeping juniper, *Juniperus horizontalis* | native shrub (queue batch 5, 6 December) | 1,978 |
 | Christmas fern, *Polystichum acrostichoides* | native fern (queue batch 5, 6 December) | 1,287 |
 | Lady fern, *Athyrium filix-femina* | native fern (queue batch 5, 6 December) | 1,258 |
-| Northern maidenhair fern, *Adiantum pedatum* | native fern (queue batch 5, 6 December) | 752 |
+| Northern maidenhair fern, *Adiantum pedatum* | native fern (queue batch 5, 6 December; redone with owner's leads) | 1,653 |
 | New York fern, *Amauropelta noveboracensis* | native fern (queue batch 5, 6 December) | 1,583 |
 
 Single-study points, to list with the single-source facts: the capercaillie
@@ -573,7 +573,7 @@ Christmas fern, lady fern, northern maidenhair fern, New York fern. Source
 packs again. These are thin species: the shrub checker made 29 fetches beyond
 the pack and 156,000 tokens, the fern checker 26 beyond the pack and 129,000
 tokens. Four sections run under 1,500 characters and one under the build's
-1,100 floor: **maidenhair 752** (warns), New York fern 1,583, lady fern 1,258,
+1,100 floor: ~~maidenhair 752~~ (redone, now 1,653; see below), New York fern 1,583, lady fern 1,258,
 Christmas fern 1,287, bladdernut 1,413 and bush honeysuckle 1,413. The
 checkers cut rather than pad (owner's rule), and the sources simply have
 little on them: Illinois Wildflowers calls what is known of lady and
@@ -594,9 +594,7 @@ sources disagree on browsing (moose and deer browse sumacs generally,
 Illinois Wildflowers; NC State rates fragrant sumac deer and rabbit
 resistant), and the text says so.
 
-**Page-text issues, not changed:** fragrant sumac's page says it is wild "from
-Vermont"; Native Plant Trust rates it uncommon there (S3) and says the eastern
-populations are considered introduced. Christmas fern's page says deer browse
+**Page-text issues, not changed:** (Correction, 6 December: an earlier note here said fragrant sumac's "from Vermont" was doubtful. It was a misreading. Go Botany says native in CT and VT, S3 (uncommon) in Vermont, introduced only in MA; the page is fine.) Christmas fern's page says deer browse
 it only lightly; Illinois Wildflowers, Northern Woodlands and Maryland
 Extension say deer take it mainly in hard winters, and Maryland says
 overpopulated herds now graze it. Single-source points: lady fern's spore
@@ -638,3 +636,13 @@ Most planted first within each group. The progress page counts the section
    written) **and the four busiest genus pages.**
 
 At eight to ten species a batch, about 30 batches.
+
+**Maidenhair redone (owner's leads, 6 December 2026).** Held: shelter for small
+mammals and toads (NC State, Native Plant Trust, Lady Bird Johnson Wildflower
+Center); two aphids (Illinois Wildflowers); deer resistance; Green Mountain
+maidenhair, a separate Vermont/Quebec serpentine fern of hybrid origin
+(UVM Forest Ecosystem Monitoring Cooperative). Weak: bird nest use (NC State
+only, no bird named), erosion control (Native Plant Trust, "minimal"). Not
+supported: leaf litter nutrient cycling. Left out as outside the section's
+format: ethnobotany and garden use. A spore-dispersal distance figure was
+dropped because only a search summary showed it, not the paper.
