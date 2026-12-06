@@ -108,7 +108,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Large fothergilla, *Fothergilla major* (`fothergilla-major`)
 - B4. Blackhaw, *Viburnum prunifolium* (`viburnum-prunifolium`)
 
-**Queue batch 11 (A1 to A4 and B1 done 6 December 2026, with B2 to B4 to do)**
+**Queue batch 11 (done 6 December 2026)**
 - A1. Catawba rhododendron, *Rhododendron catawbiense* (`rhododendron-catawbiense`)
 - A2. Devil's walkingstick, *Aralia spinosa* (`aralia-spinosa`)
 - A3. Sweet crabapple, *Malus coronaria* (`malus-coronaria`)
@@ -118,7 +118,7 @@ Mockernut hickory (`carya-tomentosa`), settled with the owner 6 December 2026: o
 - B3. Shellbark hickory, *Carya laciniosa* (`carya-laciniosa`)
 - B4. American smoketree, *Cotinus obovatus* (`cotinus-obovatus`)
 
-**Queue batch 12**
+**Queue batch 12 (A1 to B1 done 6 December 2026, with B2 to B4 to do)**
 - A1. Green hawthorn, *Crataegus viridis* (`crataegus-viridis`)
 - A2. Blue ash, *Fraxinus quadrangulata* (`fraxinus-quadrangulata`)
 - A3. Atlantic white cedar, *Chamaecyparis thyoides* (`chamaecyparis-thyoides`)
