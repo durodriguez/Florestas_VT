@@ -29,7 +29,7 @@ Flags: **mockernut hickory** (`carya-tomentosa`) has no origin in `taxa.csv`; se
 - B3. Bitternut hickory, *Carya cordiformis* (`carya-cordiformis`)
 - B4. Pignut hickory, *Carya glabra* (`carya-glabra`)
 
-**Queue batch 3**
+**Queue batch 3 (done 6 December 2026)**
 - A1. Nannyberry, *Viburnum lentago* (`viburnum-lentago`)
 - A2. Arrowwood viburnum, *Viburnum dentatum* (`viburnum-dentatum`)
 - A3. Ninebark, *Physocarpus opulifolius* (`physocarpus-opulifolius`)

@@ -326,6 +326,14 @@ Things the checks have taught so far:
 | Butternut, *Juglans cinerea* | native tree (queue batch 2, 6 December) | 1,680 |
 | Bitternut hickory, *Carya cordiformis* | native tree (queue batch 2, 6 December) | 1,857 |
 | Pignut hickory, *Carya glabra* | native tree (queue batch 2, 6 December) | 1,872 |
+| Nannyberry, *Viburnum lentago* | native shrub (queue batch 3, 6 December) | 1,744 |
+| Arrowwood viburnum, *Viburnum dentatum* | native shrub (queue batch 3, 6 December) | 1,651 |
+| Ninebark, *Physocarpus opulifolius* | native shrub (queue batch 3, 6 December) | 994 |
+| Gray dogwood, *Cornus racemosa* | native shrub (queue batch 3, 6 December) | 1,667 |
+| Downy serviceberry, *Amelanchier arborea* | native shrub (queue batch 3, 6 December) | 1,934 |
+| Shadblow serviceberry, *Amelanchier canadensis* | native shrub (queue batch 3, 6 December) | 1,914 |
+| Black chokeberry, *Aronia melanocarpa* | native shrub (queue batch 3, 6 December) | 1,598 |
+| Buttonbush, *Cephalanthus occidentalis* | native shrub (queue batch 3, 6 December) | 1,925 |
 
 Single-study points, to list with the single-source facts: the capercaillie
 roosts (Norway spruce), the western chorus frog embryos (buckthorn), the
@@ -461,6 +469,50 @@ the berries are "harmless to birds", which was not checked. Single-source
 points: great gray owl nesting in tamarack (UNH, "reportedly"), the Ohio
 Indiana-bat study (bitternut, not used), the southern Illinois tanager and
 cuckoo foraging study (bitternut).
+
+## Queue batch 3 and the source packs, 6 December 2026
+
+Nannyberry, arrowwood viburnum, ninebark, gray dogwood, downy serviceberry,
+shadblow serviceberry, black chokeberry, buttonbush. First batch with
+`scripts/ecology-tools/fetch_sources.py`: it writes a short "source pack" per
+species (Tallamy genus count, FEIS, Silvics, Illinois Wildflowers, NC State,
+Trees and Shrubs Online; 2,600 to 16,000 characters) and the checker reads it
+first, searching only for gaps. Measured against batches 1 and 2 (helper
+reports; tokens are a helper's whole run):
+
+| | Batch 1 checkers | Batch 2 checkers | Batch 3 checkers (packs) |
+| --- | --- | --- | --- |
+| Tokens each | 164,000 and 165,000 | 121,000 and 129,000 | 117,000 and 120,000 |
+| Searches and fetches each | 86 and 70 | 41 and 57 | 20 and 26 (12 and 17 beyond the pack) |
+| Minutes each | 7 and 9 | 3.5 and 4.7 | 2.7 and 3.4 |
+
+So the packs cut searching by a half to three quarters and time by a quarter to
+a half, but tokens by only about 5 percent against batch 2 (about 28 against
+batch 1). Most of what is left is the checker's own reasoning and the JSON it
+writes, not page fetching. The script found Silvics for no shrub (it covers
+trees), FEIS for only some, and Illinois Wildflowers for most.
+
+What the checks corrected: the draft said viburnum fruit is low in fat and
+eaten late; Smith et al. 2013 measured arrowwood fruit at 48.7 percent fat
+and gray dogwood at 34.9 percent, the highest of the fruits monitored; the
+viburnum leaf beetle was first found in Ontario in 1947 (not near Ottawa; the
+first United States find was in New York in 1996); the arrowwood
+cross-pollination claim was cut to what Penn State says (viburnums are
+generally self-incompatible); buttonbush's toxicity is stated as the sources
+give it, unsettled; black chokeberry's fruit is said to fall soon after
+ripening by one source and to persist into winter by another, and the text
+says so. Tallamy counts are the January 2022 reprint's: viburnums 97, dogwoods
+115, serviceberries 119; it has no entry for *Physocarpus*, *Aronia* or
+*Cephalanthus*, and the text says so.
+
+**Ninebark is short on purpose:** 994 characters and two subheads (the build
+warns on both). The checker found little documented about its ecology beyond
+the Illinois Wildflowers insect table and a Missouri field guide, and cut
+instead of padding. The owner may accept that, ask for more digging later,
+or drop the warning. Single-source points: the Burgess et al. 2014
+apomixis counts for shadblow (seen as an abstract snippet only); the New York
+1996 leaf-beetle date (dontmovefirewood.org); nannyberry's nest-site list is
+for viburnums as a group, and says so.
 
 ## Order of work
 

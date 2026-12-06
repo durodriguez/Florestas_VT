@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 1 | 92% |
 | On campus: cultivars and forms | 11 | 6 | 93% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 27 | 88% |
+| Not yet mapped: species | 176 | 35 | 88% |
 | Not yet mapped: hybrids | 16 | 0 | 77% |
 | Not yet mapped: cultivars and forms | 87 | 38 | 85% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 418 | 197 | 90% |
+| **All** | 418 | 205 | 91% |
 
 ## Most often missing
 
-- ecosystem connections: 205 pages
+- ecosystem connections: 197 pages
 - know it by photos (4): 94 pages
 - know it by notes: 38 pages
 - crown shape: 2 pages
@@ -129,18 +129,14 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): ecosystem connections; know it by photos (4) (3 of 4)
 - [ ] **American bladdernut** (`staphylea-trifolia`): ecosystem connections
 - [ ] **Amur honeysuckle** (`lonicera-maackii`): ecosystem connections
-- [ ] **Arrowwood viburnum** (`viburnum-dentatum`): ecosystem connections
-- [ ] **Black chokeberry** (`aronia-melanocarpa`): ecosystem connections
 - [ ] **Blackhaw** (`viburnum-prunifolium`): ecosystem connections
 - [ ] **Bottlebrush buckeye** (`aesculus-parviflora`): ecosystem connections
 - [ ] **Burning bush** (`euonymus-alatus`): ecosystem connections
-- [ ] **Buttonbush** (`cephalanthus-occidentalis`): ecosystem connections
 - [ ] **Carolina allspice** (`calycanthus-floridus`): ecosystem connections
 - [ ] **Catawba rhododendron** (`rhododendron-catawbiense`): ecosystem connections
 - [ ] **Common privet** (`ligustrum-vulgare`): ecosystem connections
 - [ ] **Dwarf burning bush** (`euonymus-alatus-compactus`): ecosystem connections
 - [ ] **Fragrant sumac** (`rhus-aromatica`): ecosystem connections
-- [ ] **Gray dogwood** (`cornus-racemosa`): ecosystem connections
 - [ ] **Hybrid witchhazel** (`hamamelis-x-intermedia`): ecosystem connections
 - [ ] **Inkberry** (`ilex-glabra`): ecosystem connections
 - [ ] **Japanese barberry** (`berberis-thunbergii`): ecosystem connections
@@ -148,15 +144,12 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Mariesii doublefile viburnum** (`viburnum-plicatum-tomentosum-mariesii`): ecosystem connections
 - [ ] **Mugo pine** (`pinus-mugo`): ecosystem connections
 - [ ] **Multiflora rose** (`rosa-multiflora`): ecosystem connections
-- [ ] **Nannyberry** (`viburnum-lentago`): ecosystem connections
-- [ ] **Ninebark** (`physocarpus-opulifolius`): ecosystem connections
 - [ ] **Oakleaf hydrangea** (`hydrangea-quercifolia`): ecosystem connections
 - [ ] **Old-fashioned weigela** (`weigela-florida`): ecosystem connections
 - [ ] **Ostrich fern** (`matteuccia-struthiopteris`): know it by photos (4) (2 of 4)
 - [ ] **Panicle hydrangea** (`hydrangea-paniculata`): ecosystem connections
 - [ ] **Red buckeye** (`aesculus-pavia`): ecosystem connections
 - [ ] **Sargent crabapple** (`malus-sargentii`): ecosystem connections
-- [ ] **Shadblow serviceberry** (`amelanchier-canadensis`): ecosystem connections
 - [ ] **Siberian iris** (`iris-sibirica`): ecosystem connections
 - [ ] **Siberian peashrub** (`caragana-arborescens`): ecosystem connections
 - [ ] **Smooth hydrangea** (`hydrangea-arborescens`): ecosystem connections
@@ -187,7 +180,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Contorted hazelnut** (`corylus-avellana`): ecosystem connections
 - [ ] **Cucumbertree magnolia** (`magnolia-acuminata`): ecosystem connections
 - [ ] **Devil's walkingstick** (`aralia-spinosa`): ecosystem connections
-- [ ] **Downy serviceberry** (`amelanchier-arborea`): ecosystem connections
 - [ ] **English walnut** (`juglans-regia`): ecosystem connections
 - [ ] **English yew** (`taxus-baccata`): ecosystem connections
 - [ ] **European ash** (`fraxinus-excelsior`): ecosystem connections
