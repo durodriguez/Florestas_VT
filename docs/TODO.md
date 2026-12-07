@@ -1101,8 +1101,12 @@ and unsupported ones in Japanese barberry and alder were replaced or cut.
 The place scan found about 126 sentences with a state or region; nearly all
 are the finding of a named study or a regional range, and three Illinois
 Wildflowers lists (fox squirrel, persimmon, Virginia creeper) lost the place.
-Still to do: the plain "may" sentences (about 100), which are mostly ordinary
-hedges the source also makes, and the Gymnocladus Ontario clones claim, whose
+Third pass: the 37 plain "may" sentences with no named source were checked
+against their sources. Eight were attributed or cut (balsam fir moose energy,
+black cherry ants, sassafras allelopathy, horse chestnut seed dispersers,
+Japanese barberry turkeys, Japanese spirea, Green Giant seedling browsing,
+barberry nitrate). The rest are ordinary conditional statements (fire,
+floods, seed carriers) and were left. Still to do: the Gymnocladus Ontario clones claim, whose
 Canadian sources do not open from cloud sessions. Rows whose sources do not
 open from cloud sessions (Morton, Missouri Botanical Garden, J-STAGE, some
 DOIs) could not be re-confirmed and were left as written.
