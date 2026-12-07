@@ -69,7 +69,7 @@ next. Written 26 November 2026; updated 7 December 2026.
 ## What to do next
 
 0. **Ecosystem connections photos** (see the section below): 299 species
-   have none; start with the 80 that have campus trees, genus pages first.
+   have none; start with the campus-mapped species written on 5 December, then the genus pages, then the queue in order.
    Then finish to-do 27 (the Kentucky coffeetree claim and whatever the
    closed sources hide), and ask the owner about the under-floor rows and the
    cultivar floor.
@@ -138,21 +138,22 @@ helper kit and source-pack scripts: `scripts/ecology-tools/`.
   coffeetree's Ontario ending was cut back to the one claim the section
   already attributed.
 
-**Photos: the next big job.** Only 42 of the 341 rows have photos (75 photos
-in `data/ecology-photos.csv`): the first six species and the natives mapped
-on campus (batches 1 to 6). The other 299 have none. Rules: one or two per
-species, a partner the text names (an animal, insect or fungus, not the tree),
-captioned with its name, openly licensed, checked against its own description;
-search through Openverse (`scripts/know-it-by-tools/ovcands.py`), not
-Wikimedia directly. Suggested order: by mapped campus trees, not by writing
-order, because after batch 6 the writing went to species with no trees on
-campus. 80 of the 299 have trees on campus (1,093 of the 2,155 plants); the
-top ones are crabapple (125), river birch (99), elm (89), serviceberry (78),
-Norway maple (69), ash (67), Freeman maple (67), Colorado blue spruce (55),
-Austrian pine (51), littleleaf linden (40), Japanese zelkova (34), Washington
-hawthorn (22), arborvitae (20) and Japanese tree lilac (19). The genus pages
-belong at the top because one photo serves many trees. After those, take the
-rest in queue order.
+**Photos: the next big job.** 42 of the 341 rows have photos (75 photos in
+`data/ecology-photos.csv`: 33 species have two, 9 have one): the first six
+species and the natives mapped on campus written 28 November to 4 December.
+The other 299 have none. The text followed this order (owner's description,
+confirmed from the git log): every species mapped on campus (66 on 5 December,
+then the last six), then natives not mapped, invasives not mapped,
+introduced natives, hybrids, foreign introduced, cultivars, and last the 24
+genus pages (queue batches 1 to 27). Photos should follow the same order,
+so the next ones are the campus-mapped species written on 5 December
+(Norway maple, river birch, Freeman maple, Colorado blue spruce, Austrian
+pine, linden, zelkova and the rest), then the genus pages (crabapple, elm,
+ash and serviceberry cover the most trees: 125, 89, 67 and 78), then the
+queue batches in order. Rules: one or two photos per species, a partner the
+text names (an animal, insect or fungus, not the tree), captioned with its
+name, openly licensed, checked against its own description; search through
+Openverse (`scripts/know-it-by-tools/ovcands.py`), not Wikimedia directly.
 
 **Process notes:** run `npm run build` (not only the tests) before merging,
 since a type error there silently breaks the Pages deploy while CI stays
