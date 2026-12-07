@@ -1070,7 +1070,7 @@ If it is a resistance trial, it is a story for the trees' records (`story`
 in plants.csv) and a good stop for a tour. Record the planting year in
 `planted_year` once known.
 
-## 27. Over-specific places and hedged phrasing in ecosystem sections [open, 6 December 2026]
+## 27. Over-specific places and hedged phrasing in ecosystem sections [partly done, 7 December 2026]
 
 The owner read the redbud "Forest structure" paragraph and objected to two
 habits: examples tied to one place that add nothing for a general reader ("as
@@ -1088,6 +1088,28 @@ the point, a species that grows in one region). Where a source only
 hypothesizes, say so by naming the source ("The Forest Service suggests ...")
 or drop the sentence; do not trade a vague hedge for a false certainty.
 Rebuild and run the tests afterwards.
+
+Progress, 7 December: about 20 older rows were re-opened against their own
+sources. Hedges were attributed to the source ("the authors judged", "the
+Forest Service review says"), stated plainly where the source does, or cut
+where the source did not bear them out (Heptacodium's "largest population",
+Callery pear's "likely pollinators", rowan's "boom-and-bust" clause, spruce
+long-eared owl roosting). Second pass, same day: every ecology sentence with "probably", "likely",
+"seems to", "is thought" and no named source was checked (22 sentences);
+11 were attributed to FEIS, Silvics, Illinois Wildflowers or the RBGE site,
+and unsupported ones in Japanese barberry and alder were replaced or cut.
+The place scan found about 126 sentences with a state or region; nearly all
+are the finding of a named study or a regional range, and three Illinois
+Wildflowers lists (fox squirrel, persimmon, Virginia creeper) lost the place.
+Third pass: the 37 plain "may" sentences with no named source were checked
+against their sources. Eight were attributed or cut (balsam fir moose energy,
+black cherry ants, sassafras allelopathy, horse chestnut seed dispersers,
+Japanese barberry turkeys, Japanese spirea, Green Giant seedling browsing,
+barberry nitrate). The rest are ordinary conditional statements (fire,
+floods, seed carriers) and were left. Still to do: the Gymnocladus Ontario clones claim, whose
+Canadian sources do not open from cloud sessions. Rows whose sources do not
+open from cloud sessions (Morton, Missouri Botanical Garden, J-STAGE, some
+DOIs) could not be re-confirmed and were left as written.
 
 ## Finished
 
