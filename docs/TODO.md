@@ -1094,9 +1094,16 @@ sources. Hedges were attributed to the source ("the authors judged", "the
 Forest Service review says"), stated plainly where the source does, or cut
 where the source did not bear them out (Heptacodium's "largest population",
 Callery pear's "likely pollinators", rowan's "boom-and-bust" clause, spruce
-long-eared owl roosting). Still to do: the other roughly 100 rows that use
-"may" and the like (a regex scan lists them), and the single-study-site
-pattern ("in [place]"), which has not been scanned. Rows whose sources do not
+long-eared owl roosting). Second pass, same day: every ecology sentence with "probably", "likely",
+"seems to", "is thought" and no named source was checked (22 sentences);
+11 were attributed to FEIS, Silvics, Illinois Wildflowers or the RBGE site,
+and unsupported ones in Japanese barberry and alder were replaced or cut.
+The place scan found about 126 sentences with a state or region; nearly all
+are the finding of a named study or a regional range, and three Illinois
+Wildflowers lists (fox squirrel, persimmon, Virginia creeper) lost the place.
+Still to do: the plain "may" sentences (about 100), which are mostly ordinary
+hedges the source also makes, and the Gymnocladus Ontario clones claim, whose
+Canadian sources do not open from cloud sessions. Rows whose sources do not
 open from cloud sessions (Morton, Missouri Botanical Garden, J-STAGE, some
 DOIs) could not be re-confirmed and were left as written.
 
