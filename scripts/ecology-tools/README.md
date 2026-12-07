@@ -26,6 +26,11 @@ browser identity; TLS verification was never turned off.
   visitors, not a network-policy or certificate problem. Do not try to get
   round it (headless browsers, spoofed headers): the site opens fine in a
   person's browser, so ask the owner to read the page and paste what it says.
+  The Internet Archive's copy does not help from here (tested 7 December
+  2026): `archive.org/wayback/available` answers and says a Morton snapshot
+  exists, but the pages themselves are on `web.archive.org`, and every request
+  to that host dies at the proxy tunnel (`ws_closed_mid_exchange`), twice, for
+  the root page too. A person can open the snapshot in a browser.
 - **Missouri Botanical Garden** (`plantfinder.mobot.org`): works, with one
   extra file. The server sends only its own certificate and leaves out the
   intermediate (GeoTrust TLS RSA CA G1), which browsers fetch for themselves
