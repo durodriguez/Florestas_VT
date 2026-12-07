@@ -2,14 +2,14 @@
 
 A note for whoever opens this repository next, person or Claude session. It
 says where things stand, how the owner likes to work, and what is worth doing
-next. Written 26 November 2026, at the end of a long session.
+next. Written 26 November 2026; updated 7 December 2026.
 
 ## Where things stand
 
 - **The site:** a map of 2,155 plants (2,146 shown), 419 species pages, a
   field guide, two walking tours, an offline field-survey app, a steward
   console and desk tools. `npm run data` builds it; `npx vitest run` runs the
-  822 tests, all passing. See [README.md](../README.md). Work since 28
+  830 tests, all passing. See [README.md](../README.md). Work since 28
   November has been on `claude/quirky-wright-egvyot`, merged to master as it
   went (see "Ecosystem connections" below) — that branch is a safe place to
   keep working, or start fresh from master, either is fine.
@@ -68,12 +68,12 @@ next. Written 26 November 2026, at the end of a long session.
 
 ## What to do next
 
-0. **Know it by, in progress (26 November 2026).** The section now takes
-   written tiles: any part, two photos side by side, a prose note.
-   243 species are done, most planted first; the method, the book it
-   follows and the list of what is left are in
-   [KNOW-IT-BY.md](KNOW-IT-BY.md). To find the next species, list those with
-   four photos and no rows in `data/know-it-by.csv`, by campus count.
+0. **Ecosystem connections photos** (see the section below): 299 species
+   have none; follow ECOSYSTEM-PHOTOS-QUEUE.md from the top.
+   Then finish to-do 27 (the Kentucky coffeetree claim and whatever the
+   closed sources hide), and ask the owner about the under-floor rows and the
+   cultivar floor.
+   *Know it by* is finished (all species redone; see KNOW-IT-BY.md).
 
 From the assessment and the progress reports, roughly in order of value:
 
@@ -95,66 +95,72 @@ From the assessment and the progress reports, roughly in order of value:
 
 The long list of planned work is [TODO.md](TODO.md).
 
-## Ecosystem connections: in progress (started 28 November, live 4 December 2026)
+## Ecosystem connections: text finished, photos barely started (7 December 2026)
 
-A new section on the species pages, between *Where it grows wild* and
-*Characteristics*: a summary, then three or four broad subheads, 1,500 to
-2,000 characters, wrapped on a laptop round two photos of what it discusses
-(one right, one left; a third of the text's width on a phone). The owner
-settled the format and the photo layout over several rounds of mock-ups.
-**21 species are done and merged to master, live on the site:** the first
-six (red maple, flowering dogwood, ostrich fern, Norway spruce, ginkgo,
-common buckthorn), then three batches of five native trees, most planted on
-campus first (white pine, red oak, swamp white oak, sugar maple, pin oak;
-northern white cedar, white spruce, basswood, silver maple, hornbeam; paper
-birch, sycamore, bur oak, American chestnut, eastern hemlock). Format, rules,
-method, the photo-source workflow and the order of work (next up, batch 4:
-black walnut, tuliptree, white oak, American beech, hophornbeam) are in
-[ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md) — read it before
-starting the next batch. The same effort corrected flowering dogwood's *Know
-it by* fruit note (ripe September to October, not July to August as Morton
-Arboretum has it) and a bur oak fact (mice, not blue jays, per FEIS and a
-masting study).
+A section on every species page, between *Where it grows wild* and
+*Characteristics*: a summary, then three or four subheads. Format, rules,
+method and photo workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md);
+the order work followed: [ECOSYSTEM-QUEUE.md](ECOSYSTEM-QUEUE.md) (finished);
+helper kit and source-pack scripts: `scripts/ecology-tools/`.
 
-**4 December 2026, on branch `ccr-774a6670-b66al0`, not yet merged:**
-batches 4 to 6, seven natives each (black walnut, tuliptree, white oak,
-American beech, hophornbeam, yellow birch, gray birch; bigtooth aspen,
-boxelder, summersweet, witch-hazel, green ash, balsam fir, sweet birch;
-hackberry, black cherry, pagoda dogwood, spicebush, black tupelo, red pine,
-sassafras). Every native with trees on the campus map now has its section;
-the next natives on the list have none mapped, so the invasive (Norway
-maple, black locust) and introduced (river birch, Colorado blue spruce…)
-species on campus are the better next step. Each section was checked a
-second time against its sources by fact-check helpers, and the wording they
-found overstated was corrected; 34 photos, one or two per species, are on
-the same branch. The same branch carries a
-native range map for common buckthorn, traced from Figure 1 of Kurylo et al.
-2007 (`scripts/ranges-traced/`, [SPECIES-PAGES.md](SPECIES-PAGES.md),
-"Traced ranges").
+**State, all merged to master (PR #327, deployed):**
+- **341 rows in `data/ecology.csv`:** every species, hybrid and cultivar-parent
+  in the queue, and all 24 genus pages (the owner confirmed the genus format
+  on 6 December). 17 cultivars borrow their parent's text.
+- **Lengths** (rule, 6 December): native trees 1,500-2,000 characters;
+  non-trees, foreign-introduced and hybrids 1,100-1,500; the build floor is
+  1,100. About 30 rows are under the floor on purpose, because only NC State,
+  Trees and Shrubs Online and Oregon State say anything about the species
+  (Korean maple, Peking lilac, Japanese snowbell, Swedish whitebeam, the
+  sawara falsecypress and several pines are shortest). They were left short
+  rather than padded. The 17 cultivar rows run 430 to 900; whether to lower
+  the floor for cultivars is the owner's call. Maidenhair (1,653) is a little
+  long and could be trimmed to about 1,400.
+- **Rechecked 7 December:** the older rows were reopened against their own
+  sources (to-do 27). Hedges are attributed to the source that makes them,
+  stated plainly where the source does, or cut. Place names stay only where
+  they are the finding. Details are in TODO.md item 27.
+- **Thin by necessity:** umbrella magnolia, oakleaf hydrangea, Carolina
+  allspice, Virginia sweetspire, the two fothergillas, American smoketree,
+  green hawthorn, ninebark. Laurel oak rests on Silvics, which treats it with
+  diamondleaf oak; pond cypress on FEIS, which covers it with baldcypress
+  (both said in the text). Mockernut hickory is recorded as introduced and
+  written as native-elsewhere (SPECIES-PAGES.md, Native ranges).
+- **Genus pages:** single-source paragraphs are dogwood's leaf-litter
+  calcium (Silvics), maple's verticillium note (NC State) and yew's Isle
+  Royale browsing (FEIS). Tallamy's list has no row for Thuja, Larix,
+  Magnolia, Morus, Juniperus, Pyrus, Rhamnus, Rhododendron, Spiraea, Syringa,
+  Taxus, Forsythia or Iris, so those pages carry no caterpillar count.
+- **Pages that do not open from cloud sessions:** Morton, Missouri Botanical
+  Garden, eFloras, Woodland Trust, the Gymnosperm Database, the Canadian
+  recovery strategies and COSEWIC, the Harvard Arboretum, J-STAGE and many
+  DOIs. Claims that rest only on these could not be rechecked. Kentucky
+  coffeetree's Ontario ending was cut back to the one claim the section
+  already attributed.
 
-Every page also now shows a browser-tab icon: the UVM mark everywhere
-except five tool pages (survey, steward, positions, tracer, imagery), each
-with its own icon drawn to match the survey's (`scripts/make-icons.mjs`).
+**Photos: the next big job. Start here.** The exact order, 299 species with
+a tick box each, is in [ECOSYSTEM-PHOTOS-QUEUE.md](ECOSYSTEM-PHOTOS-QUEUE.md):
+work down it from the top and do not re-rank. It follows the order the text
+was written in (owner's description, confirmed by the git log): every
+species mapped on campus first (66, most trees first, then the last six),
+then eight natives not mapped, then the queue batches 1 to 27 in order, and
+last the 24 genus pages. 42 species already have photos (75 in
+`data/ecology-photos.csv`: 33 have two, 9 have one) and are left out. Rules:
+one or two photos per species, each of a partner the text names (an animal,
+insect or fungus, not the tree), captioned with its name, openly licensed,
+checked against its own description; search through Openverse
+(`scripts/know-it-by-tools/ovcands.py`), not Wikimedia directly. Tick the
+line in the same commit as the photos. Work in batches of about eight, run
+`npm run data`, the tests and `npm run build`, push, and report; merge only
+on the owner's word. The four big genus pages (crabapple 125 trees, elm 89,
+serviceberry 78, ash 67) sit last because the text was written last; the
+owner may want them moved up.
 
-**Merged to `master` 6 December 2026 (owner said "merge it"); work continues on a new branch from `master`.**
-**Where to resume (updated 6 December 2026, branch `ccr-daad4f39-lfo6ar`, merged to `master` at 9a19941; start the next session from `master`):** queue batches 8 to 11 are finished and queue batch 12 is five of eight done: the latest run added red buckeye, bottlebrush buckeye, American holly, the shrubs of batch 10, batch 11 (Catawba rhododendron to American smoketree), green hawthorn, blue ash, Atlantic white cedar, pond cypress and Rocky Mountain juniper; `docs/SPECIES-PROGRESS.md` has the count still missing. Queue batches 12 to 27 are finished (the queue is complete) (limber pine, Fraser fir, grand fir; coast redwood, giant sequoia, osage orange; the 14 hybrids; then the 24 foreign-introduced species of batches 16 to 18, from weeping willow to Bosnian pine; then batches 19 to 21, wintercreeper to Siberian peashrub), on branch `ccr-e68794f2-iskjbe`, not yet merged. The hybrids had no Forest Service pages, so they rest on NC State, Illinois Wildflowers, the parents' accounts and a few papers, and say so; ten are under the build's 1,100-character floor (the two magnolias, Meserve holly and Ware oak are the shortest, 650 to 770), left short rather than padded. The Woodland Trust's pages did not open here, so its claims in Oakleaf mountain ash come from search excerpts only. Of batches 16 to 18, fourteen sections are under the 1,100-character floor (Japanese pear, Higan cherry, hydrangea, spirea, Atlas cedar, Japanese cedar, sawara falsecypress, Serbian and Oriental spruce, mugo, Swiss stone, Japanese white and lacebark and Bosnian pine); the sawara falsecypress, Japanese white, lacebark and Bosnian pines are shortest (550 to 650) because only NC State and Trees and Shrubs Online say anything about them, and they were left short rather than padded. Batches 19 to 21 add fifteen more sections under the floor; Korean maple (325 characters), Shantung maple, Miyabe maple, Mongolian linden, the two elms, hardy rubber tree and Persian ironwood are the shortest, because only NC State, Trees and Shrubs Online and Oregon State say anything about them. The pages that held most were black alder (Silvics, EU Forest Atlas), mimosa (Forest Service) and wintercreeper (Forest Service). The Forest Service page for Chinese chestnut, the Michigan State bee page for pagoda tree and the Penn State chestnut module did not open here. Batches 22 to 24 (redbud to Swedish whitebeam, with Siberian iris) and 25 to 27 (speckled alder and 17 cultivars) are done. Nearly all of these sections are under the 1,100-character floor; the shortest (470 to 650 characters) are Peking lilac, ghost bramble, Japanese snowbell, Swedish whitebeam, Chinese redbud, Japanese clethra and Amur cherry. The 17 cultivar pages have no cultivar-specific studies, so each says so and uses the parent species or genus (NC State, Forest Service, Tallamy genus counts), and runs 430 to 900 characters; whether to lower the floor for them is the owner's call. Pages that did not open here: Morton, Missouri Botanical Garden, eFloras, Woodland Trust, the NC State black mulberry page (mulberry rests on University of Florida extension, the World Agroforestry Database and Silvics red mulberry). SPECIES-PROGRESS.md still counts pages missing the section: the 25 genus pages, left out of the queue until the owner decides their format. No queue batches remain. **Genus pages (started 6 December 2026, owner: "Start on the 25 genus pages"):** crabapple, elm, ash and serviceberry are merged to master (9d8bbb7); on branch `ccr-d7bf148b-5aw87m`, not yet merged, 15 more are written (arborvitae, larch, hawthorn, cherry, willow, maple, spruce, dogwood, juniper, buckthorn, magnolia, mulberry, yew, pear, rhododendron); the last five (hybrid paperbark maple, forsythia, iris, spirea, lilac) are done too, so all 24 genus pages are finished (owner confirmed the format, 6 December); the last five are short on purpose. Tallamy's list (Jan 2022 reprint) has no row for Thuja, Larix, Magnolia, Morus, Juniperus, Pyrus, Rhamnus, Rhododendron, Spiraea, Syringa, Taxus, Forsythia or Iris, and gives 440 for Salix, 429 for Prunus, 287 for Acer, 146 for Picea, 115 for Cornus, 150 for Crataegus. Single-source paragraphs: dogwood's leaf-litter calcium (Silvics), maple's NC State verticillium note, yew's Isle Royale browsing (FEIS). Format used, not yet confirmed by the owner (ask whether to keep it): summary plus 3 or 4 subheads; every claim says whether it is about the genus or a named species in it; trees 1,500-2,000 characters, introduced genera 1,100-1,500; only claims re-checked against pages that opened. (Re-checked 7 December: the 40 percent borer figure is in Audubon and went back into the ash genus page; the white ash row's other claims hold; the elm cockscomb aphid's summer on grasses, elm chickadee cavities and sweet crabapple's screech owl cavities did not re-confirm and were corrected; the elm bird and butterfly lists hold against Illinois Wildflowers, Missouri and the Tallamy lists.) Several lines in older species rows did not re-confirm and were left out of the genus pages (sweet crabapple's nesting birds, the 40 percent borer kill by woodpeckers, some elm bird and butterfly lists, chickadees nesting in elm cavities); the species pages may still carry them, so a re-check of those rows is worth offering. `unknown` is not a genus and probably needs no section. Helper kit and scratch scripts: `scripts/ecology-tools/`; the scratchpad (`tools/save.py`, `c22.py` to `c25.py`, `g1.py`) does not survive the session, so rebuild rows from `data/ecology.csv` and re-fetch sources. Morton and Missouri Botanical Garden fail on the sites' own certificates (README in `scripts/ecology-tools/`), not on the network allowlist., at the length for their kind. New owner rule (6 December): no place examples that merely sound concrete and no vague hedges like "one idea is that" (to-do 27 checks the older sections; the rule is in `scripts/ecology-tools/rules.md`). Thin by necessity (short, honest about gaps): umbrella magnolia, oakleaf hydrangea, Carolina allspice, Virginia sweetspire, the two fothergillas, American smoketree, green hawthorn. Laurel oak rests on Silvics, which treats laurel and diamondleaf oak as one; pond cypress rests on FEIS, which covers baldcypress and pondcypress together (stated in the text). Rocky Mountain juniper has four subheads and its cedar-apple rust susceptibility is stated as a source disagreement. Mockernut hickory settled with the owner: recorded as introduced, Little's two outliers (Burlington, central New Hampshire) dropped from its map, the main range kept as he drew it (cutting it at the state line was tried and undone), with a note under the map; written as native-elsewhere at 1,500-2,000 (SPECIES-PAGES.md, Native ranges). This batch was written without helper sessions: draft from memory, then source packs (`fetch_sources.py`), then checked claim by claim. What the packs and papers corrected in the drafts: mockernut's bark gives little fire protection (FEIS) and hickories do not mast like oaks (Silvics); Amur honeysuckle's nest-predation result is for robins only, and the amphibian result is lab extracts that raised mortality in American toad larvae only; veeries nest in Japanese barberry as safely as in native shrubs (FEIS); the white poplar claim that it crowds out natives is thinly documented (FEIS calls its impacts poorly documented); the sourwood and southern magnolia pollinator claims were narrowed to what the sources say (FEIS and Silvics say only 'insects'), and the honeybee, hummingbird and mycorrhiza ideas from memory were dropped for lack of a source. Length guide (owner, 6 December): native trees 1,500-2,000 characters; native non-trees, foreign-introduced and hybrids 1,100-1,500. Maidenhair (1,653) is slightly over that and could be trimmed to ~1,400 by cutting the single-source bird-nest claim, the "minimal" erosion clause and shortening the soil-disagreement sentence; ninebark (994) is below the build floor and is deliberately short. Method and per-batch steps: ECOSYSTEM-CONNECTIONS.md and `scripts/ecology-tools/README.md`.
-**6 December 2026, branch `claude/zen-euler-x4t621` (now merged):** batch 7, eight natives
-with no mapped tree (American elm, white ash, quaking aspen, shagbark
-hickory, eastern redcedar, Allegheny serviceberry, staghorn sumac, highbush
-blueberry), written by the helper kit in `scripts/ecology-tools/`, no photos.
-Queue batches 1 to 5 are done (batch 3 first used the source-pack script, `scripts/ecology-tools/fetch_sources.py`; ninebark is deliberately short and warns); batch 1 and 2 are done (batch 2: tamarack, slippery elm, cottonwood, black willow, Virginia creeper, butternut, bitternut and pignut hickory). Batch 1 (redosier dogwood, winterberry, elderberry, chokecherry, black, scarlet and chestnut oak, red spruce) was done the same day; Ragin' Red was corrected to a flowering dogwood, *Cornus florida* 'JN13' (see ECOSYSTEM-CONNECTIONS.md). Next: **take the next unmarked batch from [ECOSYSTEM-QUEUE.md](ECOSYSTEM-QUEUE.md)**, which fixes the order for every species still without a section. (Older note: the remaining natives not on campus (list: `data/taxa.csv` origin
-`vermont-native`, no row in `ecology.csv`, no trees; red spruce, tamarack,
-American plum, pitch pine, red-osier dogwood, bitternut hickory next), then
-introduced species, then the rest.) Details and the one page-text issue
-(blueberry's brown elfin claim) are in ECOSYSTEM-CONNECTIONS.md. Helpers must
-not write scripts into a shared scratchpad root (two did, and one overwrote
-the other's file); give each its own folder.
-
-**Process notes learned the hard way, now in ECOSYSTEM-CONNECTIONS.md:**
-always run `npm run build` (not just `npx vitest run`) before merging — it
-type-checks the tests too, and a type error there silently breaks the
-GitHub Pages deploy while CI still shows green on the PR; then watch the
-Actions run through to a successful deploy, not just a successful merge.
+**Process notes:** run `npm run build` (not only the tests) before merging,
+since a type error there silently breaks the Pages deploy while CI stays
+green; then watch the Actions run through to a successful deploy. Helpers
+must not share a scratchpad root. Scratch scripts do not survive a session:
+rebuild from `data/ecology.csv` and re-fetch sources.
 
 ## Default method (owner's standing rule, November 2026)
 
