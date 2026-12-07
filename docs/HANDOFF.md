@@ -2,7 +2,7 @@
 
 A note for whoever opens this repository next, person or Claude session. It
 says where things stand, how the owner likes to work, and what is worth doing
-next. Written 26 November 2026; updated 7 December 2026.
+next. Written 26 November 2026; updated 8 December 2026.
 
 ## Where things stand
 
@@ -68,8 +68,9 @@ next. Written 26 November 2026; updated 7 December 2026.
 
 ## What to do next
 
-0. **Ecosystem connections photos** (see the section below): 299 species
-   have none; follow ECOSYSTEM-PHOTOS-QUEUE.md from the top.
+0. **Ecosystem connections photos** (see the section below): 291 species
+   still have none; batch 1 (items 1-8) is done, so follow
+   ECOSYSTEM-PHOTOS-QUEUE.md from item 9.
    Then finish to-do 27 (the Kentucky coffeetree claim and whatever the
    closed sources hide), and ask the owner about the under-floor rows and the
    cultivar floor.
@@ -155,6 +156,44 @@ checked against its own description; search through Openverse
 line in the same commit as the photos. Work in batches of about eight, run
 `npm run data`, the tests and `npm run build`, push, and report; merge only
 on the owner's word.
+
+**Photo batches: status and lessons (8 December 2026).** Batch 1 (queue
+items 1 to 8) is done and pushed on `ccr-9825e50a-76vb0e`, not merged. The
+owner runs each batch in a fresh session to save tokens: do one batch (items
+9 to 16 next, then 17 to 24 and so on), tick the lines, push, report, stop.
+The owner's preferences, set while reviewing batch 1:
+- **Two photos per species is the aim.** Stopping at one was challenged
+  (elm, ash and blue spruce were redone). One is accepted only where the text
+  names no second animal, insect or fungus (Norway maple: the owner said leave
+  it at one). Look at every heading's text before settling.
+- **Never reuse a photo, and avoid repeating the same bird or animal across
+  neighbouring species** (two waxwings, a sapsucker twice, a rosy maple moth
+  twice were all swapped). Before pushing, check the file for repeated
+  `image_url` values and for the same animal on pages that sit close together.
+  Pick from the many partners the text names (finches, grosbeaks, owls,
+  squirrels, bees, galls and so on), not the first one.
+- **Sources:** a mix of iNaturalist, Openverse (Flickr and Commons) and
+  Wikimedia Commons, with none preferred (owner, 8 December 2026); the best
+  photo wins. Search more than one for each partner and compare. iNaturalist:
+  `scripts/know-it-by-tools/cands.py key "Latin name" months` (research grade,
+  licenses cc0/by/by-sa/by-nc/by-nc-sa; its pictures download freely).
+  Openverse: `ovcands.py` (one search a minute). Commons: gently, one request
+  for many files, a pause between requests. Flickr blocks this session's
+  downloads of the full photo (HTTP 429), so judge Flickr candidates from the
+  preview sheet.
+- **Clean frames:** no hands, labels, signatures or watermarks (a photographer's
+  credit printed across a squirrel and a corner logo on a beetle were both
+  rejected), no feeders or buildings. The photo should show the partner
+  the heading's text names; `shows` says honestly what is in it (a nest in a
+  cottonwood for a blue spruce page, a mining bee on unnamed flowers).
+**Mechanics:** run `npm ci` first in a fresh session. Rows go in
+`data/ecology-photos.csv` (heading must match a subhead of that species'
+section; side alternates right then left). iNaturalist rows: title
+"iNaturalist observation N", page_url the observation, image_url the
+`medium` file, license "CC BY-NC 4.0" and so on (CC0 is "CC0 1.0"). Flickr
+rows need the photo page URL ending in `/` and a `_z.jpg` image. Then `npm run
+data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
+(what each photo shows, what was skipped and why).
 
 **Process notes:** run `npm run build` (not only the tests) before merging,
 since a type error there silently breaks the Pages deploy while CI stays
