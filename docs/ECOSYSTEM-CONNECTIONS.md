@@ -105,6 +105,30 @@ free license, an author, or a note of what it shows.
   *Worth knowing* covers its early leaves, its earthworm-feeding litter and
   the crop diseases it carries; its section covers berries, nests, frogs,
   streams and nitrogen instead.
+- **No source names as a habit** (owner, 7 December 2026). The text never opens
+  sentences with "NC State says..." or "NC State lists..."; sources live in the
+  `source` columns. A source is named in the prose only when one study or an
+  open disagreement is itself the point, and then sparingly. Found in Karl
+  Foerster feather reed grass, whose four rows named NC State six times in
+  about 700 characters (rewritten 7 December). **Cleaned 7 December 2026:**
+  every section with a source name opening a sentence, or more than two named
+  in it, was reworded (209 sections, 696 sentences, plus about 30 that named a
+  source another way: the EU Forest Atlas as "the Atlas", "Illinois records",
+  state agencies). The claims were kept and only the credit dropped; where
+  sources disagree the text says "accounts disagree". The build now warns
+  (`names its sources in the text`) when a source name opens a sentence or a
+  section names more than two (`SOURCE_NAMES` in
+  `scripts/lib/species-extras.mjs`; Tallamy and single studies such as "a
+  Pennsylvania study found" are not counted; add a name there when a new one
+  turns up). The rewrite pushed 12 more sections just under the 1,100 floor
+  (1,055 to 1,095); they were left, not padded.
+- **No database wording** (owner, 7 December 2026). A plant database's labels
+  ("wildlife food source", "bee friendly", "tagged for bees, butterflies and
+  songbirds") name no animal and no observation, and mean nothing to a visitor.
+  The text says which animal does what, or that it is not recorded, or leaves
+  the sentence out. 12 such sentences and about 35 "It lists..."/"It says..."
+  sentences (where "It" was the source) were rewritten the same day; the build
+  warns on both (`uses database wording`).
 - **Say what a study found and where**: "in a Norwegian study", "near
   Chicago", "in laboratory tests". Many connections rest on one or two
   studies, and the reader should know.
@@ -188,9 +212,11 @@ Things the checks have taught so far:
   and for insects and birds generally, Illinois Wildflowers' "Faunal
   Associations" notes (which cite their sources) served as one source among
   several, with NC State, Morton and the journal papers named in each row.
-  Morton's pages refuse plain command-line requests (403) but open in a
-  browser.
-- Missouri Botanical Garden, Flora of North America, the Gymnosperm Database
+  Morton's site (mortonarb.org) answers automated visitors with a Cloudflare
+  403 block, but opens in a browser; ask the owner to read a page.
+- Missouri Botanical Garden opens at plantfinder.mobot.org once the missing
+  intermediate certificate is trusted (scripts/ecology-tools/README.md); the
+  Flora of North America, the Gymnosperm Database
   and Native Plant Trust's plant finder refused or failed for cloud sessions
   in this round. Biodiversity Heritage Library scans are readable through
   archive.org's text copies.
@@ -497,7 +523,7 @@ Nannyberry, arrowwood viburnum, ninebark, gray dogwood, downy serviceberry,
 shadblow serviceberry, black chokeberry, buttonbush. First batch with
 `scripts/ecology-tools/fetch_sources.py`: it writes a short "source pack" per
 species (Tallamy genus count, FEIS, Silvics, Illinois Wildflowers, NC State,
-Trees and Shrubs Online; 2,600 to 16,000 characters) and the checker reads it
+Trees and Shrubs Online; Missouri Botanical Garden added 7 December 2026; 2,600 to 16,000 characters) and the checker reads it
 first, searching only for gaps. Measured against batches 1 and 2 (helper
 reports; tokens are a helper's whole run):
 

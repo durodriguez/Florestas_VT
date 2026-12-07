@@ -182,6 +182,23 @@ describe('what species pages add by hand', () => {
       expect(e.inherited).toBeUndefined();
     });
 
+    it('warns when a source name opens a sentence or a section names more than two, but not for Tallamy or a single study', () => {
+      const withText = (text: string) => read([row('Wildlife food', para(400)), row('', para(400)), row('Wildlife shelter', text + ' ' + para(400)), row('Soil and nutrient cycling', para(400))]);
+      expect(withText('NC State says the seed is not viable.').warnings.join()).toMatch(/names its sources in the text \(1 sentence/);
+      expect(withText('Seed is not viable. Silvics and FEIS and Illinois Wildflowers agree.').warnings.join()).toMatch(/3 mention/);
+      expect(withText('Tallamy counts about 285 kinds of caterpillars on maples as a group.').warnings).toEqual([]);
+      expect(withText('In one Forest Service study, mice ate most of the acorns.').warnings).toEqual([]);
+    });
+
+    it('warns on database wording ("tagged for", "wildlife food source", "It lists ..." for a source)', () => {
+      const withText = (text: string) => read([row('Wildlife food', para(400)), row('', para(400)), row('Wildlife shelter', text + ' ' + para(400)), row('Soil and nutrient cycling', para(400))]);
+      expect(withText('The flowers are tagged for bees.').warnings.join()).toMatch(/database wording/);
+      expect(withText('The plant is a wildlife food source.').warnings.join()).toMatch(/database wording/);
+      expect(withText('Seeds ripen. It lists the tree as deer resistant.').warnings.join()).toMatch(/database wording/);
+      expect(withText('Bees are reported to visit it, though which kinds is not recorded.').warnings).toEqual([]);
+      expect(withText('It adds nitrogen to the soil.').warnings).toEqual([]);
+    });
+
     it('lends a cultivar its species\' section, without the paragraphs marked cultivars "no"', () => {
       const { extras } = read([...good.slice(0, 3), row('Soil and nutrient cycling', para(400), { cultivars: 'no' })]);
       const skyline = extras.get('gleditsia-triacanthos-inermis-skyline').ecology;

@@ -11,6 +11,8 @@ Sources tried, in this order (each is skipped quietly if its page is not found):
   4. Illinois Wildflowers: the plant's page, its insect table, its flower-visitor table
   5. NC State Plant Toolbox
   6. Trees and Shrubs Online
+  7. Missouri Botanical Garden Plant Finder (needs the extra certificate in this
+     folder; see README.md, "Sources that do not open")
 
 Each section opens with the address it came from. Text is filtered to sentences
 that mention animals, insects, plants it grows with, fire, shade or seed, and
@@ -22,6 +24,10 @@ import csv, os, re, subprocess, sys
 from html.parser import HTMLParser
 
 CA = '/root/.ccr/ca-bundle.crt'
+# Missouri Botanical Garden's server leaves out its intermediate certificate;
+# trusting that one file (TLS checking stays on) makes the site readable.
+MOBOT_EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'geotrust-tls-rsa-ca-g1.pem')
+MOBOT = 'https://www.missouribotanicalgarden.org/PlantFinder/'
 TALLAMY = 'https://pollinator.org/pollinator.org/assets/globals/Valuable-Plants-for-Lepidoptera-Species-Jan-2022-LS.pdf'
 KEYS = re.compile(
     r"\b(eat|eats|eaten|ate|feed|feeds|fed|forag\w*|brows\w*|graz\w*|gnaw\w*|nest\w*|roost\w*|cavit\w*|den\b|dens\b|"
@@ -34,9 +40,9 @@ KEYS = re.compile(
     r"Tallamy|host|hosts)\b", re.I)
 
 
-def curl(url, binary=False):
+def curl(url, binary=False, ca=None):
     try:
-        r = subprocess.run(['curl', '-s', '-L', '--cacert', CA, '-m', '45', '-A', 'ecology-source-pack/1.0', '-w', '\n%{http_code}', url],
+        r = subprocess.run(['curl', '-s', '-L', '--cacert', ca or CA, '-m', '45', '-A', 'ecology-source-pack/1.0', '-w', '\n%{http_code}', url],
                            capture_output=True, timeout=60)
     except Exception:
         return None
@@ -131,6 +137,36 @@ def iw_index(cache):
     return rows
 
 
+def mobot(genus, sp, work, cultivar=''):
+    """Missouri Botanical Garden Plant Finder: the page for the species itself
+    (not a cultivar), found through the site's search. Returns (url, text) or (None, None)."""
+    if not os.path.exists(MOBOT_EXTRA): return None, None
+    bundle = os.path.join(work, 'cache', 'mobot-bundle.pem')
+    if not os.path.exists(bundle):
+        open(bundle, 'w').write(open(CA).read() + '\n' + open(MOBOT_EXTRA).read())
+    name = f'{genus} {sp}'.lower()
+    # Missouri writes a hybrid with a real multiplication sign and finds nothing for
+    # a plain x, so try the sign, then no x, then (for a cultivar) its own name
+    import urllib.parse
+    queries = [name.replace(' x ', ' \u00d7 '), re.sub(r'^(\w+) x ', r'\1 ', name)] + ([cultivar.lower()] if cultivar else [])
+    h = ''
+    for q in dict.fromkeys(queries):
+        h = curl(MOBOT + 'PlantFinderListResults.aspx?basic=' + urllib.parse.quote(q), ca=bundle) or ''
+        if 'PlantFinderDetails' in h: break
+    if not h: return None, None
+    import html as _h
+    links = [(re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', '', m.group(2)))).strip().lower().replace('\u00d7', 'x'), m.group(1))
+             for m in re.finditer(r'<a[^>]+href="([^"]*PlantFinderDetails[^"]*taxonid=\d+[^"]*)"[^>]*>(.*?)</a>', h, re.S)]
+    # the species itself first; a plant that Missouri lists only as a cultivar falls back to that entry
+    for want in [name] + ([f"{name} '{cultivar}'".lower()] if cultivar else []):
+        for label, href in links:
+            if label == want or (want != name and label.startswith(want)):
+                u = MOBOT + _h.unescape(href).lstrip('/').split('&')[0]
+                d = curl(u, ca=bundle)
+                if d: return u, d
+    return None, None
+
+
 def main():
     work, ids = sys.argv[1], sys.argv[2:]
     cache = os.path.join(work, 'cache'); os.makedirs(cache, exist_ok=True)
@@ -161,6 +197,8 @@ def main():
         (secs.append(('NC STATE PLANT TOOLBOX', u, keep(text(h), 4000))), got.append(u)) if h and sci.lower() in text(h).lower() else missed.append('NC State (page missing or for another species)')
         u = f'https://www.treesandshrubsonline.org/articles/{genus.lower()}/{genus.lower()}-{sp.lower()}/'; h = curl(u)
         (secs.append(('TREES AND SHRUBS ONLINE', u, keep(text(h), 4000))), got.append(u)) if h and sci.lower() in text(h).lower() else missed.append('Trees and Shrubs Online (page missing or for another species)')
+        u, h = mobot(genus, sp, work, r.get('cultivar', ''))
+        (secs.append(('MISSOURI BOTANICAL GARDEN PLANT FINDER', u, keep(re.split(r'Butterfly House', text(h))[0], 4000))), got.append(u)) if u else missed.append('Missouri Botanical Garden (no page for the species itself)')
         body = [f'# SOURCE PACK for {common} ({sci}), id {t}',
                 'Filtered excerpts, not whole pages. Quote from these only what you can see here; search for anything missing.',
                 'Not found by the script: ' + (', '.join(missed) or 'nothing'), '']

@@ -52,6 +52,22 @@ import { CROWN_FORMS } from './tree-drawing.mjs';
 
 const trim = (v) => (v ?? '').toString().trim();
 /** As the fun fact is held to: what a phone can show in a few lines. */
+// Sources belong in the source columns, not in the prose (owner, 7 December
+// 2026). A named reference that opens a sentence ("NC State says ...") or
+// more than ECOLOGY_NAMED_MAX named references in one section read as
+// footnotes pasted into the text. Tallamy is left out: his counts are
+// findings, and rules.md has them name what they count.
+export const ECOLOGY_NAMED_MAX = 2;
+export const SOURCE_NAMES = /NC State(?:'s)?(?: Extension)?(?: Plant Toolbox)?|Illinois Wildflowers|Silvics|Trees and Shrubs Online|Forest Service|FEIS|Fire Effects Information System|(?:EU Forest|European|Tree) Atlas|Penn State(?: Extension)?|Oregon State|Native Plant Trust|Audubon|Morton Arboretum|Lady Bird Johnson(?: Wildflower Center)?|UMass Extension|NatureServe|Rutgers|Woodland Trust|Missouri Botanical Garden|Missouri Department of Conservation|Xerces Society|IUCN|(?:Maine Cooperative|Minnesota|Maryland|Illinois|Wisconsin) Extension|Texas A&M|USDA|The Atlas(?! cedar)|Illinois records|Wisconsin's DNR|Forest Research|Florida Native Plant Society|Florida Natural Areas Inventory|Virginia Tech|World Agroforestry Database|National Invasive Species Information Center|Natural Resources Canada|Clemson|Yale/g;
+// Database labels and "It lists ..." sentences whose "It" is the source, not
+// the plant, mean nothing to a visitor (owner, 7 December 2026).
+export const DATABASE_WORDING = /\btag(?:s|ged)\b|wildlife food source|bird friendly|bee friendly|pollinator plant|(?:^|[.;] )It (?:also )?(?:(?:lists|says|names|rates|calls|reports)\b|(?:adds|notes) that\b)/g;
+export function databaseWording(text) { return (String(text).match(DATABASE_WORDING) || []).length; }
+export function namedSources(text) {
+  const opens = new RegExp(`^(?:The |According to )?(?:${SOURCE_NAMES.source})`);
+  const sentences = String(text).split(/(?<=[.!?])\s+/);
+  return { openers: sentences.filter((x) => opens.test(x)).length, mentions: (String(text).match(SOURCE_NAMES) || []).length };
+}
 export const MAX_FACT = 240;
 export const PARTS = ['bark', 'leaves', 'flowers', 'fruit'];
 /**
@@ -248,6 +264,10 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     const [min, max] = ECOLOGY_LENGTH;
     if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max})`);
     if (e.sections.length < 3) warnings.push(`ecology.csv: ${id} has ${e.sections.length} subhead(s) (three or four wanted)`);
+    const named = [e.summary, ...e.sections.map((x) => x.text)].map(namedSources).reduce((a, b) => ({ openers: a.openers + b.openers, mentions: a.mentions + b.mentions }), { openers: 0, mentions: 0 });
+    const wording = [e.summary, ...e.sections.map((x) => x.text)].reduce((n, t) => n + databaseWording(t), 0);
+    if (wording) warnings.push(`ecology.csv: ${id} uses database wording (${wording}: "tagged", "wildlife food source", "bee friendly", or "It lists/says ..." for a source); say what is known, or that it is not recorded`);
+    if (named.openers || named.mentions > ECOLOGY_NAMED_MAX) warnings.push(`ecology.csv: ${id} names its sources in the text (${named.openers} sentence(s) open with one, ${named.mentions} mention(s); sources go in the source columns, see ECOSYSTEM-CONNECTIONS.md)`);
   }
   // Their photos: beside the summary (no heading) or a subhead the section
   // has, left or right, up to ECOLOGY_PHOTOS a species, sourced and licensed
