@@ -26,6 +26,18 @@ browser identity; TLS verification was never turned off.
   visitors, not a network-policy or certificate problem. Do not try to get
   round it (headless browsers, spoofed headers): the site opens fine in a
   person's browser, so ask the owner to read the page and paste what it says.
+  **What does work: a search limited to the site.** A web search with
+  `allowed_domains: ["mortonarb.org"]` returns summaries of Morton's current
+  pages (tested 7 December 2026: the red maple page, a trees-that-attract-birds
+  page, Plant Health Care reports), because the search service reads them from
+  its own systems. Use it to check one specific claim or to find a page's
+  current address (Morton's pages moved from `plant-and-protect/trees-and-plants/`
+  to `trees-plants/tree-plant-descriptions/`; the old addresses in the data may
+  be stale). Limits: it returns a paraphrase, not quotable text, so a claim
+  seen only this way is reported as "search summary" and counted as
+  single-source; and Morton's wildlife entry is only a category label (red
+  maple: "game mammals, insect pollinators, small mammals, songbirds"), which
+  names no species and is not a finding (see rules.md, "No database wording").
   The Internet Archive's copy does not help from here (tested 7 December
   2026): `archive.org/wayback/available` answers and says a Morton snapshot
   exists, but the pages themselves are on `web.archive.org`, and every request
