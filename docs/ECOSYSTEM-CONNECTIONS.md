@@ -212,9 +212,11 @@ Things the checks have taught so far:
   and for insects and birds generally, Illinois Wildflowers' "Faunal
   Associations" notes (which cite their sources) served as one source among
   several, with NC State, Morton and the journal papers named in each row.
-  Morton's pages refuse plain command-line requests (403) but open in a
-  browser.
-- Missouri Botanical Garden, Flora of North America, the Gymnosperm Database
+  Morton's site (mortonarb.org) answers automated visitors with a Cloudflare
+  403 block, but opens in a browser; ask the owner to read a page.
+- Missouri Botanical Garden opens at plantfinder.mobot.org once the missing
+  intermediate certificate is trusted (scripts/ecology-tools/README.md); the
+  Flora of North America, the Gymnosperm Database
   and Native Plant Trust's plant finder refused or failed for cloud sessions
   in this round. Biodiversity Heritage Library scans are readable through
   archive.org's text copies.

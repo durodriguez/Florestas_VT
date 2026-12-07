@@ -19,11 +19,27 @@ other's scripts). Run at most two or three helpers at a time.
 Checked with `curl --cacert /root/.ccr/ca-bundle.crt` and no disguised
 browser identity; TLS verification was never turned off.
 
-- **Morton Arboretum** (`www.morton.org`): the site's own certificate has
-  expired ("certificate has expired"). Not a policy block. Not usable here
-  until Morton renews it; open in a person's browser.
-- **Missouri Botanical Garden**: "unable to get local issuer certificate" -
-  the server does not send its full certificate chain. Same position.
+- **Morton Arboretum** (`mortonarb.org`, not `morton.org`): Cloudflare answers
+  403 "Sorry, you have been blocked" to this session's address, with or without
+  a browser-like identity. The earlier note here blamed an expired certificate
+  but had tested `www.morton.org`, a different site. It is a block on automated
+  visitors, not a network-policy or certificate problem. Do not try to get
+  round it (headless browsers, spoofed headers): the site opens fine in a
+  person's browser, so ask the owner to read the page and paste what it says.
+- **Missouri Botanical Garden** (`plantfinder.mobot.org`): works, with one
+  extra file. The server sends only its own certificate and leaves out the
+  intermediate (GeoTrust TLS RSA CA G1), which browsers fetch for themselves
+  and curl does not ("unable to get local issuer certificate"). Fixed 7
+  December 2026 by trusting that one certificate, kept in this folder:
+
+  ```bash
+  cat /root/.ccr/ca-bundle.crt scripts/ecology-tools/geotrust-tls-rsa-ca-g1.pem > /tmp/mobot-bundle.pem
+  curl -s --cacert /tmp/mobot-bundle.pem "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=j170"
+  ```
+
+  Verification stays on. `www.missouribotanicalgarden.org` (the old address)
+  does not open from here; use `plantfinder.mobot.org`. A page is found by its
+  `kempercode`, which a search of the site gives.
 - **Gymnosperm Database** and the Forest Service's old Silvics host
   (`www.srs.fs.usda.gov`): the proxy's upstream answers 502 (host cannot be
   reached from here). Silvics itself opens at `research.fs.usda.gov/silvics`.
@@ -35,5 +51,7 @@ browser identity; TLS verification was never turned off.
   Trees and Shrubs Online, Oregon State Landscape Plants, Native Plant Trust,
   Plants of the World Online, USDA PLANTS.
 
-So the network allowlist is not what blocks the first five sites; adding hosts
-would not help. Tell checkers to skip them rather than try.
+So the network allowlist is not what blocks these sites; adding hosts would
+not help. Tell checkers to skip the blocked ones (Morton, the Gymnosperm
+Database, eFloras, Flora of North America, maine.gov) and to use the
+Missouri recipe above.
