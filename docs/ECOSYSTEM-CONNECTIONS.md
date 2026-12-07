@@ -110,10 +110,18 @@ free license, an author, or a note of what it shows.
   `source` columns. A source is named in the prose only when one study or an
   open disagreement is itself the point, and then sparingly. Found in Karl
   Foerster feather reed grass, whose four rows named NC State six times in
-  about 700 characters (rewritten 7 December). **Still to clean:** 155 of the
-  341 species with a section name NC State in the prose, 325 mentions, 246 of
-  them sentence openers; most are thin-source species (grasses, shrubs,
-  hybrids, cultivars) from the 5 to 6 December batches.
+  about 700 characters (rewritten 7 December). **Cleaned 7 December 2026:**
+  every section with a source name opening a sentence, or more than two named
+  in it, was reworded (209 sections, 696 sentences, plus about 30 that named a
+  source another way: the EU Forest Atlas as "the Atlas", "Illinois records",
+  state agencies). The claims were kept and only the credit dropped; where
+  sources disagree the text says "accounts disagree". The build now warns
+  (`names its sources in the text`) when a source name opens a sentence or a
+  section names more than two (`SOURCE_NAMES` in
+  `scripts/lib/species-extras.mjs`; Tallamy and single studies such as "a
+  Pennsylvania study found" are not counted; add a name there when a new one
+  turns up). The rewrite pushed 12 more sections just under the 1,100 floor
+  (1,055 to 1,095); they were left, not padded.
 - **Say what a study found and where**: "in a Norwegian study", "near
   Chicago", "in laboratory tests". Many connections rest on one or two
   studies, and the reader should know.
