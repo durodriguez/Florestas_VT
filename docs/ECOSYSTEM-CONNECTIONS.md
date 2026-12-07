@@ -45,8 +45,7 @@ pest and deer fields already cover were dropped, and so were source-by-source
 credits. Where a photo sat beside a removed subhead, the sentence it
 illustrates was kept and the photo moved to the summary or a surviving subhead
 (the build errors on a photo with no matching subhead). Natives,
-native-elsewhere trees, invasives that are well studied, and the few
-well-studied foreign species (Norway spruce, ginkgo, common horsechestnut,
+native-elsewhere trees and the few well-studied foreign species (Norway spruce, ginkgo, common horsechestnut,
 kousa dogwood, three-flower maple) keep the full form.
 
 ### Subheads
