@@ -172,11 +172,15 @@ The owner's preferences, set while reviewing batch 1:
   `image_url` values and for the same animal on pages that sit close together.
   Pick from the many partners the text names (finches, grosbeaks, owls,
   squirrels, bees, galls and so on), not the first one.
-- **Sources:** iNaturalist first (`scripts/know-it-by-tools/cands.py key
-  "Latin name" months`, research grade, licenses cc0/by/by-sa/by-nc/by-nc-sa;
-  its pictures download freely), then Openverse (`ovcands.py`; one search a
-  minute), then Commons, gently. Flickr blocks this session's downloads of the
-  full photo (HTTP 429), so judge Flickr candidates from the preview sheet.
+- **Sources:** a mix of iNaturalist, Openverse (Flickr and Commons) and
+  Wikimedia Commons, with none preferred (owner, 8 December 2026); the best
+  photo wins. Search more than one for each partner and compare. iNaturalist:
+  `scripts/know-it-by-tools/cands.py key "Latin name" months` (research grade,
+  licenses cc0/by/by-sa/by-nc/by-nc-sa; its pictures download freely).
+  Openverse: `ovcands.py` (one search a minute). Commons: gently, one request
+  for many files, a pause between requests. Flickr blocks this session's
+  downloads of the full photo (HTTP 429), so judge Flickr candidates from the
+  preview sheet.
 - **Clean frames:** no hands, labels, signatures or watermarks (a photographer's
   credit printed across a squirrel and a corner logo on a beetle were both
   rejected), no feeders or buildings. The photo should show the partner
