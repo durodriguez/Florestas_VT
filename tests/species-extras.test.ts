@@ -190,6 +190,15 @@ describe('what species pages add by hand', () => {
       expect(withText('In one Forest Service study, mice ate most of the acorns.').warnings).toEqual([]);
     });
 
+    it('warns on database wording ("tagged for", "wildlife food source", "It lists ..." for a source)', () => {
+      const withText = (text: string) => read([row('Wildlife food', para(400)), row('', para(400)), row('Wildlife shelter', text + ' ' + para(400)), row('Soil and nutrient cycling', para(400))]);
+      expect(withText('The flowers are tagged for bees.').warnings.join()).toMatch(/database wording/);
+      expect(withText('The plant is a wildlife food source.').warnings.join()).toMatch(/database wording/);
+      expect(withText('Seeds ripen. It lists the tree as deer resistant.').warnings.join()).toMatch(/database wording/);
+      expect(withText('Bees are reported to visit it, though which kinds is not recorded.').warnings).toEqual([]);
+      expect(withText('It adds nitrogen to the soil.').warnings).toEqual([]);
+    });
+
     it('lends a cultivar its species\' section, without the paragraphs marked cultivars "no"', () => {
       const { extras } = read([...good.slice(0, 3), row('Soil and nutrient cycling', para(400), { cultivars: 'no' })]);
       const skyline = extras.get('gleditsia-triacanthos-inermis-skyline').ecology;

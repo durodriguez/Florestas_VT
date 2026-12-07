@@ -122,6 +122,13 @@ free license, an author, or a note of what it shows.
   Pennsylvania study found" are not counted; add a name there when a new one
   turns up). The rewrite pushed 12 more sections just under the 1,100 floor
   (1,055 to 1,095); they were left, not padded.
+- **No database wording** (owner, 7 December 2026). A plant database's labels
+  ("wildlife food source", "bee friendly", "tagged for bees, butterflies and
+  songbirds") name no animal and no observation, and mean nothing to a visitor.
+  The text says which animal does what, or that it is not recorded, or leaves
+  the sentence out. 12 such sentences and about 35 "It lists..."/"It says..."
+  sentences (where "It" was the source) were rewritten the same day; the build
+  warns on both (`uses database wording`).
 - **Say what a study found and where**: "in a Norwegian study", "near
   Chicago", "in laboratory tests". Many connections rest on one or two
   studies, and the reader should know.
