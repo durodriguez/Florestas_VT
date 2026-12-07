@@ -69,7 +69,7 @@ next. Written 26 November 2026; updated 7 December 2026.
 ## What to do next
 
 0. **Ecosystem connections photos** (see the section below): 299 species
-   have none; start with the campus-mapped species written on 5 December, then the genus pages, then the queue in order.
+   have none; follow ECOSYSTEM-PHOTOS-QUEUE.md from the top.
    Then finish to-do 27 (the Kentucky coffeetree claim and whatever the
    closed sources hide), and ask the owner about the under-floor rows and the
    cultivar floor.
@@ -138,22 +138,23 @@ helper kit and source-pack scripts: `scripts/ecology-tools/`.
   coffeetree's Ontario ending was cut back to the one claim the section
   already attributed.
 
-**Photos: the next big job.** 42 of the 341 rows have photos (75 photos in
-`data/ecology-photos.csv`: 33 species have two, 9 have one): the first six
-species and the natives mapped on campus written 28 November to 4 December.
-The other 299 have none. The text followed this order (owner's description,
-confirmed from the git log): every species mapped on campus (66 on 5 December,
-then the last six), then natives not mapped, invasives not mapped,
-introduced natives, hybrids, foreign introduced, cultivars, and last the 24
-genus pages (queue batches 1 to 27). Photos should follow the same order,
-so the next ones are the campus-mapped species written on 5 December
-(Norway maple, river birch, Freeman maple, Colorado blue spruce, Austrian
-pine, linden, zelkova and the rest), then the genus pages (crabapple, elm,
-ash and serviceberry cover the most trees: 125, 89, 67 and 78), then the
-queue batches in order. Rules: one or two photos per species, a partner the
-text names (an animal, insect or fungus, not the tree), captioned with its
-name, openly licensed, checked against its own description; search through
-Openverse (`scripts/know-it-by-tools/ovcands.py`), not Wikimedia directly.
+**Photos: the next big job. Start here.** The exact order, 299 species with
+a tick box each, is in [ECOSYSTEM-PHOTOS-QUEUE.md](ECOSYSTEM-PHOTOS-QUEUE.md):
+work down it from the top and do not re-rank. It follows the order the text
+was written in (owner's description, confirmed by the git log): every
+species mapped on campus first (66, most trees first, then the last six),
+then eight natives not mapped, then the queue batches 1 to 27 in order, and
+last the 24 genus pages. 42 species already have photos (75 in
+`data/ecology-photos.csv`: 33 have two, 9 have one) and are left out. Rules:
+one or two photos per species, each of a partner the text names (an animal,
+insect or fungus, not the tree), captioned with its name, openly licensed,
+checked against its own description; search through Openverse
+(`scripts/know-it-by-tools/ovcands.py`), not Wikimedia directly. Tick the
+line in the same commit as the photos. Work in batches of about eight, run
+`npm run data`, the tests and `npm run build`, push, and report; merge only
+on the owner's word. The four big genus pages (crabapple 125 trees, elm 89,
+serviceberry 78, ash 67) sit last because the text was written last; the
+owner may want them moved up.
 
 **Process notes:** run `npm run build` (not only the tests) before merging,
 since a type error there silently breaks the Pages deploy while CI stays
