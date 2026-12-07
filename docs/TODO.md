@@ -1070,7 +1070,7 @@ If it is a resistance trial, it is a story for the trees' records (`story`
 in plants.csv) and a good stop for a tour. Record the planting year in
 `planted_year` once known.
 
-## 27. Over-specific places and hedged phrasing in ecosystem sections [open, 6 December 2026]
+## 27. Over-specific places and hedged phrasing in ecosystem sections [partly done, 7 December 2026]
 
 The owner read the redbud "Forest structure" paragraph and objected to two
 habits: examples tied to one place that add nothing for a general reader ("as
@@ -1088,6 +1088,17 @@ the point, a species that grows in one region). Where a source only
 hypothesizes, say so by naming the source ("The Forest Service suggests ...")
 or drop the sentence; do not trade a vague hedge for a false certainty.
 Rebuild and run the tests afterwards.
+
+Progress, 7 December: about 20 older rows were re-opened against their own
+sources. Hedges were attributed to the source ("the authors judged", "the
+Forest Service review says"), stated plainly where the source does, or cut
+where the source did not bear them out (Heptacodium's "largest population",
+Callery pear's "likely pollinators", rowan's "boom-and-bust" clause, spruce
+long-eared owl roosting). Still to do: the other roughly 100 rows that use
+"may" and the like (a regex scan lists them), and the single-study-site
+pattern ("in [place]"), which has not been scanned. Rows whose sources do not
+open from cloud sessions (Morton, Missouri Botanical Garden, J-STAGE, some
+DOIs) could not be re-confirmed and were left as written.
 
 ## Finished
 
