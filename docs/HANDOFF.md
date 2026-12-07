@@ -69,8 +69,8 @@ next. Written 26 November 2026; updated 8 December 2026.
 ## What to do next
 
 0. **Ecosystem connections photos** (see the section below): 291 species
-   still have none; batch 1 (items 1-8) is done, so follow
-   ECOSYSTEM-PHOTOS-QUEUE.md from item 17.
+   still have none; batches 1 to 3 (items 1-24) are done, so follow
+   ECOSYSTEM-PHOTOS-QUEUE.md from item 25.
    Then finish to-do 27 (the Kentucky coffeetree claim and whatever the
    closed sources hide), and ask the owner about the under-floor rows and the
    cultivar floor.
@@ -157,11 +157,11 @@ line in the same commit as the photos. Work in batches of about eight, run
 `npm run data`, the tests and `npm run build`, push, and report; merge only
 on the owner's word.
 
-**Photo batches: status and lessons (8 December 2026).** Batches 1 and 2
-(queue items 1 to 16) are done; batch 1 is merged, batch 2 is pushed on
-`claude/wonderful-brown-6emcif`, not merged. The
+**Photo batches: status and lessons (8 December 2026).** Batches 1 to 3
+(queue items 1 to 24) are done; batch 1 is merged, batch 3 (items 17 to 24)
+is pushed on `claude/bold-cori-g77xdk`, not merged. The
 owner runs each batch in a fresh session to save tokens: do one batch (items
-17 to 24 next, then 25 to 32 and so on), tick the lines, push, report, stop.
+25 to 32 next, then 33 to 40 and so on), tick the lines, push, report, stop.
 The owner's preferences, set while reviewing batch 1:
 - **Two photos per species is the aim.** Stopping at one was challenged
   (elm, ash and blue spruce were redone). One is accepted only where the text
