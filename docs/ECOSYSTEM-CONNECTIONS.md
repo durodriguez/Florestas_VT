@@ -105,6 +105,15 @@ free license, an author, or a note of what it shows.
   *Worth knowing* covers its early leaves, its earthworm-feeding litter and
   the crop diseases it carries; its section covers berries, nests, frogs,
   streams and nitrogen instead.
+- **No source names as a habit** (owner, 7 December 2026). The text never opens
+  sentences with "NC State says..." or "NC State lists..."; sources live in the
+  `source` columns. A source is named in the prose only when one study or an
+  open disagreement is itself the point, and then sparingly. Found in Karl
+  Foerster feather reed grass, whose four rows named NC State six times in
+  about 700 characters (rewritten 7 December). **Still to clean:** 155 of the
+  341 species with a section name NC State in the prose, 325 mentions, 246 of
+  them sentence openers; most are thin-source species (grasses, shrubs,
+  hybrids, cultivars) from the 5 to 6 December batches.
 - **Say what a study found and where**: "in a Norwegian study", "near
   Chicago", "in laboratory tests". Many connections rest on one or two
   studies, and the reader should know.
