@@ -523,7 +523,7 @@ Nannyberry, arrowwood viburnum, ninebark, gray dogwood, downy serviceberry,
 shadblow serviceberry, black chokeberry, buttonbush. First batch with
 `scripts/ecology-tools/fetch_sources.py`: it writes a short "source pack" per
 species (Tallamy genus count, FEIS, Silvics, Illinois Wildflowers, NC State,
-Trees and Shrubs Online; 2,600 to 16,000 characters) and the checker reads it
+Trees and Shrubs Online; Missouri Botanical Garden added 7 December 2026; 2,600 to 16,000 characters) and the checker reads it
 first, searching only for gaps. Measured against batches 1 and 2 (helper
 reports; tokens are a helper's whole run):
 

@@ -4,7 +4,7 @@ Used for the 5 December 2026 campus batch (72 species). `$WORK` is any scratch
 folder (a session's scratchpad); make `drafts/`, `checked/` and `ctx/` in it.
 
 1. `python3 scripts/ecology-tools/mkctx.py $WORK <ids>` writes each page's existing text.
-1b. `python3 scripts/ecology-tools/fetch_sources.py $WORK <ids>` writes a short source pack per species, `$WORK/src/<id>.txt` (2,000 to 16,000 characters: Tallamy genus count, FEIS, Silvics, Illinois Wildflowers, NC State, Trees and Shrubs Online). Run it AFTER drafting, never before: the drafter must not see it. The checker reads it first and searches only for gaps.
+1b. `python3 scripts/ecology-tools/fetch_sources.py $WORK <ids>` writes a short source pack per species, `$WORK/src/<id>.txt` (2,000 to 16,000 characters: Tallamy genus count, FEIS, Silvics, Illinois Wildflowers, NC State, Trees and Shrubs Online, Missouri Botanical Garden). Run it AFTER drafting, never before: the drafter must not see it. The checker reads it first and searches only for gaps.
 2. Drafter (Sonnet, no web): reads `rules.md` and `examples.txt`, writes `$WORK/drafts/<id>.json`.
 3. Checker (Sonnet; Opus only for heavily planted species): reads `checker.md`, writes `$WORK/checked/<id>.json`.
 4. `python3 scripts/ecology-tools/assemble.py $WORK <ids>`, then `npm run data`, `npm run build`, `npx vitest run`.
@@ -42,9 +42,17 @@ browser identity; TLS verification was never turned off.
   curl -s --cacert /tmp/mobot-bundle.pem "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=j170"
   ```
 
-  Verification stays on. `www.missouribotanicalgarden.org` (the old address)
-  does not open from here; use `plantfinder.mobot.org`. A page is found by its
-  `kempercode`, which a search of the site gives.
+  Verification stays on. Both `plantfinder.mobot.org` and the old
+  `www.missouribotanicalgarden.org/PlantFinder/` address open this way (an
+  earlier note here said the old one did not; it had been tested without the
+  certificate). `fetch_sources.py` now adds Missouri to every source pack: it
+  searches the site for the species (a hybrid is searched with a real
+  multiplication sign, which Missouri requires; a cultivar falls back to its
+  own entry), takes the page for the species itself, and trims the footer.
+  Its text is thin on wildlife but has the "Problems" line (pests and
+  diseases) and the habitat and culture notes; its "attracts birds" style
+  tags are database labels, not findings (see rules.md).
+
 - **Gymnosperm Database** and the Forest Service's old Silvics host
   (`www.srs.fs.usda.gov`): the proxy's upstream answers 502 (host cannot be
   reached from here). Silvics itself opens at `research.fs.usda.gov/silvics`.
