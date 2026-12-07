@@ -27,7 +27,7 @@ Set as *Where it grows wild* is: plain prose under subheads, no map.
   it needs no change; the shorter target is a drafting guide, not a build rule.
 - **Sentence case** for subheads, as every heading on the site.
 
-### Short form (trial, 7 December 2026)
+### Short form (adopted 7 December 2026)
 
 For plants with little documented ecology (foreign ornamentals, hybrids,
 cultivars with a section of their own), a **summary and at most two subheads,
@@ -35,15 +35,19 @@ cultivars with a section of their own), a **summary and at most two subheads,
 parents add, and what is not recorded, with no padding to reach three
 subheads. Three or four subheads is the full form and keeps 1,100 to 2,000.
 The build picks the form from the subhead count (`ECOLOGY_SHORT_HEADS`,
-`ECOLOGY_SHORT_LENGTH` in `scripts/lib/species-extras.mjs`); the "fewer than
-three subheads" warning is gone. A cultivar that borrows a short-form species
-shows the short form. Trial sections, written from the claims already checked
-(no new research): Karl Foerster feather reed grass, saucer magnolia, Japanese
-snowbell, Korean maple, Green Giant arborvitae (summary plus one subhead).
-Roughly 150 sections would move to it if the owner approves the trial. Natives,
-native-elsewhere trees, invasives and the few well-studied foreign species
-(Norway spruce, ginkgo, common horsechestnut, kousa dogwood, three-flower
-maple) keep the full form.
+`ECOLOGY_SHORT_LENGTH` in `scripts/lib/species-extras.mjs`). A cultivar that
+borrows a short-form species shows the short form.
+
+The owner approved the trial and the rest followed the same day: 121 sections
+(5 trial plus 116) were rewritten from claims already in the data, with no new
+research. Pest lists and "may be damaged by deer" items that the page's own
+pest and deer fields already cover were dropped, and so were source-by-source
+credits. Where a photo sat beside a removed subhead, the sentence it
+illustrates was kept and the photo moved to the summary or a surviving subhead
+(the build errors on a photo with no matching subhead). Natives,
+native-elsewhere trees, invasives that are well studied, and the few
+well-studied foreign species (Norway spruce, ginkgo, common horsechestnut,
+kousa dogwood, three-flower maple) keep the full form.
 
 ### Subheads
 
