@@ -27,6 +27,24 @@ Set as *Where it grows wild* is: plain prose under subheads, no map.
   it needs no change; the shorter target is a drafting guide, not a build rule.
 - **Sentence case** for subheads, as every heading on the site.
 
+### Short form (trial, 7 December 2026)
+
+For plants with little documented ecology (foreign ornamentals, hybrids,
+cultivars with a section of their own), a **summary and at most two subheads,
+250 to 1,000 characters**: what the plant does here, what its home range or
+parents add, and what is not recorded, with no padding to reach three
+subheads. Three or four subheads is the full form and keeps 1,100 to 2,000.
+The build picks the form from the subhead count (`ECOLOGY_SHORT_HEADS`,
+`ECOLOGY_SHORT_LENGTH` in `scripts/lib/species-extras.mjs`); the "fewer than
+three subheads" warning is gone. A cultivar that borrows a short-form species
+shows the short form. Trial sections, written from the claims already checked
+(no new research): Karl Foerster feather reed grass, saucer magnolia, Japanese
+snowbell, Korean maple, Green Giant arborvitae (summary plus one subhead).
+Roughly 150 sections would move to it if the owner approves the trial. Natives,
+native-elsewhere trees, invasives and the few well-studied foreign species
+(Norway spruce, ginkgo, common horsechestnut, kousa dogwood, three-flower
+maple) keep the full form.
+
 ### Subheads
 
 Broad, from a short list. The owner turned down narrow, species-specific

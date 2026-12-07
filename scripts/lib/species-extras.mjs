@@ -87,6 +87,13 @@ export const MAX_KNOW = 320;
  */
 export const ECOLOGY_HEADS = 4;
 export const ECOLOGY_LENGTH = [1100, 2000];
+// The short form (owner, 7 December 2026, trial): a summary and at most two
+// subheads, for plants with little documented ecology (foreign ornamentals,
+// hybrids, cultivars with a section of their own). Three or four subheads is
+// the full form and keeps ECOLOGY_LENGTH; padding a thin plant to three
+// subheads is what this form is for avoiding.
+export const ECOLOGY_SHORT_HEADS = 2;
+export const ECOLOGY_SHORT_LENGTH = [250, 1000];
 /**
  * Licenses that allow this site's use with credit: public domain, CC0, CC BY,
  * CC BY-SA, and the non-commercial CC BY-NC and CC BY-NC-SA, which fit a free
@@ -261,9 +268,9 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
   for (const [id, e] of ecology) {
     if (!e.summary) { errors.push(`ecology.csv: ${id} has no summary (a row with no heading)`); ecology.delete(id); continue; }
     const length = e.summary.length + e.sections.reduce((n, x) => n + x.text.length, 0);
-    const [min, max] = ECOLOGY_LENGTH;
-    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max})`);
-    if (e.sections.length < 3) warnings.push(`ecology.csv: ${id} has ${e.sections.length} subhead(s) (three or four wanted)`);
+    const short = e.sections.length <= ECOLOGY_SHORT_HEADS;
+    const [min, max] = short ? ECOLOGY_SHORT_LENGTH : ECOLOGY_LENGTH;
+    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max}${short ? ' for the short form, a summary and up to two subheads; three or four subheads is the full form' : ''})`);
     const named = [e.summary, ...e.sections.map((x) => x.text)].map(namedSources).reduce((a, b) => ({ openers: a.openers + b.openers, mentions: a.mentions + b.mentions }), { openers: 0, mentions: 0 });
     const wording = [e.summary, ...e.sections.map((x) => x.text)].reduce((n, t) => n + databaseWording(t), 0);
     if (wording) warnings.push(`ecology.csv: ${id} uses database wording (${wording}: "tagged", "wildlife food source", "bee friendly", or "It lists/says ..." for a source); say what is known, or that it is not recorded`);
