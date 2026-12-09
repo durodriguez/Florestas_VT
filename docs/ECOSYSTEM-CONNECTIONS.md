@@ -788,3 +788,10 @@ Chinese chestnut and Sargent crabapple. New material: peashrub's popping pods
 (Oregon State, University of Minnesota, Wisconsin DNR); sparrow damage to
 Yoshino blossom put at under half a percent of flowers (Matsui and Mikami
 2019).
+
+Batch 7 (9 December): European bird cherry, blue holly, Manchurian alder,
+sawtooth oak and shadblow serviceberry rewritten; willows, spruces, junipers
+and rhododendrons (genus pages) light edits; Lombardy poplar left as is. New
+material: bird cherry ermine moth (Royal Horticultural Society) and bird
+cherry's escape along Anchorage streams (US Geological Survey; Alaska
+Division of Agriculture).
