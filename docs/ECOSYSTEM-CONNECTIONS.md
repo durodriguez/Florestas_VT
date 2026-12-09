@@ -47,20 +47,33 @@ database-wording cleanup). Next: triage case by case, about ten at a time,
 each marked leave, light edit or rewrite, with the owner seeing the choice
 before anything changes. The length numbers are a sanity check, not a target.
 
-### Sources as footnotes (9 December 2026)
+### Sources: listed at the end, not marked in the text (9 December 2026)
 
-Each paragraph ends with its sources in brackets, [1, 3], linked to a numbered
-**Sources** list at the end of the page, above the photo credits (brackets so
-they read apart from the photo credits' superscripts). The numbers come from
-the row's `source` and `source_url` columns, so the prose never needs to name
-a source. The summary cites only sources no paragraph below it cites. Names
-and links are paired by the site each name is usually linked to across the
-file, since the two columns do not always list the same number of entries in
-the same order; a name that cannot be paired safely is listed without a link,
-and API query links are never shown (`pairSources` in
-`scripts/lib/species-extras.mjs`). Because the `source` column is now shown to
-readers, write each name as a reader should see it ("Fire Effects Information
-System", "Nishi and Tsuyuzaki 2004, Ecography"), not as a working note.
+Footnote numbers were tried on 9 December and dropped the same day: four or
+five on a paragraph read as academic, and since they cited a paragraph, not a
+claim, they were less precise than they looked. Arboretum and extension pages,
+written for the same readers, carry no citation marks either. So each species
+page ends with **This page draws on**, an alphabetical list of every source
+behind its Worth knowing notes, Where it grows wild, Know it by notes and
+Ecosystem connections, each named once and linked where a link is known. It
+points to **About our sources** (`/about-sources/`,
+`scripts/lib/about-sources-page.mjs`), which says how the pages are written
+and checked and what they draw on most. A finding from a single study is still
+named in the prose, in passing, where it is part of the story.
+
+The list comes from each row's `source` and `source_url` columns, in all four
+files. The two columns do not always list the same number of entries in the
+same order, so names and links are paired by the site each name is usually
+linked to across the files; a name that cannot be paired safely is listed
+without a link, and API query links are never shown (`pairSources` in
+`scripts/lib/species-extras.mjs`). Names part at semicolons outside brackets.
+Because the `source` column is now shown to readers, write each name as a
+reader should see it ("Fire Effects Information System", "Nishi and Tsuyuzaki
+2004, Ecography"), never a working note ("(black bear)", "citing Dirr",
+"reprint"). On 9 December 485 rows were tidied to that: the variants of
+Silvics, the Fire Effects Information System, NC State, Trees and Shrubs
+Online, the European Atlas, UMass, Go Botany and Tallamy's counts each now read
+one way.
 
 ### Subheads
 

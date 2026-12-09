@@ -18,6 +18,7 @@ import { frameFor, europeBaseSvg, europeLinesSvg, europeRangeSvg } from './lib/e
 import { speciesExtras, staleGaps } from './lib/species-extras.mjs';
 import { campusFrame, campusBaseSvg } from './lib/campus-map.mjs';
 import { renderItreePage } from './lib/itree-page.mjs';
+import { renderAboutSourcesPage } from './lib/about-sources-page.mjs';
 import { collectionHealth } from './lib/health.mjs';
 import { reviewSubmission } from './lib/review.mjs';
 import { SPECIES_SEARCH_JS } from './lib/species-search.mjs';
@@ -359,6 +360,13 @@ if (result.dataset.itree) {
     result.dataset.itree, readCsv('itree-city-trees.csv'), { base: siteBase, config },
   ));
 }
+
+// ---- About our sources ------------------------------------------------------
+// What the list at the end of every species page links to: how the pages are
+// written and checked (scripts/lib/about-sources-page.mjs).
+const aboutDir = join(root, 'public', 'about-sources');
+mkdirSync(aboutDir, { recursive: true });
+writeFileSync(join(aboutDir, 'index.html'), renderAboutSourcesPage({ base: siteBase, config }));
 
 // ---- collection health ------------------------------------------------------
 // Diversity, pest exposure, origin, condition and survey progress (health.mjs),

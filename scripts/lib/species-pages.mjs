@@ -170,27 +170,25 @@ function footnote(credits, what, p) {
 }
 
 /**
- * Cites a paragraph's sources (owner, 9 December 2026): each source numbered
- * once a page, in reading order, marked in brackets after the paragraph so the
- * numbers read apart from the photo credits' superscripts, and linked to the
- * Sources list at the end of the page.
+ * What the page draws on (owner, 9 December 2026): one list at the end, no
+ * marks in the text, as arboretum and extension pages do. A source named
+ * twice, with or without a link, is listed once.
  */
-function cite(refs, sources = []) {
-  const marks = sources.map((s) => {
-    let n = refs.findIndex((r) => r.name === s.name && r.url === s.url) + 1;
-    const first = !n;
-    if (first) { refs.push(s); n = refs.length; }
-    return { n, html: `<a href="#source-${n}"${first ? ` id="source-ref-${n}"` : ''} aria-label="Source ${n}">${n}</a>` };
-  }).sort((a, b) => a.n - b.n).map((m) => m.html);
-  return marks.length ? `<sup class="cite">[${marks.join(', ')}]</sup>` : '';
+function addSources(refs, sources = []) {
+  for (const s of sources) {
+    const had = refs.find((r) => r.name === s.name);
+    if (!had) refs.push({ ...s });
+    else if (!had.url && s.url) had.url = s.url;
+  }
 }
-
-/** The Sources list: what the prose draws on, numbered as cited. */
-function sourceList(refs) {
-  if (!refs.length) return '';
+function sourceList(found) {
+  if (!found.length) return '';
+  // Alphabetical, as a reading list is: no one source put first.
+  const refs = [...found].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   return `<section class="credits" aria-labelledby="sources-head">
-    <p id="sources-head"><b>Sources.</b></p>
-    <ol>${refs.map((s, i) => `<li id="source-${i + 1}">${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}${/[.!?]$/.test(s.name) ? '' : '.'} <a href="#source-ref-${i + 1}" class="fn-back" aria-label="Back to the text">&uarr;</a></li>`).join('')}</ol>
+    <p id="sources-head"><b>This page draws on.</b></p>
+    <ul class="drawn-on">${refs.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</li>`).join('')}</ul>
+    <p class="credit-line">How these pages are written and checked: <a href="../../about-sources/">About our sources</a>.</p>
   </section>`;
 }
 
@@ -271,7 +269,7 @@ export function chooseTiles(t, photos, know) {
   for (const k of know) {
     const ok = k.parts.every((p) => photos[p] && (!k.inherited || photos[p].inherited));
     if (ok) {
-      tiles.push({ label: k.label, parts: k.parts, says: esc(k.text), inherited: k.inherited });
+      tiles.push({ label: k.label, parts: k.parts, says: esc(k.text), inherited: k.inherited, sources: k.sources });
       k.parts.forEach((p) => used.add(p));
       continue;
     }
@@ -472,31 +470,33 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // Built where the page reaches it, so the photos' credit numbers follow
   // Know it by's.
   const ecology = extras?.ecology;
+  // What the page draws on, in the order a reader meets it: Worth knowing,
+  // Where it grows wild, Know it by, Ecosystem connections. Listed at the end,
+  // not marked in the text. The description and fun fact have no sources on
+  // file; the About our sources page says how they are written.
+  const refs = [];
+  [...added, ...(extras?.speciesFacts ?? [])].forEach((f) => addSources(refs, f.sources));
+  if (habitat?.text) addSources(refs, habitat.sources);
+  if (extras?.photos) chooseTiles(t, extras.photos, extras?.know).forEach((tile) => addSources(refs, tile.sources));
+  if (ecology) {
+    addSources(refs, ecology.summarySources);
+    ecology.sections.forEach((x) => addSources(refs, x.sources));
+  }
   const ecoPhotos = (heading) => (ecology.photos ?? []).filter((p) => p.heading === heading).map((p) => {
     const { big, smallW, bigW } = photoSizes(p);
     return `<figure class="eco-photo eco-photo--${p.side}"><button type="button" class="shot-open" aria-label="Show the photo of the ${esc(p.caption.toLowerCase())} full size" data-full="${esc(big)}" data-credit="${esc(`${p.caption}. Photo: ${p.author}, ${p.license}, ${p.site}`)}">
         <img src="${esc(p.image)}" srcset="${esc(p.image)} ${smallW}w, ${esc(big)} ${bigW}w" sizes="(max-width: 34rem) 33vw, 16rem" alt="${esc(p.caption)}" loading="lazy">
       </button><figcaption>${esc(p.caption)}${footnote(credits, esc(p.caption), p)}</figcaption></figure>`;
   }).join('');
-  // Its sources, cited as footnotes. The summary draws its points from the
-  // paragraphs below, so it cites only what none of them does.
-  const refs = [];
-  const ecoCites = () => {
-    const below = new Set(ecology.sections.flatMap((x) => (x.sources ?? []).map((s) => s.name)));
-    return {
-      summary: cite(refs, (ecology.summarySources ?? []).filter((s) => !below.has(s.name))),
-      sections: ecology.sections.map((x) => cite(refs, x.sources)),
-    };
-  };
   const ecologySection = () => ecology
-    ? ((c) => `<h2>Ecosystem connections</h2>
+    ? `<h2>Ecosystem connections</h2>
   ${ecology.inherited ? `<p class="note of-species">For <i>${esc(`${t.genus} ${t.species}`)}</i>, the species this was selected from.</p>` : ''}
   <section class="wild wild--text eco">
     <div>
-      ${ecoPhotos('')}<p>${esc(ecology.summary)}${c.summary}</p>
-      ${ecology.sections.map((x, i) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}${c.sections[i]}</p>`).join('\n      ')}
+      ${ecoPhotos('')}<p>${esc(ecology.summary)}</p>
+      ${ecology.sections.map((x) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
     </div>
-  </section>`)(ecoCites())
+  </section>`
     : '';
 
   const campusMap = trees.length && maps?.campus
@@ -544,8 +544,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // 4.0), the East Asian one (drawn from CC BY records and Kew's checklist,
   // CC BY 4.0) and the photos (photoCredits); and a traced map, whose study
   // is owed it. Little's maps are public domain; the
-  // habitat's and facts' sources are kept in their files, not shown, as the
-  // description's and fun fact's are not.
+  // sources of the text are listed above them (sourceList).
   const mapCredit = range && fromRecords
     ? `<section class="credits"><p><b>Map credit.</b></p><p class="credit-line">Drawn for this site from herbarium specimens shared through <a href="https://www.gbif.org" rel="noopener">GBIF.org</a> (records under CC0, CC BY or CC BY-NC, November 2026), leaving out any labelled as planted, within the native range in Govaerts et al. 2021, <a href="https://doi.org/10.1038/s41597-021-00997-6" rel="noopener">The World Checklist of Vascular Plants</a>, Royal Botanic Gardens, Kew, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.</p></section>`
     : range && traced
@@ -1020,9 +1019,8 @@ figure { margin: 0; }
 .foot a, .sources a { color: inherit; }
 .sources { margin-top: 2.2rem; padding-top: .1rem; border-top: 1px solid var(--border); font-size: .76rem; color: var(--dim); }
 .credits .credit-line { margin: 0; }
-.cite { font-size: .68em; line-height: 0; margin-left: .15em; color: var(--dim); white-space: nowrap; }
-.cite a { color: inherit; text-decoration: none; }
-.cite a:hover { text-decoration: underline; }
+.drawn-on { margin: 0; padding-left: 1.1rem; columns: 2 18rem; column-gap: 2rem; }
+.drawn-on li { margin-bottom: .15rem; break-inside: avoid; }
 
 @media (max-width: 48rem) {
   .sp-head h1 { font-size: 1.9rem; }

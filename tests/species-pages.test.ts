@@ -381,28 +381,25 @@ describe('Ecosystem connections', () => {
     expect(section(page(taxon(), { extras: { ecology: { summary: 'Ants & <aphids>', sections: [] } } }))).toContain('Ants &amp; &lt;aphids&gt;');
   });
 
-  it('cites each paragraph\'s sources in brackets, numbered once a page and listed under Sources at the end', () => {
+  it('lists what the page draws on at the end, once each, with no marks in the text', () => {
     const a = { name: 'Fire Effects Information System', url: 'https://www.fs.usda.gov/database/feis/x.html' };
     const b = { name: 'Smith 2001, Ecology' };
     const c = { name: 'Morton Arboretum', url: 'https://mortonarb.org/x/' };
     const cited = {
-      summary: 'Bees work its flowers.', summarySources: [a, b, c],
-      sections: [{ heading: 'Pollinators and insects', text: 'Mining bees visit.', sources: [a] }, { heading: 'Wildlife food', text: 'Squirrels eat the seeds.', sources: [b, a] }],
+      summary: 'Bees work its flowers.', summarySources: [a, b],
+      sections: [{ heading: 'Pollinators and insects', text: 'Mining bees visit.', sources: [a] }, { heading: 'Wildlife food', text: 'Squirrels eat the seeds.', sources: [b, c] }],
     };
-    const html = page(taxon(), { extras: { ecology: cited } });
-    const eco = section(html);
-    // The summary cites only what no paragraph below does.
-    expect(eco).toMatch(/Bees work its flowers\.<sup class="cite">\[<a href="#source-1" id="source-ref-1"[^>]*>1<\/a>\]<\/sup><\/p>/);
-    expect(eco).toMatch(/Mining bees visit\.<sup class="cite">\[<a href="#source-2" id="source-ref-2"[^>]*>2<\/a>\]/);
-    expect(eco).toMatch(/Squirrels eat the seeds\.<sup class="cite">\[<a href="#source-2" aria-label="Source 2">2<\/a>, <a href="#source-3" id="source-ref-3"[^>]*>3<\/a>\]/);
-    const list = html.slice(html.indexOf('<b>Sources.</b>'));
-    expect(list).toMatch(/<li id="source-1"><a href="https:\/\/mortonarb.org\/x\/" rel="noopener">Morton Arboretum<\/a>\./);
-    expect(list).toMatch(/<li id="source-3">Smith 2001, Ecology\./);
-    expect(html.indexOf('<b>Sources.</b>')).toBeGreaterThan(html.indexOf('<h2>Ecosystem connections</h2>'));
+    const html = page(taxon(), { extras: { habitat: { text: 'Woods.', distribution: 'Europe.', sources: [c] }, facts: [{ text: 'Old.', sources: [{ name: 'Smith 2001, Ecology', url: 'https://doi.org/10.1/x' }] }], ecology: cited } });
+    expect(section(html)).not.toContain('<sup');
+    const list = html.slice(html.indexOf('<b>This page draws on.</b>'));
+    const names = [...list.matchAll(/<li>(?:<a href="([^"]+)" rel="noopener">)?([^<]+)/g)].map((m) => [m[2], m[1] ?? '']);
+    // Alphabetical; a name met again is not repeated, and keeps the first link it was given.
+    expect(names).toEqual([['Fire Effects Information System', 'https://www.fs.usda.gov/database/feis/x.html'], ['Morton Arboretum', 'https://mortonarb.org/x/'], ['Smith 2001, Ecology', 'https://doi.org/10.1/x']]);
+    expect(list).toContain('About our sources');
   });
 
-  it('has no Sources list where nothing is cited', () => {
-    expect(page(taxon(), { extras: { ecology } })).not.toContain('<b>Sources.</b>');
+  it('has no list where nothing is drawn on', () => {
+    expect(page(taxon(), { extras: { ecology } })).not.toContain('This page draws on');
   });
 });
 

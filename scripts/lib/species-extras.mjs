@@ -74,7 +74,18 @@ export const DATABASE_WORDING = /\btag(?:s|ged)\b|wildlife food source|bird frie
 // Effects Information System, research.fs.usda.gov/silvics is Silvics.
 const siteOf = (u) => { try { const x = new URL(u); return `${x.hostname.replace(/^www\./, '')}/${x.pathname.split('/')[1] ?? ''}`; } catch { return ''; } };
 const READABLE = (u) => !/\/\/api\.|eutils\.ncbi|semanticscholar\.org\/graph|[?&]fields=/.test(u);
-const split = (source, sourceUrl) => [trim(source).split(';').map(trim).filter(Boolean), trim(sourceUrl).split(/\s+/).filter(Boolean)];
+// Names part at semicolons, but not inside brackets: "Arnold Arboretum (Arnoldia; 2019)" is one.
+const sourceNames = (source) => {
+  const out = [''];
+  let depth = 0;
+  for (const ch of trim(source)) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ';' && !depth) out.push(''); else out[out.length - 1] += ch;
+  }
+  return out.map(trim).filter(Boolean);
+};
+const split = (source, sourceUrl) => [sourceNames(source), trim(sourceUrl).split(/\s+/).filter(Boolean)];
 /** Votes: how often each name sits at the same place as each site, in rows whose columns number the same. */
 export function sourceLinks(rows) {
   const votes = new Map();
@@ -179,6 +190,10 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     errors.push(`${file} row ${i + 2}: no taxon "${id}" in taxa.csv`);
     return false;
   };
+  // Which site each source name is usually linked to, across every file with
+  // sources, for pairing names and links (pairSources).
+  const votes = sourceLinks([...habitatRows, ...factRows, ...knowRows, ...ecologyRows]);
+  const sourcesOf = (r) => pairSources(r.source, r.source_url, votes);
   const sourced = (file, i, r) => {
     if (trim(r.source) && /^https?:\/\//.test(trim(r.source_url))) return true;
     errors.push(`${file} row ${i + 2}: needs a source and a source_url (http…)`);
@@ -201,7 +216,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!known('habitat.csv', i, id) || !sourced('habitat.csv', i, r)) return;
     if (!trim(r.habitat) && !trim(r.distribution)) return errors.push(`habitat.csv row ${i + 2}: habitat and distribution are both empty`);
     if (habitats.has(id)) return errors.push(`habitat.csv row ${i + 2}: ${id} is listed twice`);
-    habitats.set(id, { text: trim(r.habitat), distribution: trim(r.distribution), source: trim(r.source), url: trim(r.source_url) });
+    habitats.set(id, { text: trim(r.habitat), distribution: trim(r.distribution), source: trim(r.source), url: trim(r.source_url), sources: sourcesOf(r) });
   });
 
   const facts = new Map();
@@ -214,7 +229,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!facts.has(id)) facts.set(id, []);
     const forCultivars = trim(r.cultivars);
     if (forCultivars && !/^(yes|no)$/i.test(forCultivars)) return errors.push(`facts.csv row ${i + 2}: cultivars must be yes, no or blank, got "${forCultivars}"`);
-    facts.get(id).push({ text, source: trim(r.source), url: trim(r.source_url), ...(/^yes$/i.test(forCultivars) && { forCultivars: true }) });
+    facts.get(id).push({ text, source: trim(r.source), url: trim(r.source_url), sources: sourcesOf(r), ...(/^yes$/i.test(forCultivars) && { forCultivars: true }) });
   });
 
   const byIdAll = new Map(taxa.map((t) => [t.id, t]));
@@ -273,7 +288,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (forCultivars && !/^(yes|no|only)$/i.test(forCultivars)) return errors.push(`${where}: cultivars must be yes, no, only or blank, got "${forCultivars}"`);
     const onlyCultivars = /^only$/i.test(forCultivars);
     if (!onlyCultivars && knows.get(id).filter((k) => !k.onlyCultivars).length >= 4) return errors.push(`${where}: ${id} already has four Know it by tiles`);
-    knows.get(id).push({ label, parts, text, source: trim(r.source), url: trim(r.source_url), ...(/^no$/i.test(forCultivars) && { notForCultivars: true }), ...(onlyCultivars && { onlyCultivars: true }) });
+    knows.get(id).push({ label, parts, text, source: trim(r.source), url: trim(r.source_url), sources: sourcesOf(r), ...(/^no$/i.test(forCultivars) && { notForCultivars: true }), ...(onlyCultivars && { onlyCultivars: true }) });
   });
   for (const [id, tiles] of knows) {
     for (const k of tiles) {
@@ -286,7 +301,6 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
   // file order. A paragraph marked cultivars "no" is not lent; a summary
   // marked "no" means none of it is.
   const ecology = new Map();
-  const votes = sourceLinks(ecologyRows);
   ecologyRows.forEach((r, i) => {
     const where = `ecology.csv row ${i + 2}`;
     const id = trim(r.taxon_id);
@@ -302,13 +316,13 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!heading) {
       if (e.summary) return errors.push(`${where}: ${id} already has a summary (the row with no heading)`);
       e.summary = text;
-      e.summarySources = pairSources(r.source, r.source_url, votes);
+      e.summarySources = sourcesOf(r);
       if (notForCultivars) e.notForCultivars = true;
       return;
     }
     if (e.sections.some((x) => x.heading.toLowerCase() === heading.toLowerCase())) return errors.push(`${where}: ${id} already has a "${heading}" paragraph`);
     if (e.sections.length >= ECOLOGY_HEADS) return errors.push(`${where}: ${id} already has ${ECOLOGY_HEADS} subheads`);
-    e.sections.push({ heading, text, sources: pairSources(r.source, r.source_url, votes), ...(notForCultivars && { notForCultivars: true }) });
+    e.sections.push({ heading, text, sources: sourcesOf(r), ...(notForCultivars && { notForCultivars: true }) });
   });
   for (const [id, e] of ecology) {
     if (!e.summary) { errors.push(`ecology.csv: ${id} has no summary (a row with no heading)`); ecology.delete(id); continue; }
