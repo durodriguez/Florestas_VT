@@ -858,3 +858,12 @@ spring azure sentence, a repeated animal list on persimmon, a drafting
 leftover on giant sequoia, and a few filler lines on planting advice or
 studies with no result. "Gypsy moth" is now "spongy moth" throughout,
 its common name since 2022. The other 21 left as they were.
+
+Batch 19 (56 species, positions 139–194): southern catalpa cut to a
+short note. Its Wildlife food section said only that the sources were
+silent, and its Light and competition section was nursery copy. It is
+rewritten from the tree's wild habitat, with Missouri Botanical Garden
+added to NC State. Light edits to 32 others, the same kinds as batch
+18, plus redosier dogwood's Stream banks, which was a planting recipe
+and now says what the shrub does to a bank (FEIS on its rooting
+stems). The other 23 left as they were.
