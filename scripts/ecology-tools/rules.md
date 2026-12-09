@@ -2,6 +2,9 @@
 
 A section on each species page about what eats the plant, lives on or in it, and what it does to the ground and the forest around it. Plain prose for a general reader, no jargon, no bullet points. Read $WORK/examples.txt first for the voice (one introduced tree, one native).
 
+## Superseded length rules (owner, 9 December 2026)
+Length now follows the material; see docs/ECOSYSTEM-CONNECTIONS.md, "How a section is judged". The LENGTH targets below are history. Tallamy genus counts go only on native species.
+
 ## Structure (one species = one set of rows)
 - ONE summary paragraph (heading blank): 3 sentences, names the main connections in plain words. Each point is then taken up under a subhead.
 - Then 3 subheads (4 only for a native with plenty to say), each ONE paragraph. Sentence-case subheads, chosen from this list: Pollinators and insects; Wildlife food; Wildlife shelter; Wildlife habitat; Soil and nutrient cycling; Forest structure; Light and competition; Floodplains; Stream banks; Insects and fungi; Insects; Forest food web; Wildlife food and shelter; Browse; Soil and fungi. Two topics may share one (Insects and fungi). No narrow species-specific subheads. Order by what matters most for the species.

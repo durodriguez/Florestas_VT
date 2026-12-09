@@ -247,16 +247,14 @@ describe('what species pages add by hand', () => {
       expect(withPhotos([photo()], []).errors[0]).toMatch(/has no ecosystem connections/);
     });
 
-    it('judges a section by its form: up to two subheads is the short form (250 to 1,000 characters), three or four the full form (1,100 to 2,000)', () => {
-      // short form: a summary alone, or with one or two subheads, is fine at 250 to 1,000
+    it('lets length follow the material, warning only at the extremes (200 to 2,200 characters)', () => {
       expect(read([row('', para(600))]).warnings).toEqual([]);
       expect(read(good.slice(0, 2)).warnings).toEqual([]);
-      expect(read([row('', para(100))]).warnings.join(' ')).toMatch(/100 characters.*250.1000 for the short form/);
-      expect(read([row('', para(500)), row('Wildlife food', para(300)), row('Wildlife shelter', para(300))]).warnings.join(' ')).toMatch(/1100 characters.*short form/);
-      // full form: three or four subheads must still reach 1,100
+      // no floor to pad towards: four short subheads are fine
       const thin = [row('', para(200)), row('Wildlife food', para(200)), row('Wildlife shelter', para(200)), row('Soil and nutrient cycling', para(200))];
-      expect(read(thin).warnings.join(' ')).toMatch(/800 characters \(keep them to 1100.2000\)/);
-      expect(read([...good, row('Forest structure', para(500))]).warnings.join(' ')).toMatch(/2100 characters/);
+      expect(read(thin).warnings).toEqual([]);
+      expect(read([row('', para(100))]).warnings.join(' ')).toMatch(/100 characters, outside the sanity range 200.2200/);
+      expect(read([...good, row('Forest structure', para(900))]).warnings.join(' ')).toMatch(/characters, outside the sanity range/);
     });
   });
 

@@ -133,21 +133,13 @@ export const PHOTO_PARTS = [...PARTS, 'buds', 'twigs', 'thorns', 'catkins', 'see
 /** A Know it by note: about as long as the book's, a short paragraph on a phone. */
 export const MAX_KNOW = 320;
 /**
- * Ecosystem connections: a summary and at most four subheads, 1,500 to 2,000
- * characters in all (owner's decision, 30 November 2026). Plants from outside
- * North America have fewer connections here, so for them a shorter section,
- * down to 1,100 characters, is allowed (owner, 5 December 2026); the warning
- * below is for what falls outside 1,100 to 2,000.
+ * Ecosystem connections: a summary and at most four subheads. Length follows
+ * the material (owner, 9 December 2026): a sterile cultivar may get three
+ * sentences, a native pine four paragraphs. The build warns only at the
+ * extremes, as a sanity check; there is no floor to pad towards.
  */
 export const ECOLOGY_HEADS = 4;
-export const ECOLOGY_LENGTH = [1100, 2000];
-// The short form (owner, 7 December 2026, trial): a summary and at most two
-// subheads, for plants with little documented ecology (foreign ornamentals,
-// hybrids, cultivars with a section of their own). Three or four subheads is
-// the full form and keeps ECOLOGY_LENGTH; padding a thin plant to three
-// subheads is what this form is for avoiding.
-export const ECOLOGY_SHORT_HEADS = 2;
-export const ECOLOGY_SHORT_LENGTH = [250, 1000];
+export const ECOLOGY_LENGTH = [200, 2200];
 /**
  * Licenses that allow this site's use with credit: public domain, CC0, CC BY,
  * CC BY-SA, and the non-commercial CC BY-NC and CC BY-NC-SA, which fit a free
@@ -327,9 +319,8 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
   for (const [id, e] of ecology) {
     if (!e.summary) { errors.push(`ecology.csv: ${id} has no summary (a row with no heading)`); ecology.delete(id); continue; }
     const length = e.summary.length + e.sections.reduce((n, x) => n + x.text.length, 0);
-    const short = e.sections.length <= ECOLOGY_SHORT_HEADS;
-    const [min, max] = short ? ECOLOGY_SHORT_LENGTH : ECOLOGY_LENGTH;
-    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max}${short ? ' for the short form, a summary and up to two subheads; three or four subheads is the full form' : ''})`);
+    const [min, max] = ECOLOGY_LENGTH;
+    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters, outside the sanity range ${min}–${max}`);
     const named = [e.summary, ...e.sections.map((x) => x.text)].map(namedSources).reduce((a, b) => ({ openers: a.openers + b.openers, mentions: a.mentions + b.mentions }), { openers: 0, mentions: 0 });
     const wording = [e.summary, ...e.sections.map((x) => x.text)].reduce((n, t) => n + databaseWording(t), 0);
     if (wording) warnings.push(`ecology.csv: ${id} uses database wording (${wording}: "tagged", "wildlife food source", "bee friendly", or "It lists/says ..." for a source); say what is known, or that it is not recorded`);

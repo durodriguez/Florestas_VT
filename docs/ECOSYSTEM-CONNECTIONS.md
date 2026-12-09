@@ -7,6 +7,32 @@ it or in it, and what it does to the ground and the forest around it.
 Written in `data/ecology.csv`, read by `scripts/lib/species-extras.mjs` and
 shown by `scripts/lib/species-pages.mjs` (both tested).
 
+## How a section is judged (owner, 9 December 2026)
+
+This replaces the length targets and the short form below, which are kept as
+history. For each section ask:
+
+- What would a curious person walking past this tree be glad to learn?
+- Does every paragraph tell them something they can picture: an animal doing
+  something, a place, a surprise?
+- Is anything there only to fill a slot?
+
+Length follows the material: a sterile cultivar gets three good sentences, a
+native pine four paragraphs. The build warns only outside 200 to 2,200
+characters, as a sanity check (`ECOLOGY_LENGTH`); there is no floor to pad
+towards and no separate short form. Subheads stay optional, up to four.
+
+- **Little to tell:** keep a short, honest note (two or three sentences)
+  rather than dropping the section; a missing section looks unwritten.
+- **Tallamy genus counts:** only on native species. On a non-native tree the
+  count is for its native relatives and says nothing about it; leave it out.
+- **Pest and disease lists** are not ecology a passer-by can picture. Keep an
+  insect only where there is something to see or a story (the lilac borer that
+  mimics a paper wasp; the aphid that commutes between plums and hop fields).
+
+Review runs in batches of about ten, weakest first, each section marked
+leave, light edit or rewrite; see "Review log, December 2026" at the end.
+
 ## The format
 
 Set as *Where it grows wild* is: plain prose under subheads, no map.
@@ -725,3 +751,13 @@ only, no bird named), erosion control (Native Plant Trust, "minimal"). Not
 supported: leaf litter nutrient cycling. Left out as outside the section's
 format: ethnobotany and garden use. A spore-dispersal distance figure was
 dropped because only a search summary showed it, not the paper.
+
+
+## Review log, December 2026
+
+Batch 1 (9 December): Karl Foerster feather reed grass and Green Giant
+arborvitae light edits; saucer magnolia, Korean maple, Japanese snowbell,
+lilacs (genus), Miss Kim lilac, cherry plum, Mongolian linden and Japanese
+flowering crabapple rewritten. Japanese flowering crabapple corrected: its
+fruit usually does not last beyond fall (Missouri Botanical Garden), so the
+winter-bird list for crabapples in general came out.
