@@ -415,7 +415,7 @@ describe('what species pages add by hand', () => {
     expect(notCultivar.errors).toEqual([expect.stringContaining('of_species is only for a cultivar')]);
 
     const doc = '- [ ] **Skyline**, bark (`gleditsia-triacanthos-inermis-skyline`, bark).\n- [ ] **Skyline**, leaves (`gleditsia-triacanthos-inermis-skyline`, leaves).';
-    expect(staleGaps(doc, extras)).toEqual(['docs/PHOTO-GAPS.md: gleditsia-triacanthos-inermis-skyline now has a leaves photo; tick its line off']);
+    expect(staleGaps(doc, extras)).toEqual(['docs/PHOTO-GAPS.md: gleditsia-triacanthos-inermis-skyline now has a leaves photo; delete its line']);
   });
 
   it('passes the files in data/', () => {
@@ -434,10 +434,14 @@ describe('what species pages add by hand', () => {
     }
   });
 
-  it('warns about a missing-photo line whose photo has been added', () => {
+  it('warns about a missing-photo line whose photo has been added, so it can be deleted', () => {
     const extras = new Map([['oak', { photos: { bark: {} } }], ['elm', { photos: null }]]);
-    const doc = '- [ ] **Oak**, bark (`oak`, bark). Any time.\n- [ ] **Elm**, leaves (`elm`, leaves).\n- [x] **Oak**, bark (`oak`, bark).';
-    expect(staleGaps(doc, extras)).toEqual(['docs/PHOTO-GAPS.md: oak now has a bark photo; tick its line off']);
+    const doc = '- **Oak**, bark (`oak`, bark). Any time.\n- **Elm**, leaves (`elm`, leaves).\n- [x] **Oak**, bark (`oak`, bark).';
+    expect(staleGaps(doc, extras)).toEqual(['docs/PHOTO-GAPS.md: oak now has a bark photo; delete its line']);
+    // An old-style unticked box still counts, and a wrapped line is read to its taxon.
+    expect(staleGaps('- [ ] **Oak**, bark\n  (`oak`, bark).', extras)).toHaveLength(1);
+    // Other bullets, such as how-to notes with brackets, are not entries.
+    expect(staleGaps('- **iNaturalist** is easier (Account settings).\n- **Elm**, leaves (`elm`, leaves).', extras)).toEqual([]);
   });
 
   it('lists in docs/PHOTO-GAPS.md only photos that are still missing', () => {

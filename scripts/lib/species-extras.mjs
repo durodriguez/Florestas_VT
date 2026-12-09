@@ -475,16 +475,17 @@ function partPhotos(own = {}, species = {}, unlike = []) {
 }
 
 /**
- * docs/PHOTO-GAPS.md lists the part photos still wanted, one unticked line
+ * docs/PHOTO-GAPS.md lists only the part photos still wanted, one line
  * each, naming the taxon and part as (`taxon-id`, part). Returns a warning
- * for every line still unticked whose photo is now in part-photos.csv.
+ * for every line whose photo is now in part-photos.csv, so it can be deleted.
+ * A line may still carry an old "[ ] " box; a ticked "[x] " line is ignored.
  */
 export function staleGaps(markdown, extras) {
   const warnings = [];
-  for (const m of String(markdown ?? '').matchAll(/^- \[ \] .*?\(`([a-z0-9-]+)`, (bark|leaves|flowers|fruit)\)/gms)) {
+  for (const m of String(markdown ?? '').matchAll(/^- (?:\[ \] )?\*\*[^*\n]+\*\*[^(]*?\(`([a-z0-9-]+)`, (bark|leaves|flowers|fruit)\)/gm)) {
     const photos = extras.get(m[1])?.photos;
     if (photos?.[m[2]] && !photos[m[2]].inherited) {
-      warnings.push(`docs/PHOTO-GAPS.md: ${m[1]} now has a ${m[2]} photo; tick its line off`);
+      warnings.push(`docs/PHOTO-GAPS.md: ${m[1]} now has a ${m[2]} photo; delete its line`);
     }
   }
   return warnings;
