@@ -826,3 +826,7 @@ and Spaeth alder. The counts stay on the oak hybrids with a native parent
 Batch 12 (9 December): light edits, mostly cutting pest lists, to yews,
 Japanese kerria, pears, spireas and buckthorns (genus pages) and mimosa.
 Lombardy poplar's genus caterpillar count also removed.
+
+Oak hybrids (9 December, owner): the genus caterpillar count and its
+citation are removed from Crimson Spire and Ware oak as well. Counts now
+appear only on species native to North America and their natural hybrids.
