@@ -62,6 +62,49 @@ export const SOURCE_NAMES = /NC State(?:'s)?(?: Extension)?(?: Plant Toolbox)?|I
 // Database labels and "It lists ..." sentences whose "It" is the source, not
 // the plant, mean nothing to a visitor (owner, 7 December 2026).
 export const DATABASE_WORDING = /\btag(?:s|ged)\b|wildlife food source|bird friendly|bee friendly|pollinator plant|(?:^|[.;] )It (?:also )?(?:(?:lists|says|names|rates|calls|reports)\b|(?:adds|notes) that\b)/g;
+// A paragraph's sources, for its footnotes: each name in the source column
+// with its link from source_url (owner, 9 December 2026: attribution goes in
+// footnotes and a Sources list, not in the prose). The two columns do not
+// always list the same number of entries, nor in the same order, so each link
+// goes to the name in its row that the link's site is most often paired with
+// across the file (sourceLinks); what is left is paired in order only when it
+// still pairs up, and a name left over goes unlinked rather than wrongly
+// linked. Links to machine endpoints (API queries) are not shown to readers.
+// A site is its host and first folder: fs.usda.gov/database is the Fire
+// Effects Information System, research.fs.usda.gov/silvics is Silvics.
+const siteOf = (u) => { try { const x = new URL(u); return `${x.hostname.replace(/^www\./, '')}/${x.pathname.split('/')[1] ?? ''}`; } catch { return ''; } };
+const READABLE = (u) => !/\/\/api\.|eutils\.ncbi|semanticscholar\.org\/graph|[?&]fields=/.test(u);
+const split = (source, sourceUrl) => [trim(source).split(';').map(trim).filter(Boolean), trim(sourceUrl).split(/\s+/).filter(Boolean)];
+/** Votes: how often each name sits at the same place as each site, in rows whose columns number the same. */
+export function sourceLinks(rows) {
+  const votes = new Map();
+  for (const r of rows) {
+    const [names, urls] = split(r.source, r.source_url);
+    if (names.length !== urls.length) continue;
+    names.forEach((n, i) => {
+      const site = siteOf(urls[i]);
+      if (!votes.has(n)) votes.set(n, new Map());
+      votes.get(n).set(site, (votes.get(n).get(site) ?? 0) + 1);
+    });
+  }
+  return votes;
+}
+export function pairSources(source, sourceUrl, votes = new Map()) {
+  const [names, urls] = split(source, sourceUrl);
+  const got = new Map();
+  const used = new Set();
+  // Strongest pairings first: a name and a site it is usually linked to.
+  names.flatMap((n) => urls.map((u, j) => ({ n, j, score: votes.get(n)?.get(siteOf(u)) ?? 0 })))
+    .filter((x) => x.score > 0)
+    .sort((x, y) => y.score - x.score || x.j - y.j)
+    .forEach(({ n, j }) => { if (!got.has(n) && !used.has(j)) { got.set(n, urls[j]); used.add(j); } });
+  const left = urls.filter((_, j) => !used.has(j));
+  const unlinked = names.filter((n) => !got.has(n));
+  // A known site not taken above is a second page of a source already linked.
+  const fresh = left.filter((u) => !names.some((n) => got.has(n) && (votes.get(n)?.get(siteOf(u)) ?? 0) > 0));
+  if (unlinked.length === fresh.length) unlinked.forEach((n, i) => got.set(n, fresh[i]));
+  return names.map((name) => { const url = got.get(name); return url && READABLE(url) ? { name, url } : { name }; });
+}
 export function databaseWording(text) { return (String(text).match(DATABASE_WORDING) || []).length; }
 export function namedSources(text) {
   const opens = new RegExp(`^(?:The |According to )?(?:${SOURCE_NAMES.source})`);
@@ -243,6 +286,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
   // file order. A paragraph marked cultivars "no" is not lent; a summary
   // marked "no" means none of it is.
   const ecology = new Map();
+  const votes = sourceLinks(ecologyRows);
   ecologyRows.forEach((r, i) => {
     const where = `ecology.csv row ${i + 2}`;
     const id = trim(r.taxon_id);
@@ -258,12 +302,13 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!heading) {
       if (e.summary) return errors.push(`${where}: ${id} already has a summary (the row with no heading)`);
       e.summary = text;
+      e.summarySources = pairSources(r.source, r.source_url, votes);
       if (notForCultivars) e.notForCultivars = true;
       return;
     }
     if (e.sections.some((x) => x.heading.toLowerCase() === heading.toLowerCase())) return errors.push(`${where}: ${id} already has a "${heading}" paragraph`);
     if (e.sections.length >= ECOLOGY_HEADS) return errors.push(`${where}: ${id} already has ${ECOLOGY_HEADS} subheads`);
-    e.sections.push({ heading, text, ...(notForCultivars && { notForCultivars: true }) });
+    e.sections.push({ heading, text, sources: pairSources(r.source, r.source_url, votes), ...(notForCultivars && { notForCultivars: true }) });
   });
   for (const [id, e] of ecology) {
     if (!e.summary) { errors.push(`ecology.csv: ${id} has no summary (a row with no heading)`); ecology.delete(id); continue; }
@@ -302,12 +347,12 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     e.photos.push({ heading, side, caption, title: trim(r.title), page: trim(r.page_url), image: trim(r.image_url), site, author: trim(r.author), license: trim(r.license), licenseUrl: trim(r.license_url) });
   });
   const ecologyFor = (own, species) => {
-    if (own) return { summary: own.summary, sections: own.sections, photos: own.photos ?? [] };
+    if (own) return { summary: own.summary, summarySources: own.summarySources, sections: own.sections, photos: own.photos ?? [] };
     if (!species || species.notForCultivars) return null;
     const sections = species.sections.filter((x) => !x.notForCultivars);
     // A photo goes with its paragraph: not lent where the paragraph is not.
     const photos = (species.photos ?? []).filter((p) => !p.heading || sections.some((x) => x.heading === p.heading));
-    return { summary: species.summary, sections, photos, inherited: true };
+    return { summary: species.summary, summarySources: species.summarySources, sections, photos, inherited: true };
   };
 
   // A cultivar's or variety's species: same genus and species, neither of its own.

@@ -27,26 +27,40 @@ Set as *Where it grows wild* is: plain prose under subheads, no map.
   it needs no change; the shorter target is a drafting guide, not a build rule.
 - **Sentence case** for subheads, as every heading on the site.
 
-### Short form (adopted 7 December 2026)
+### Short form (trial, 7 December 2026; bulk conversion reverted 9 December)
 
-For plants with little documented ecology (foreign ornamentals, hybrids,
-cultivars with a section of their own), a **summary and at most two subheads,
-250 to 1,000 characters**: what the plant does here, what its home range or
-parents add, and what is not recorded, with no padding to reach three
-subheads. Three or four subheads is the full form and keeps 1,100 to 2,000.
-The build picks the form from the subhead count (`ECOLOGY_SHORT_HEADS`,
-`ECOLOGY_SHORT_LENGTH` in `scripts/lib/species-extras.mjs`). A cultivar that
-borrows a short-form species shows the short form.
+A summary and at most two subheads, 250 to 1,000 characters, for plants with
+little documented ecology. The build picks the form from the subhead count
+(`ECOLOGY_SHORT_HEADS`, `ECOLOGY_SHORT_LENGTH` in
+`scripts/lib/species-extras.mjs`). The five trial sections keep it: Karl
+Foerster feather reed grass, saucer magnolia, Japanese snowbell, Korean maple,
+Green Giant arborvitae.
 
-The owner approved the trial and the rest followed the same day: 121 sections
-(5 trial plus 116) were rewritten from claims already in the data, with no new
-research. Pest lists and "may be damaged by deer" items that the page's own
-pest and deer fields already cover were dropped, and so were source-by-source
-credits. Where a photo sat beside a removed subhead, the sentence it
-illustrates was kept and the photo moved to the summary or a surviving subhead
-(the build errors on a photo with no matching subhead). Natives,
-native-elsewhere trees and the few well-studied foreign species (Norway spruce, ginkgo, common horsechestnut,
-kousa dogwood, three-flower maple) keep the full form.
+On 7 December a further 116 sections were converted by category (foreign
+ornamental, hybrid, cultivar). The owner compared ten before and after and
+found many worse: under a character cap the rewrite kept facts and cut the
+sentences that explain them ("its seeds travel with birds, which lets it reach
+open ground"), which are what make a page interesting to a general reader.
+Being foreign or a cultivar does not make a section weak; padding does. All
+116 were reverted to their earlier text (which keeps the source-name and
+database-wording cleanup). Next: triage case by case, about ten at a time,
+each marked leave, light edit or rewrite, with the owner seeing the choice
+before anything changes. The length numbers are a sanity check, not a target.
+
+### Sources as footnotes (9 December 2026)
+
+Each paragraph ends with its sources in brackets, [1, 3], linked to a numbered
+**Sources** list at the end of the page, above the photo credits (brackets so
+they read apart from the photo credits' superscripts). The numbers come from
+the row's `source` and `source_url` columns, so the prose never needs to name
+a source. The summary cites only sources no paragraph below it cites. Names
+and links are paired by the site each name is usually linked to across the
+file, since the two columns do not always list the same number of entries in
+the same order; a name that cannot be paired safely is listed without a link,
+and API query links are never shown (`pairSources` in
+`scripts/lib/species-extras.mjs`). Because the `source` column is now shown to
+readers, write each name as a reader should see it ("Fire Effects Information
+System", "Nishi and Tsuyuzaki 2004, Ecography"), not as a working note.
 
 ### Subheads
 

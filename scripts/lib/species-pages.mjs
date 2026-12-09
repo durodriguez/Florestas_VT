@@ -169,6 +169,31 @@ function footnote(credits, what, p) {
   return `<sup class="fn"><a href="#credit-${n}" id="credit-ref-${n}" aria-label="Photo credit ${n}">${n}</a></sup>`;
 }
 
+/**
+ * Cites a paragraph's sources (owner, 9 December 2026): each source numbered
+ * once a page, in reading order, marked in brackets after the paragraph so the
+ * numbers read apart from the photo credits' superscripts, and linked to the
+ * Sources list at the end of the page.
+ */
+function cite(refs, sources = []) {
+  const marks = sources.map((s) => {
+    let n = refs.findIndex((r) => r.name === s.name && r.url === s.url) + 1;
+    const first = !n;
+    if (first) { refs.push(s); n = refs.length; }
+    return { n, html: `<a href="#source-${n}"${first ? ` id="source-ref-${n}"` : ''} aria-label="Source ${n}">${n}</a>` };
+  }).sort((a, b) => a.n - b.n).map((m) => m.html);
+  return marks.length ? `<sup class="cite">[${marks.join(', ')}]</sup>` : '';
+}
+
+/** The Sources list: what the prose draws on, numbered as cited. */
+function sourceList(refs) {
+  if (!refs.length) return '';
+  return `<section class="credits" aria-labelledby="sources-head">
+    <p id="sources-head"><b>Sources.</b></p>
+    <ol>${refs.map((s, i) => `<li id="source-${i + 1}">${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}${/[.!?]$/.test(s.name) ? '' : '.'} <a href="#source-ref-${i + 1}" class="fn-back" aria-label="Back to the text">&uarr;</a></li>`).join('')}</ol>
+  </section>`;
+}
+
 /** The notes: every photo credit on the page, numbered as marked. */
 function photoCredits(credits) {
   if (!credits.length) return '';
@@ -453,15 +478,25 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
         <img src="${esc(p.image)}" srcset="${esc(p.image)} ${smallW}w, ${esc(big)} ${bigW}w" sizes="(max-width: 34rem) 33vw, 16rem" alt="${esc(p.caption)}" loading="lazy">
       </button><figcaption>${esc(p.caption)}${footnote(credits, esc(p.caption), p)}</figcaption></figure>`;
   }).join('');
+  // Its sources, cited as footnotes. The summary draws its points from the
+  // paragraphs below, so it cites only what none of them does.
+  const refs = [];
+  const ecoCites = () => {
+    const below = new Set(ecology.sections.flatMap((x) => (x.sources ?? []).map((s) => s.name)));
+    return {
+      summary: cite(refs, (ecology.summarySources ?? []).filter((s) => !below.has(s.name))),
+      sections: ecology.sections.map((x) => cite(refs, x.sources)),
+    };
+  };
   const ecologySection = () => ecology
-    ? `<h2>Ecosystem connections</h2>
+    ? ((c) => `<h2>Ecosystem connections</h2>
   ${ecology.inherited ? `<p class="note of-species">For <i>${esc(`${t.genus} ${t.species}`)}</i>, the species this was selected from.</p>` : ''}
   <section class="wild wild--text eco">
     <div>
-      ${ecoPhotos('')}<p>${esc(ecology.summary)}</p>
-      ${ecology.sections.map((x) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
+      ${ecoPhotos('')}<p>${esc(ecology.summary)}${c.summary}</p>
+      ${ecology.sections.map((x, i) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}${c.sections[i]}</p>`).join('\n      ')}
     </div>
-  </section>`
+  </section>`)(ecoCites())
     : '';
 
   const campusMap = trees.length && maps?.campus
@@ -550,7 +585,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     ${campusMap}
   </section>
 
-  ${mapCredit || credits.length ? `<div class="sources">${mapCredit}${photoCredits(credits)}</div>` : ''}
+  ${refs.length || mapCredit || credits.length ? `<div class="sources">${sourceList(refs)}${mapCredit}${photoCredits(credits)}</div>` : ''}
   <p class="foot">Something look wrong? Email
     <a href="mailto:${esc(config.contactEmail)}?subject=${encodeURIComponent(`${config.siteName} species ${t.id}`)}">${esc(config.contactEmail)}</a>.</p>
 </main>${photos.length || extras?.photos || extras?.ecology?.photos?.length ? `\n<script>${LIGHTBOX_JS}</script>` : ''}`;
@@ -985,6 +1020,9 @@ figure { margin: 0; }
 .foot a, .sources a { color: inherit; }
 .sources { margin-top: 2.2rem; padding-top: .1rem; border-top: 1px solid var(--border); font-size: .76rem; color: var(--dim); }
 .credits .credit-line { margin: 0; }
+.cite { font-size: .68em; line-height: 0; margin-left: .15em; color: var(--dim); white-space: nowrap; }
+.cite a { color: inherit; text-decoration: none; }
+.cite a:hover { text-decoration: underline; }
 
 @media (max-width: 48rem) {
   .sp-head h1 { font-size: 1.9rem; }

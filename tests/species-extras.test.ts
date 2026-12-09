@@ -10,7 +10,7 @@ import { BURLINGTON, SIZE, describeRange, inRange, project, rangeTouches, whereI
 // @ts-expect-error -- plain .mjs module, intentionally untyped
 import { CROWN_FORMS, crownForm, treeDrawing } from '../scripts/lib/tree-drawing.mjs';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
-import { speciesExtras, staleGaps } from '../scripts/lib/species-extras.mjs';
+import { pairSources, sourceLinks, speciesExtras, staleGaps } from '../scripts/lib/species-extras.mjs';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
 import { campusFrame, campusSvg } from '../scripts/lib/campus-map.mjs';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
@@ -487,5 +487,36 @@ describe('a taxon named only to genus', () => {
     expect(errors).toEqual([]);
     expect(extras.get('acer-sp').kin.map((k: { id: string }) => k.id)).toEqual(['acer-x-freemanii']);
     expect(extras.get('forsythia-sp').kin).toMatchObject([{ id: 'forsythia-x-intermedia-mindor', sci: "Forsythia x intermedia 'Mindor'" }]);
+  });
+});
+
+describe('pairSources', () => {
+  const feis = 'https://www.fs.usda.gov/database/feis/plants/tree/acerub/all.html';
+  const silvics = 'https://research.fs.usda.gov/silvics/red-maple';
+  const morton = 'https://mortonarb.org/plant-and-protect/trees-and-plants/red-maple/';
+  const votes = sourceLinks([
+    { source: 'Fire Effects Information System; Silvics of North America', source_url: `${feis} ${silvics}` },
+    { source: 'Fire Effects Information System; Morton Arboretum', source_url: `${feis} ${morton}` },
+    { source: 'Silvics of North America', source_url: silvics },
+  ]);
+
+  it('pairs names and links in order when nothing is known of their sites', () => {
+    expect(pairSources('A; B', 'https://a.org/1 https://b.org/2')).toEqual([{ name: 'A', url: 'https://a.org/1' }, { name: 'B', url: 'https://b.org/2' }]);
+  });
+
+  it('pairs by site when the columns list them in different orders or numbers', () => {
+    expect(pairSources('Silvics of North America; Fire Effects Information System', `${feis} ${silvics}`, votes))
+      .toEqual([{ name: 'Silvics of North America', url: silvics }, { name: 'Fire Effects Information System', url: feis }]);
+    // A second FEIS page is not handed to the study.
+    expect(pairSources('Fire Effects Information System; Smith 2001, Ecology', `${feis} ${feis.replace('acerub', 'acesah')}`, votes))
+      .toEqual([{ name: 'Fire Effects Information System', url: feis }, { name: 'Smith 2001, Ecology' }]);
+    // A study with its own link, left over once the known sites are taken.
+    expect(pairSources('Morton Arboretum; Smith 2001, Ecology; Fire Effects Information System', `${feis} https://doi.org/10.1/x ${morton}`, votes))
+      .toEqual([{ name: 'Morton Arboretum', url: morton }, { name: 'Smith 2001, Ecology', url: 'https://doi.org/10.1/x' }, { name: 'Fire Effects Information System', url: feis }]);
+  });
+
+  it('leaves a name unlinked rather than guess, and hides API links', () => {
+    expect(pairSources('A; B; C', 'https://a.org/1 https://b.org/2')).toEqual([{ name: 'A' }, { name: 'B' }, { name: 'C' }]);
+    expect(pairSources('Smith 2001', 'https://api.crossref.org/works?query=x')).toEqual([{ name: 'Smith 2001' }]);
   });
 });

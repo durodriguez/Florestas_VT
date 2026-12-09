@@ -380,6 +380,30 @@ describe('Ecosystem connections', () => {
   it('escapes text that came from the CSV', () => {
     expect(section(page(taxon(), { extras: { ecology: { summary: 'Ants & <aphids>', sections: [] } } }))).toContain('Ants &amp; &lt;aphids&gt;');
   });
+
+  it('cites each paragraph\'s sources in brackets, numbered once a page and listed under Sources at the end', () => {
+    const a = { name: 'Fire Effects Information System', url: 'https://www.fs.usda.gov/database/feis/x.html' };
+    const b = { name: 'Smith 2001, Ecology' };
+    const c = { name: 'Morton Arboretum', url: 'https://mortonarb.org/x/' };
+    const cited = {
+      summary: 'Bees work its flowers.', summarySources: [a, b, c],
+      sections: [{ heading: 'Pollinators and insects', text: 'Mining bees visit.', sources: [a] }, { heading: 'Wildlife food', text: 'Squirrels eat the seeds.', sources: [b, a] }],
+    };
+    const html = page(taxon(), { extras: { ecology: cited } });
+    const eco = section(html);
+    // The summary cites only what no paragraph below does.
+    expect(eco).toMatch(/Bees work its flowers\.<sup class="cite">\[<a href="#source-1" id="source-ref-1"[^>]*>1<\/a>\]<\/sup><\/p>/);
+    expect(eco).toMatch(/Mining bees visit\.<sup class="cite">\[<a href="#source-2" id="source-ref-2"[^>]*>2<\/a>\]/);
+    expect(eco).toMatch(/Squirrels eat the seeds\.<sup class="cite">\[<a href="#source-2" aria-label="Source 2">2<\/a>, <a href="#source-3" id="source-ref-3"[^>]*>3<\/a>\]/);
+    const list = html.slice(html.indexOf('<b>Sources.</b>'));
+    expect(list).toMatch(/<li id="source-1"><a href="https:\/\/mortonarb.org\/x\/" rel="noopener">Morton Arboretum<\/a>\./);
+    expect(list).toMatch(/<li id="source-3">Smith 2001, Ecology\./);
+    expect(html.indexOf('<b>Sources.</b>')).toBeGreaterThan(html.indexOf('<h2>Ecosystem connections</h2>'));
+  });
+
+  it('has no Sources list where nothing is cited', () => {
+    expect(page(taxon(), { extras: { ecology } })).not.toContain('<b>Sources.</b>');
+  });
 });
 
 describe('Ecosystem connections, with photos', () => {
