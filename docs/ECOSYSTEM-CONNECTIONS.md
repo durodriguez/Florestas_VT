@@ -815,3 +815,10 @@ Batch 10 (9 December): Chinese juniper and sycamore maple rewritten; Dwarf
 Everbearing black mulberry and Korean sun pear cut to short notes; southern
 magnolia, hybrid witchhazel, red horsechestnut, ashes and serviceberries
 (genus pages) light edits; mockernut hickory left as is.
+
+Batch 11 (9 December): genus caterpillar counts, and the Tallamy citations
+that went with them, removed from twelve non-native species: paperbark
+maple, common apple, sour cherry, Snow Fountains cherry, Peking willow, wych
+elm, Siberian elm, white poplar, Amur maple, white willow, English walnut
+and Spaeth alder. The counts stay on the oak hybrids with a native parent
+(Crimson Spire, Ware oak), whose leaves native oak insects can use.
