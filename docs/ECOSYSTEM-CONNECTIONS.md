@@ -822,3 +822,7 @@ maple, common apple, sour cherry, Snow Fountains cherry, Peking willow, wych
 elm, Siberian elm, white poplar, Amur maple, white willow, English walnut
 and Spaeth alder. The counts stay on the oak hybrids with a native parent
 (Crimson Spire, Ware oak), whose leaves native oak insects can use.
+
+Batch 12 (9 December): light edits, mostly cutting pest lists, to yews,
+Japanese kerria, pears, spireas and buckthorns (genus pages) and mimosa.
+Lombardy poplar's genus caterpillar count also removed.
