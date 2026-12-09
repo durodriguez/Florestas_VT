@@ -795,3 +795,11 @@ and rhododendrons (genus pages) light edits; Lombardy poplar left as is. New
 material: bird cherry ermine moth (Royal Horticultural Society) and bird
 cherry's escape along Anchorage streams (US Geological Survey; Alaska
 Division of Agriculture).
+
+Batch 8 (9 December): large fothergilla and red mulberry rewritten; common
+pear and hybrid paperbark maple cut to short notes; magnolias, hawthorns and
+maples (genus pages) and umbrella magnolia light edits; American beech and
+white ash left as they are. New material: red mulberry's decline in Ontario
+through hybridization with white mulberry (Government of Ontario). Umbrella
+magnolia no longer says which flower parts ripen first: the Florida Native
+Plant Society's account conflicts with the usual description of magnolias.
