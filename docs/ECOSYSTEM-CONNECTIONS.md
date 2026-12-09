@@ -810,3 +810,8 @@ European ash and the two hydrangeas light edits. Sources tidied where a
 caterpillar count had been removed but its citation remained (European ash,
 hawthorns, spruces). New material: the Green Mountain maidenhair's range
 and origin (Go Botany; University of Vermont).
+
+Batch 10 (9 December): Chinese juniper and sycamore maple rewritten; Dwarf
+Everbearing black mulberry and Korean sun pear cut to short notes; southern
+magnolia, hybrid witchhazel, red horsechestnut, ashes and serviceberries
+(genus pages) light edits; mockernut hickory left as is.
