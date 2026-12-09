@@ -62,6 +62,60 @@ export const SOURCE_NAMES = /NC State(?:'s)?(?: Extension)?(?: Plant Toolbox)?|I
 // Database labels and "It lists ..." sentences whose "It" is the source, not
 // the plant, mean nothing to a visitor (owner, 7 December 2026).
 export const DATABASE_WORDING = /\btag(?:s|ged)\b|wildlife food source|bird friendly|bee friendly|pollinator plant|(?:^|[.;] )It (?:also )?(?:(?:lists|says|names|rates|calls|reports)\b|(?:adds|notes) that\b)/g;
+// A paragraph's sources, for its footnotes: each name in the source column
+// with its link from source_url (owner, 9 December 2026: attribution goes in
+// footnotes and a Sources list, not in the prose). The two columns do not
+// always list the same number of entries, nor in the same order, so each link
+// goes to the name in its row that the link's site is most often paired with
+// across the file (sourceLinks); what is left is paired in order only when it
+// still pairs up, and a name left over goes unlinked rather than wrongly
+// linked. Links to machine endpoints (API queries) are not shown to readers.
+// A site is its host and first folder: fs.usda.gov/database is the Fire
+// Effects Information System, research.fs.usda.gov/silvics is Silvics.
+const siteOf = (u) => { try { const x = new URL(u); return `${x.hostname.replace(/^www\./, '')}/${x.pathname.split('/')[1] ?? ''}`; } catch { return ''; } };
+const READABLE = (u) => !/\/\/api\.|eutils\.ncbi|semanticscholar\.org\/graph|[?&]fields=/.test(u);
+// Names part at semicolons, but not inside brackets: "Arnold Arboretum (Arnoldia; 2019)" is one.
+const sourceNames = (source) => {
+  const out = [''];
+  let depth = 0;
+  for (const ch of trim(source)) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ';' && !depth) out.push(''); else out[out.length - 1] += ch;
+  }
+  return out.map(trim).filter(Boolean);
+};
+const split = (source, sourceUrl) => [sourceNames(source), trim(sourceUrl).split(/\s+/).filter(Boolean)];
+/** Votes: how often each name sits at the same place as each site, in rows whose columns number the same. */
+export function sourceLinks(rows) {
+  const votes = new Map();
+  for (const r of rows) {
+    const [names, urls] = split(r.source, r.source_url);
+    if (names.length !== urls.length) continue;
+    names.forEach((n, i) => {
+      const site = siteOf(urls[i]);
+      if (!votes.has(n)) votes.set(n, new Map());
+      votes.get(n).set(site, (votes.get(n).get(site) ?? 0) + 1);
+    });
+  }
+  return votes;
+}
+export function pairSources(source, sourceUrl, votes = new Map()) {
+  const [names, urls] = split(source, sourceUrl);
+  const got = new Map();
+  const used = new Set();
+  // Strongest pairings first: a name and a site it is usually linked to.
+  names.flatMap((n) => urls.map((u, j) => ({ n, j, score: votes.get(n)?.get(siteOf(u)) ?? 0 })))
+    .filter((x) => x.score > 0)
+    .sort((x, y) => y.score - x.score || x.j - y.j)
+    .forEach(({ n, j }) => { if (!got.has(n) && !used.has(j)) { got.set(n, urls[j]); used.add(j); } });
+  const left = urls.filter((_, j) => !used.has(j));
+  const unlinked = names.filter((n) => !got.has(n));
+  // A known site not taken above is a second page of a source already linked.
+  const fresh = left.filter((u) => !names.some((n) => got.has(n) && (votes.get(n)?.get(siteOf(u)) ?? 0) > 0));
+  if (unlinked.length === fresh.length) unlinked.forEach((n, i) => got.set(n, fresh[i]));
+  return names.map((name) => { const url = got.get(name); return url && READABLE(url) ? { name, url } : { name }; });
+}
 export function databaseWording(text) { return (String(text).match(DATABASE_WORDING) || []).length; }
 export function namedSources(text) {
   const opens = new RegExp(`^(?:The |According to )?(?:${SOURCE_NAMES.source})`);
@@ -79,14 +133,13 @@ export const PHOTO_PARTS = [...PARTS, 'buds', 'twigs', 'thorns', 'catkins', 'see
 /** A Know it by note: about as long as the book's, a short paragraph on a phone. */
 export const MAX_KNOW = 320;
 /**
- * Ecosystem connections: a summary and at most four subheads, 1,500 to 2,000
- * characters in all (owner's decision, 30 November 2026). Plants from outside
- * North America have fewer connections here, so for them a shorter section,
- * down to 1,100 characters, is allowed (owner, 5 December 2026); the warning
- * below is for what falls outside 1,100 to 2,000.
+ * Ecosystem connections: a summary and at most four subheads. Length follows
+ * the material (owner, 9 December 2026): a sterile cultivar may get three
+ * sentences, a native pine four paragraphs. The build warns only at the
+ * extremes, as a sanity check; there is no floor to pad towards.
  */
 export const ECOLOGY_HEADS = 4;
-export const ECOLOGY_LENGTH = [1100, 2000];
+export const ECOLOGY_LENGTH = [200, 2200];
 /**
  * Licenses that allow this site's use with credit: public domain, CC0, CC BY,
  * CC BY-SA, and the non-commercial CC BY-NC and CC BY-NC-SA, which fit a free
@@ -129,6 +182,10 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     errors.push(`${file} row ${i + 2}: no taxon "${id}" in taxa.csv`);
     return false;
   };
+  // Which site each source name is usually linked to, across every file with
+  // sources, for pairing names and links (pairSources).
+  const votes = sourceLinks([...habitatRows, ...factRows, ...knowRows, ...ecologyRows]);
+  const sourcesOf = (r) => pairSources(r.source, r.source_url, votes);
   const sourced = (file, i, r) => {
     if (trim(r.source) && /^https?:\/\//.test(trim(r.source_url))) return true;
     errors.push(`${file} row ${i + 2}: needs a source and a source_url (http…)`);
@@ -151,7 +208,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!known('habitat.csv', i, id) || !sourced('habitat.csv', i, r)) return;
     if (!trim(r.habitat) && !trim(r.distribution)) return errors.push(`habitat.csv row ${i + 2}: habitat and distribution are both empty`);
     if (habitats.has(id)) return errors.push(`habitat.csv row ${i + 2}: ${id} is listed twice`);
-    habitats.set(id, { text: trim(r.habitat), distribution: trim(r.distribution), source: trim(r.source), url: trim(r.source_url) });
+    habitats.set(id, { text: trim(r.habitat), distribution: trim(r.distribution), source: trim(r.source), url: trim(r.source_url), sources: sourcesOf(r) });
   });
 
   const facts = new Map();
@@ -164,7 +221,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!facts.has(id)) facts.set(id, []);
     const forCultivars = trim(r.cultivars);
     if (forCultivars && !/^(yes|no)$/i.test(forCultivars)) return errors.push(`facts.csv row ${i + 2}: cultivars must be yes, no or blank, got "${forCultivars}"`);
-    facts.get(id).push({ text, source: trim(r.source), url: trim(r.source_url), ...(/^yes$/i.test(forCultivars) && { forCultivars: true }) });
+    facts.get(id).push({ text, source: trim(r.source), url: trim(r.source_url), sources: sourcesOf(r), ...(/^yes$/i.test(forCultivars) && { forCultivars: true }) });
   });
 
   const byIdAll = new Map(taxa.map((t) => [t.id, t]));
@@ -223,7 +280,7 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (forCultivars && !/^(yes|no|only)$/i.test(forCultivars)) return errors.push(`${where}: cultivars must be yes, no, only or blank, got "${forCultivars}"`);
     const onlyCultivars = /^only$/i.test(forCultivars);
     if (!onlyCultivars && knows.get(id).filter((k) => !k.onlyCultivars).length >= 4) return errors.push(`${where}: ${id} already has four Know it by tiles`);
-    knows.get(id).push({ label, parts, text, source: trim(r.source), url: trim(r.source_url), ...(/^no$/i.test(forCultivars) && { notForCultivars: true }), ...(onlyCultivars && { onlyCultivars: true }) });
+    knows.get(id).push({ label, parts, text, source: trim(r.source), url: trim(r.source_url), sources: sourcesOf(r), ...(/^no$/i.test(forCultivars) && { notForCultivars: true }), ...(onlyCultivars && { onlyCultivars: true }) });
   });
   for (const [id, tiles] of knows) {
     for (const k of tiles) {
@@ -251,19 +308,19 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     if (!heading) {
       if (e.summary) return errors.push(`${where}: ${id} already has a summary (the row with no heading)`);
       e.summary = text;
+      e.summarySources = sourcesOf(r);
       if (notForCultivars) e.notForCultivars = true;
       return;
     }
     if (e.sections.some((x) => x.heading.toLowerCase() === heading.toLowerCase())) return errors.push(`${where}: ${id} already has a "${heading}" paragraph`);
     if (e.sections.length >= ECOLOGY_HEADS) return errors.push(`${where}: ${id} already has ${ECOLOGY_HEADS} subheads`);
-    e.sections.push({ heading, text, ...(notForCultivars && { notForCultivars: true }) });
+    e.sections.push({ heading, text, sources: sourcesOf(r), ...(notForCultivars && { notForCultivars: true }) });
   });
   for (const [id, e] of ecology) {
     if (!e.summary) { errors.push(`ecology.csv: ${id} has no summary (a row with no heading)`); ecology.delete(id); continue; }
     const length = e.summary.length + e.sections.reduce((n, x) => n + x.text.length, 0);
     const [min, max] = ECOLOGY_LENGTH;
-    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters (keep them to ${min}–${max})`);
-    if (e.sections.length < 3) warnings.push(`ecology.csv: ${id} has ${e.sections.length} subhead(s) (three or four wanted)`);
+    if (length < min || length > max) warnings.push(`ecology.csv: ${id}'s ecosystem connections run to ${length} characters, outside the sanity range ${min}–${max}`);
     const named = [e.summary, ...e.sections.map((x) => x.text)].map(namedSources).reduce((a, b) => ({ openers: a.openers + b.openers, mentions: a.mentions + b.mentions }), { openers: 0, mentions: 0 });
     const wording = [e.summary, ...e.sections.map((x) => x.text)].reduce((n, t) => n + databaseWording(t), 0);
     if (wording) warnings.push(`ecology.csv: ${id} uses database wording (${wording}: "tagged", "wildlife food source", "bee friendly", or "It lists/says ..." for a source); say what is known, or that it is not recorded`);
@@ -295,12 +352,12 @@ export function speciesExtras({ crownRows = [], habitatRows = [], factRows = [],
     e.photos.push({ heading, side, caption, title: trim(r.title), page: trim(r.page_url), image: trim(r.image_url), site, author: trim(r.author), license: trim(r.license), licenseUrl: trim(r.license_url) });
   });
   const ecologyFor = (own, species) => {
-    if (own) return { summary: own.summary, sections: own.sections, photos: own.photos ?? [] };
+    if (own) return { summary: own.summary, summarySources: own.summarySources, sections: own.sections, photos: own.photos ?? [] };
     if (!species || species.notForCultivars) return null;
     const sections = species.sections.filter((x) => !x.notForCultivars);
     // A photo goes with its paragraph: not lent where the paragraph is not.
     const photos = (species.photos ?? []).filter((p) => !p.heading || sections.some((x) => x.heading === p.heading));
-    return { summary: species.summary, sections, photos, inherited: true };
+    return { summary: species.summary, summarySources: species.summarySources, sections, photos, inherited: true };
   };
 
   // A cultivar's or variety's species: same genus and species, neither of its own.

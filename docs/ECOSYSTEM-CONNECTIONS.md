@@ -7,6 +7,32 @@ it or in it, and what it does to the ground and the forest around it.
 Written in `data/ecology.csv`, read by `scripts/lib/species-extras.mjs` and
 shown by `scripts/lib/species-pages.mjs` (both tested).
 
+## How a section is judged (owner, 9 December 2026)
+
+This replaces the length targets and the short form below, which are kept as
+history. For each section ask:
+
+- What would a curious person walking past this tree be glad to learn?
+- Does every paragraph tell them something they can picture: an animal doing
+  something, a place, a surprise?
+- Is anything there only to fill a slot?
+
+Length follows the material: a sterile cultivar gets three good sentences, a
+native pine four paragraphs. The build warns only outside 200 to 2,200
+characters, as a sanity check (`ECOLOGY_LENGTH`); there is no floor to pad
+towards and no separate short form. Subheads stay optional, up to four.
+
+- **Little to tell:** keep a short, honest note (two or three sentences)
+  rather than dropping the section; a missing section looks unwritten.
+- **Tallamy genus counts:** only on native species. On a non-native tree the
+  count is for its native relatives and says nothing about it; leave it out.
+- **Pest and disease lists** are not ecology a passer-by can picture. Keep an
+  insect only where there is something to see or a story (the lilac borer that
+  mimics a paper wasp; the aphid that commutes between plums and hop fields).
+
+Review runs in batches of about ten, weakest first, each section marked
+leave, light edit or rewrite; see "Review log, December 2026" at the end.
+
 ## The format
 
 Set as *Where it grows wild* is: plain prose under subheads, no map.
@@ -26,6 +52,54 @@ Set as *Where it grows wild* is: plain prose under subheads, no map.
   shorter to long and thin. The build's own window stays 1,100 to 2,000, so
   it needs no change; the shorter target is a drafting guide, not a build rule.
 - **Sentence case** for subheads, as every heading on the site.
+
+### Short form (trial, 7 December 2026; bulk conversion reverted 9 December)
+
+A summary and at most two subheads, 250 to 1,000 characters, for plants with
+little documented ecology. The build picks the form from the subhead count
+(`ECOLOGY_SHORT_HEADS`, `ECOLOGY_SHORT_LENGTH` in
+`scripts/lib/species-extras.mjs`). The five trial sections keep it: Karl
+Foerster feather reed grass, saucer magnolia, Japanese snowbell, Korean maple,
+Green Giant arborvitae.
+
+On 7 December a further 116 sections were converted by category (foreign
+ornamental, hybrid, cultivar). The owner compared ten before and after and
+found many worse: under a character cap the rewrite kept facts and cut the
+sentences that explain them ("its seeds travel with birds, which lets it reach
+open ground"), which are what make a page interesting to a general reader.
+Being foreign or a cultivar does not make a section weak; padding does. All
+116 were reverted to their earlier text (which keeps the source-name and
+database-wording cleanup). Next: triage case by case, about ten at a time,
+each marked leave, light edit or rewrite, with the owner seeing the choice
+before anything changes. The length numbers are a sanity check, not a target.
+
+### Sources: listed at the end, not marked in the text (9 December 2026)
+
+Footnote numbers were tried on 9 December and dropped the same day: four or
+five on a paragraph read as academic, and since they cited a paragraph, not a
+claim, they were less precise than they looked. Arboretum and extension pages,
+written for the same readers, carry no citation marks either. So each species
+page ends with **This page draws on**, an alphabetical list of every source
+behind its Worth knowing notes, Where it grows wild, Know it by notes and
+Ecosystem connections, each named once and linked where a link is known. It
+points to **About our sources** (`/about-sources/`,
+`scripts/lib/about-sources-page.mjs`), which says how the pages are written
+and checked and what they draw on most. A finding from a single study is still
+named in the prose, in passing, where it is part of the story.
+
+The list comes from each row's `source` and `source_url` columns, in all four
+files. The two columns do not always list the same number of entries in the
+same order, so names and links are paired by the site each name is usually
+linked to across the files; a name that cannot be paired safely is listed
+without a link, and API query links are never shown (`pairSources` in
+`scripts/lib/species-extras.mjs`). Names part at semicolons outside brackets.
+Because the `source` column is now shown to readers, write each name as a
+reader should see it ("Fire Effects Information System", "Nishi and Tsuyuzaki
+2004, Ecography"), never a working note ("(black bear)", "citing Dirr",
+"reprint"). On 9 December 485 rows were tidied to that: the variants of
+Silvics, the Fire Effects Information System, NC State, Trees and Shrubs
+Online, the European Atlas, UMass, Go Botany and Tallamy's counts each now read
+one way.
 
 ### Subheads
 
@@ -677,3 +751,131 @@ only, no bird named), erosion control (Native Plant Trust, "minimal"). Not
 supported: leaf litter nutrient cycling. Left out as outside the section's
 format: ethnobotany and garden use. A spore-dispersal distance figure was
 dropped because only a search summary showed it, not the paper.
+
+
+## Review log, December 2026
+
+Batch 1 (9 December): Karl Foerster feather reed grass and Green Giant
+arborvitae light edits; saucer magnolia, Korean maple, Japanese snowbell,
+lilacs (genus), Miss Kim lilac, cherry plum, Mongolian linden and Japanese
+flowering crabapple rewritten. Japanese flowering crabapple corrected: its
+fruit usually does not last beyond fall (Missouri Botanical Garden), so the
+winter-bird list for crabapples in general came out.
+
+Batch 2 (9 December): Higan cherry, Mongolian linden hybrid, Peking lilac,
+Japanese elm, large-leaved linden, Loebner magnolia, Japanese flowering
+cherry, weeping willow, Oriental spruce and common linden rewritten.
+
+Batch 3 (9 December): Verdant Hills boxwood, Brouwer's Beauty andromeda,
+ghost bramble, Tatarian maple, forsythia (genus), hawthorn hybrid, Amur
+chokecherry, lacebark elm, peach and creeping cotoneaster rewritten.
+
+Batch 4 (9 December): catawba rhododendron and Japanese spiraea light edits;
+Bosnian pine, Triple Crown blackberry, Fall Gold raspberry, birch hybrid,
+Clemons oak, Swiss stone pine, Boston ivy and Serbian spruce rewritten.
+
+Batch 5 (9 December): Japanese cornel, mugo pine, crabapples (genus),
+cherries (genus), sweet crabapple, London planetree, contorted hazelnut,
+Shantung maple, Japanese white pine and lacebark pine. New material: black
+cherry seed dispersal and seed bank (Silvics), hazel's history and the
+corkscrew hazel's 1863 origin (Trees and Shrubs Online), nutcrackers caching
+Japanese white pine seed on Mount Fuji (Nishi and Bekku 2015; Bekku and
+others 2019).
+
+Batch 6 (9 December): dogwoods (genus), Show Off forsythia, Yoshino cherry,
+Siberian peashrub, green hawthorn, Miyabe maple, trident maple, black alder,
+Chinese chestnut and Sargent crabapple. New material: peashrub's popping pods
+(Oregon State, University of Minnesota, Wisconsin DNR); sparrow damage to
+Yoshino blossom put at under half a percent of flowers (Matsui and Mikami
+2019).
+
+Batch 7 (9 December): European bird cherry, blue holly, Manchurian alder,
+sawtooth oak and shadblow serviceberry rewritten; willows, spruces, junipers
+and rhododendrons (genus pages) light edits; Lombardy poplar left as is. New
+material: bird cherry ermine moth (Royal Horticultural Society) and bird
+cherry's escape along Anchorage streams (US Geological Survey; Alaska
+Division of Agriculture).
+
+Batch 8 (9 December): large fothergilla and red mulberry rewritten; common
+pear and hybrid paperbark maple cut to short notes; magnolias, hawthorns and
+maples (genus pages) and umbrella magnolia light edits; American beech and
+white ash left as they are. New material: red mulberry's decline in Ontario
+through hybridization with white mulberry (Government of Ontario). Umbrella
+magnolia no longer says which flower parts ripen first: the Florida Native
+Plant Society's account conflicts with the usual description of magnolias.
+
+Batch 9 (9 December): northern maidenhair fern and oakleaf mountain ash
+rewritten; Chinese fringetree and Swedish whitebeam cut to short notes;
+European ash and the two hydrangeas light edits. Sources tidied where a
+caterpillar count had been removed but its citation remained (European ash,
+hawthorns, spruces). New material: the Green Mountain maidenhair's range
+and origin (Go Botany; University of Vermont).
+
+Batch 10 (9 December): Chinese juniper and sycamore maple rewritten; Dwarf
+Everbearing black mulberry and Korean sun pear cut to short notes; southern
+magnolia, hybrid witchhazel, red horsechestnut, ashes and serviceberries
+(genus pages) light edits; mockernut hickory left as is.
+
+Batch 11 (9 December): genus caterpillar counts, and the Tallamy citations
+that went with them, removed from twelve non-native species: paperbark
+maple, common apple, sour cherry, Snow Fountains cherry, Peking willow, wych
+elm, Siberian elm, white poplar, Amur maple, white willow, English walnut
+and Spaeth alder. The counts stay on the oak hybrids with a native parent
+(Crimson Spire, Ware oak), whose leaves native oak insects can use.
+
+Batch 12 (9 December): light edits, mostly cutting pest lists, to yews,
+Japanese kerria, pears, spireas and buckthorns (genus pages) and mimosa.
+Lombardy poplar's genus caterpillar count also removed.
+
+Oak hybrids (9 December, owner): the genus caterpillar count and its
+citation are removed from Crimson Spire and Ware oak as well. Counts now
+appear only on species native to North America and their natural hybrids.
+
+Batch 15 (9 December), the start of the full read-through of the remaining
+224 species: 24 read. Leave: boxelder, black tupelo, Washington hawthorn,
+littleleaf linden, bigtooth aspen. Short notes: the two Chiffon roses of
+Sharon and star magnolia. Light edits (pest lists, "not recorded"
+sentences and source names out of the text) to the other 16.
+
+Batch 16 (9 December): 30 species read. Leave: American hornbeam, ostrich
+fern, common and creeping juniper, European beech, hedge maple, Japanese
+pieris, American elderberry. Hardy rubber tree cut to a short note.
+Butternut gained butternut canker, its main story, which the section had
+left out (Silvics; NC State). Light edits to the other 20.
+
+Batch 17 (9 December): 28 species read. Ten left as they are (green ash,
+eastern white pine, eastern cottonwood, Amur maackia, apple serviceberry,
+Nordmann fir, northern pin oak, Freeman's maple, lady fern, Christmas fern).
+Japanese pagoda tree and Japanese cedar cut to short sections. Japanese
+barberry gained its link to Lyme disease ticks (UConn; Williams, Linske and
+Ward 2017). Light edits to the other 15.
+
+Batch 18 (56 species, positions 83–138 of the remaining list): no
+rewrites. Light edits to 35, mostly taking source names and count
+caveats out of the running text ("FEIS says", "Tallamy's January 2022
+list, a genus count", "a Nebraska prairie manager"), plus a duplicated
+spring azure sentence, a repeated animal list on persimmon, a drafting
+leftover on giant sequoia, and a few filler lines on planting advice or
+studies with no result. "Gypsy moth" is now "spongy moth" throughout,
+its common name since 2022. The other 21 left as they were.
+
+Batch 19 (56 species, positions 139–194): southern catalpa cut to a
+short note. Its Wildlife food section said only that the sources were
+silent, and its Light and competition section was nursery copy. It is
+rewritten from the tree's wild habitat, with Missouri Botanical Garden
+added to NC State. Light edits to 32 others, the same kinds as batch
+18, plus redosier dogwood's Stream banks, which was a planting recipe
+and now says what the shrub does to a bank (FEIS on its rooting
+stems). The other 23 left as they were.
+
+Batch 20 (30 species, positions 195–224, the end of the list): black
+chokeberry rewritten. Its sections were hedges and deer-protection
+advice, and the Forest Service seed manual and NRCS plant guide
+settled what the others disagreed on: the fruit shrivels and mostly
+drops soon after ripening, and small bees pollinate it. Six cut to
+short notes by dropping sections that were siting or garden advice
+(Japanese stewartia, Siberian iris, old-fashioned weigela, sawara
+falsecypress) or wrong (both maiden grass cultivars said the grass
+"attracts pollinators", but grasses are wind-pollinated). A leftover
+"XX" placeholder on Chinese redbud removed. Light edits to 15 others,
+and 8 left as they were. This completes the read of all species.

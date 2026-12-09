@@ -62,6 +62,8 @@ const ORIGIN_LABELS = {
 
 /** Botanical convention: genus and species italic, cultivar upright in quotes. */
 function sciHtml(t) {
+  // An unnamed cross ("Acer griseum x maximowiczianum") has no epithet of its own: show the formula.
+  if (!t.species && / x /.test(t.sci ?? '')) return `<i>${esc(t.sci).replace(/ x /g, '</i> &times; <i>')}</i>`;
   const parts = [];
   if (t.genus) parts.push(`<i>${esc(t.genus)}</i>`);
   if (t.species) parts.push(`<i>${esc(t.species)}</i>`);
@@ -169,6 +171,29 @@ function footnote(credits, what, p) {
   return `<sup class="fn"><a href="#credit-${n}" id="credit-ref-${n}" aria-label="Photo credit ${n}">${n}</a></sup>`;
 }
 
+/**
+ * What the page draws on (owner, 9 December 2026): one list at the end, no
+ * marks in the text, as arboretum and extension pages do. A source named
+ * twice, with or without a link, is listed once.
+ */
+function addSources(refs, sources = []) {
+  for (const s of sources) {
+    const had = refs.find((r) => r.name === s.name);
+    if (!had) refs.push({ ...s });
+    else if (!had.url && s.url) had.url = s.url;
+  }
+}
+function sourceList(found) {
+  if (!found.length) return '';
+  // Alphabetical, as a reading list is: no one source put first.
+  const refs = [...found].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  return `<section class="credits" aria-labelledby="sources-head">
+    <p id="sources-head"><b>This page draws on.</b></p>
+    <ul class="drawn-on">${refs.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</li>`).join('')}</ul>
+    <p class="credit-line">How these pages are written and checked: <a href="../../about-sources/">About our sources</a>.</p>
+  </section>`;
+}
+
 /** The notes: every photo credit on the page, numbered as marked. */
 function photoCredits(credits) {
   if (!credits.length) return '';
@@ -246,7 +271,7 @@ export function chooseTiles(t, photos, know) {
   for (const k of know) {
     const ok = k.parts.every((p) => photos[p] && (!k.inherited || photos[p].inherited));
     if (ok) {
-      tiles.push({ label: k.label, parts: k.parts, says: esc(k.text), inherited: k.inherited });
+      tiles.push({ label: k.label, parts: k.parts, says: esc(k.text), inherited: k.inherited, sources: k.sources });
       k.parts.forEach((p) => used.add(p));
       continue;
     }
@@ -447,6 +472,18 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // Built where the page reaches it, so the photos' credit numbers follow
   // Know it by's.
   const ecology = extras?.ecology;
+  // What the page draws on, in the order a reader meets it: Worth knowing,
+  // Where it grows wild, Know it by, Ecosystem connections. Listed at the end,
+  // not marked in the text. The description and fun fact have no sources on
+  // file; the About our sources page says how they are written.
+  const refs = [];
+  [...added, ...(extras?.speciesFacts ?? [])].forEach((f) => addSources(refs, f.sources));
+  if (habitat?.text) addSources(refs, habitat.sources);
+  if (extras?.photos) chooseTiles(t, extras.photos, extras?.know).forEach((tile) => addSources(refs, tile.sources));
+  if (ecology) {
+    addSources(refs, ecology.summarySources);
+    ecology.sections.forEach((x) => addSources(refs, x.sources));
+  }
   const ecoPhotos = (heading) => (ecology.photos ?? []).filter((p) => p.heading === heading).map((p) => {
     const { big, smallW, bigW } = photoSizes(p);
     return `<figure class="eco-photo eco-photo--${p.side}"><button type="button" class="shot-open" aria-label="Show the photo of the ${esc(p.caption.toLowerCase())} full size" data-full="${esc(big)}" data-credit="${esc(`${p.caption}. Photo: ${p.author}, ${p.license}, ${p.site}`)}">
@@ -509,8 +546,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // 4.0), the East Asian one (drawn from CC BY records and Kew's checklist,
   // CC BY 4.0) and the photos (photoCredits); and a traced map, whose study
   // is owed it. Little's maps are public domain; the
-  // habitat's and facts' sources are kept in their files, not shown, as the
-  // description's and fun fact's are not.
+  // sources of the text are listed above them (sourceList).
   const mapCredit = range && fromRecords
     ? `<section class="credits"><p><b>Map credit.</b></p><p class="credit-line">Drawn for this site from herbarium specimens shared through <a href="https://www.gbif.org" rel="noopener">GBIF.org</a> (records under CC0, CC BY or CC BY-NC, November 2026), leaving out any labelled as planted, within the native range in Govaerts et al. 2021, <a href="https://doi.org/10.1038/s41597-021-00997-6" rel="noopener">The World Checklist of Vascular Plants</a>, Royal Botanic Gardens, Kew, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.</p></section>`
     : range && traced
@@ -550,7 +586,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     ${campusMap}
   </section>
 
-  ${mapCredit || credits.length ? `<div class="sources">${mapCredit}${photoCredits(credits)}</div>` : ''}
+  ${refs.length || mapCredit || credits.length ? `<div class="sources">${sourceList(refs)}${mapCredit}${photoCredits(credits)}</div>` : ''}
   <p class="foot">Something look wrong? Email
     <a href="mailto:${esc(config.contactEmail)}?subject=${encodeURIComponent(`${config.siteName} species ${t.id}`)}">${esc(config.contactEmail)}</a>.</p>
 </main>${photos.length || extras?.photos || extras?.ecology?.photos?.length ? `\n<script>${LIGHTBOX_JS}</script>` : ''}`;
@@ -985,6 +1021,8 @@ figure { margin: 0; }
 .foot a, .sources a { color: inherit; }
 .sources { margin-top: 2.2rem; padding-top: .1rem; border-top: 1px solid var(--border); font-size: .76rem; color: var(--dim); }
 .credits .credit-line { margin: 0; }
+.drawn-on { margin: 0; padding-left: 1.1rem; columns: 2 18rem; column-gap: 2rem; }
+.drawn-on li { margin-bottom: .15rem; break-inside: avoid; }
 
 @media (max-width: 48rem) {
   .sp-head h1 { font-size: 1.9rem; }
