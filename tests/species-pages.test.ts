@@ -49,6 +49,11 @@ describe('renderSpeciesPage', () => {
     expect(html).toContain('<h1>Littleleaf linden</h1>');
   });
 
+  it('names an unnamed cross by its formula, not by the genus alone', () => {
+    const html = page(taxon({ id: 'acer-griseum-x-maximowiczianum', sci: 'Acer griseum x maximowiczianum', genus: 'Acer', species: '' }));
+    expect(html).toContain('<i>Acer griseum</i> &times; <i>maximowiczianum</i>');
+  });
+
   it('shows only the facts that are recorded', () => {
     const html = page();
     expect(html).toContain('Mature height');

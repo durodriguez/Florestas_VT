@@ -10,10 +10,16 @@ const MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep
 const monthRange = (months: number[]): string =>
   months.length === 0 ? '—' : months.map((m) => MONTHS[m] ?? '').filter(Boolean).join('–');
 
+/** An unnamed cross ("Acer griseum x maximowiczianum") has no epithet of its own: show the formula. */
+const crossFormula = (t: Taxon): string | null =>
+  !t.species && / x /.test(t.sci ?? '') ? `<i>${escapeHtml(t.sci).replace(/ x /g, '</i> &times; <i>')}</i>` : null;
+
 const titleCase = (s: string): string => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ') : '');
 
 /** The same convention, from a taxon rather than a plant. */
 function formatScientificTaxon(t: Taxon): string {
+  const cross = crossFormula(t);
+  if (cross) return cross;
   const parts: string[] = [];
   if (t.genus) parts.push(`<i>${escapeHtml(t.genus)}</i>`);
   if (t.species) parts.push(`<i>${escapeHtml(t.species)}</i>`);
@@ -25,6 +31,8 @@ function formatScientificTaxon(t: Taxon): string {
 /** Botanical convention: genus and species italic, cultivar upright in quotes. */
 function formatScientific(plant: Plant): string {
   const t = plant.taxon;
+  const cross = crossFormula(t);
+  if (cross) return cross;
   const parts: string[] = [];
   if (t.genus) parts.push(`<i>${escapeHtml(t.genus)}</i>`);
   if (t.species) parts.push(`<i>${escapeHtml(t.species)}</i>`);

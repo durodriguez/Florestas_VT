@@ -62,6 +62,8 @@ const ORIGIN_LABELS = {
 
 /** Botanical convention: genus and species italic, cultivar upright in quotes. */
 function sciHtml(t) {
+  // An unnamed cross ("Acer griseum x maximowiczianum") has no epithet of its own: show the formula.
+  if (!t.species && / x /.test(t.sci ?? '')) return `<i>${esc(t.sci).replace(/ x /g, '</i> &times; <i>')}</i>`;
   const parts = [];
   if (t.genus) parts.push(`<i>${esc(t.genus)}</i>`);
   if (t.species) parts.push(`<i>${esc(t.species)}</i>`);
