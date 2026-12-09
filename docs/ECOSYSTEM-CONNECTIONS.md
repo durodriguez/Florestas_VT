@@ -849,3 +849,12 @@ Nordmann fir, northern pin oak, Freeman's maple, lady fern, Christmas fern).
 Japanese pagoda tree and Japanese cedar cut to short sections. Japanese
 barberry gained its link to Lyme disease ticks (UConn; Williams, Linske and
 Ward 2017). Light edits to the other 15.
+
+Batch 18 (56 species, positions 83–138 of the remaining list): no
+rewrites. Light edits to 35, mostly taking source names and count
+caveats out of the running text ("FEIS says", "Tallamy's January 2022
+list, a genus count", "a Nebraska prairie manager"), plus a duplicated
+spring azure sentence, a repeated animal list on persimmon, a drafting
+leftover on giant sequoia, and a few filler lines on planting advice or
+studies with no result. "Gypsy moth" is now "spongy moth" throughout,
+its common name since 2022. The other 21 left as they were.
