@@ -761,3 +761,30 @@ lilacs (genus), Miss Kim lilac, cherry plum, Mongolian linden and Japanese
 flowering crabapple rewritten. Japanese flowering crabapple corrected: its
 fruit usually does not last beyond fall (Missouri Botanical Garden), so the
 winter-bird list for crabapples in general came out.
+
+Batch 2 (9 December): Higan cherry, Mongolian linden hybrid, Peking lilac,
+Japanese elm, large-leaved linden, Loebner magnolia, Japanese flowering
+cherry, weeping willow, Oriental spruce and common linden rewritten.
+
+Batch 3 (9 December): Verdant Hills boxwood, Brouwer's Beauty andromeda,
+ghost bramble, Tatarian maple, forsythia (genus), hawthorn hybrid, Amur
+chokecherry, lacebark elm, peach and creeping cotoneaster rewritten.
+
+Batch 4 (9 December): catawba rhododendron and Japanese spiraea light edits;
+Bosnian pine, Triple Crown blackberry, Fall Gold raspberry, birch hybrid,
+Clemons oak, Swiss stone pine, Boston ivy and Serbian spruce rewritten.
+
+Batch 5 (9 December): Japanese cornel, mugo pine, crabapples (genus),
+cherries (genus), sweet crabapple, London planetree, contorted hazelnut,
+Shantung maple, Japanese white pine and lacebark pine. New material: black
+cherry seed dispersal and seed bank (Silvics), hazel's history and the
+corkscrew hazel's 1863 origin (Trees and Shrubs Online), nutcrackers caching
+Japanese white pine seed on Mount Fuji (Nishi and Bekku 2015; Bekku and
+others 2019).
+
+Batch 6 (9 December): dogwoods (genus), Show Off forsythia, Yoshino cherry,
+Siberian peashrub, green hawthorn, Miyabe maple, trident maple, black alder,
+Chinese chestnut and Sargent crabapple. New material: peashrub's popping pods
+(Oregon State, University of Minnesota, Wisconsin DNR); sparrow damage to
+Yoshino blossom put at under half a percent of flowers (Matsui and Mikami
+2019).
