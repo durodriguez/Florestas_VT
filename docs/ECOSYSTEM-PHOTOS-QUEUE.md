@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-74 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+80 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -52,14 +52,8 @@ data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
 
 ## Part 1. Species and genus pages mapped on campus (written 5 and 6 December), most trees first (79)
 
-- 33. Green Giant arborvitae, *Thuja 'Green Giant'* (`thuja-green-giant`, 4 on campus)
-- 34. Magnolia, *Magnolia sp.* (`magnolia-sp`, 4 on campus)
-- 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus)
-- 36. Katsuratree, *Cercidiphyllum japonicum* (`cercidiphyllum-japonicum`, 3 on campus)
-- 37. Kousa dogwood, *Cornus kousa* (`cornus-kousa`, 3 on campus)
-- 38. European beech, *Fagus sylvatica* (`fagus-sylvatica`, 3 on campus)
-- 39. Kentucky coffeetree, *Gymnocladus dioicus* (`gymnocladus-dioicus`, 3 on campus)
-- 40. Common apple, *Malus domestica* (`malus-domestica`, 3 on campus)
+- 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (only unnamed seed-boring insects); the owner to decide
+- 36. Katsuratree, *Cercidiphyllum japonicum* (`cercidiphyllum-japonicum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (wind-pollinated; only "deer trails" in Hokkaido); the owner to decide
 - 41. Callery pear, *Pyrus calleryana* (`pyrus-calleryana`, 3 on campus)
 - 42. Cherry, *Prunus sp.* (`prunus-sp`, 3 on campus)
 - 43. White fir, *Abies concolor* (`abies-concolor`, 2 on campus)
