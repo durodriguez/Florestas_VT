@@ -803,3 +803,10 @@ white ash left as they are. New material: red mulberry's decline in Ontario
 through hybridization with white mulberry (Government of Ontario). Umbrella
 magnolia no longer says which flower parts ripen first: the Florida Native
 Plant Society's account conflicts with the usual description of magnolias.
+
+Batch 9 (9 December): northern maidenhair fern and oakleaf mountain ash
+rewritten; Chinese fringetree and Swedish whitebeam cut to short notes;
+European ash and the two hydrangeas light edits. Sources tidied where a
+caterpillar count had been removed but its citation remained (European ash,
+hawthorns, spruces). New material: the Green Mountain maidenhair's range
+and origin (Go Botany; University of Vermont).
