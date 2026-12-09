@@ -118,7 +118,7 @@ export function progressMarkdown(rows, date) {
     'identify it, each with a written note rather than a caption drawn from the',
     'growing details. "Borrowed" items show the species a cultivar was selected',
     'from and count as filled. The same list, with links, is on the site at',
-    '/species/progress/.',
+    '/species/progress/ (not linked from any page, and hidden from search engines).',
     '',
     '| Group | Pages | Complete | Items filled |',
     '| --- | --- | --- | --- |',
