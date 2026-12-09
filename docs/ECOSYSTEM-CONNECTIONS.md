@@ -830,3 +830,9 @@ Lombardy poplar's genus caterpillar count also removed.
 Oak hybrids (9 December, owner): the genus caterpillar count and its
 citation are removed from Crimson Spire and Ware oak as well. Counts now
 appear only on species native to North America and their natural hybrids.
+
+Batch 15 (9 December), the start of the full read-through of the remaining
+224 species: 24 read. Leave: boxelder, black tupelo, Washington hawthorn,
+littleleaf linden, bigtooth aspen. Short notes: the two Chiffon roses of
+Sharon and star magnolia. Light edits (pest lists, "not recorded"
+sentences and source names out of the text) to the other 16.
