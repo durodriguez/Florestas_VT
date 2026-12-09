@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-66 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+74 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -52,14 +52,6 @@ data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
 
 ## Part 1. Species and genus pages mapped on campus (written 5 and 6 December), most trees first (79)
 
-- 25. Eastern redbud, *Cercis canadensis* (`cercis-canadensis`, 9 on campus)
-- 26. Sweetgum, *Liquidambar styraciflua* (`liquidambar-styraciflua`, 6 on campus)
-- 27. Dawn redwood, *Metasequoia glyptostroboides* (`metasequoia-glyptostroboides`, 6 on campus)
-- 28. Silver linden, *Tilia tomentosa* (`tilia-tomentosa`, 6 on campus)
-- 29. Hedge maple, *Acer campestre* (`acer-campestre`, 5 on campus)
-- 30. Common smoketree, *Cotinus coggygria* (`cotinus-coggygria`, 5 on campus)
-- 31. White fringetree, *Chionanthus virginicus* (`chionanthus-virginicus`, 4 on campus)
-- 32. Anglojap yew, *Taxus x media* (`taxus-x-media`, 4 on campus)
 - 33. Green Giant arborvitae, *Thuja 'Green Giant'* (`thuja-green-giant`, 4 on campus)
 - 34. Magnolia, *Magnolia sp.* (`magnolia-sp`, 4 on campus)
 - 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus)
