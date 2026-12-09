@@ -867,3 +867,15 @@ added to NC State. Light edits to 32 others, the same kinds as batch
 18, plus redosier dogwood's Stream banks, which was a planting recipe
 and now says what the shrub does to a bank (FEIS on its rooting
 stems). The other 23 left as they were.
+
+Batch 20 (30 species, positions 195–224, the end of the list): black
+chokeberry rewritten. Its sections were hedges and deer-protection
+advice, and the Forest Service seed manual and NRCS plant guide
+settled what the others disagreed on: the fruit shrivels and mostly
+drops soon after ripening, and small bees pollinate it. Six cut to
+short notes by dropping sections that were siting or garden advice
+(Japanese stewartia, Siberian iris, old-fashioned weigela, sawara
+falsecypress) or wrong (both maiden grass cultivars said the grass
+"attracts pollinators", but grasses are wind-pollinated). A leftover
+"XX" placeholder on Chinese redbud removed. Light edits to 15 others,
+and 8 left as they were. This completes the read of all species.
