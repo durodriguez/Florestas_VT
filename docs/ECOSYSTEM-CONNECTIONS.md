@@ -836,3 +836,9 @@ Batch 15 (9 December), the start of the full read-through of the remaining
 littleleaf linden, bigtooth aspen. Short notes: the two Chiffon roses of
 Sharon and star magnolia. Light edits (pest lists, "not recorded"
 sentences and source names out of the text) to the other 16.
+
+Batch 16 (9 December): 30 species read. Leave: American hornbeam, ostrich
+fern, common and creeping juniper, European beech, hedge maple, Japanese
+pieris, American elderberry. Hardy rubber tree cut to a short note.
+Butternut gained butternut canker, its main story, which the section had
+left out (Silvics; NC State). Light edits to the other 20.
