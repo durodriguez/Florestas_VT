@@ -20,9 +20,8 @@ plant's page.
 > survey), for 2,155 in all.
 >
 > **New to the project, or picking it up in a new session?** Start with
-> [docs/HANDOFF.md](docs/HANDOFF.md): where things stand, the working rules,
-> and what to do next. The November 2026 review of the whole project is
-> [docs/ASSESSMENT-2026-11.md](docs/ASSESSMENT-2026-11.md).
+> [docs/HANDOFF.md](docs/HANDOFF.md) for the working rules, and
+> [docs/TODO.md](docs/TODO.md), the one list of open work.
 
 ## Quick start
 
@@ -227,26 +226,50 @@ Editing the collection means editing a CSV and opening a pull request. CI
 validates the data on every push, so a mistyped coordinate or an unknown
 species never reaches the live site.
 
+The docs fall into three groups.
+
+**Open work** — what is left, in one place:
+
+| | |
+|---|---|
+| **The to-do list** | [docs/TODO.md](docs/TODO.md) |
+| **Picking up the project: working rules** | [docs/HANDOFF.md](docs/HANDOFF.md) |
+| **Species pages with gaps** (written by the build) | [docs/SPECIES-PROGRESS.md](docs/SPECIES-PROGRESS.md) |
+| **Photos still wanted for Know it by** | [docs/PHOTO-GAPS.md](docs/PHOTO-GAPS.md) |
+| **Ecosystem photos, in order** | [docs/ECOSYSTEM-PHOTOS-QUEUE.md](docs/ECOSYSTEM-PHOTOS-QUEUE.md) |
+| **Species text claims for a botanist to check** | [docs/SPECIES-TEXT-REVIEW.md](docs/SPECIES-TEXT-REVIEW.md) |
+
+**The map and its data** — how things work:
+
 | | |
 |---|---|
 | **Data model & validation rules** | [docs/DATA-MODEL.md](docs/DATA-MODEL.md) |
-| **Campus boundaries & the tracer** | [docs/CAMPUS-AREAS.md](docs/CAMPUS-AREAS.md) |
-| **Surveying and mapping trees** | [docs/FIELD-SURVEY.md](docs/FIELD-SURVEY.md) |
-| **The ArcGIS import** | [docs/ARCGIS-IMPORT.md](docs/ARCGIS-IMPORT.md) |
-| **Burlington's street trees** | [docs/CITY-TREES.md](docs/CITY-TREES.md) |
-| **Where the two inventories disagree** | [docs/INVENTORY-CROSSCHECK.md](docs/INVENTORY-CROSSCHECK.md) |
-| **What became of the 2014 tags** | [docs/TAG-COVERAGE.md](docs/TAG-COVERAGE.md) |
 | **Data sources, citations and licences** | [data/SOURCES.md](data/SOURCES.md) |
+| **The ArcGIS import** | [docs/ARCGIS-IMPORT.md](docs/ARCGIS-IMPORT.md) |
+| **Campus boundaries & the tracer** | [docs/CAMPUS-AREAS.md](docs/CAMPUS-AREAS.md) |
+| **Burlington's street trees** | [docs/CITY-TREES.md](docs/CITY-TREES.md) |
+| **Surveying and mapping trees** | [docs/FIELD-SURVEY.md](docs/FIELD-SURVEY.md) |
 | **The field survey app** | [docs/FIELD-APP.md](docs/FIELD-APP.md) |
+| **The GNSS receiver** | [docs/GNSS-RECEIVER.md](docs/GNSS-RECEIVER.md) |
 | **Correcting positions at a desk** | [docs/POSITIONS.md](docs/POSITIONS.md) |
 | **Crown peaks from LiDAR** | [docs/LIDAR.md](docs/LIDAR.md) |
-| **Hosting, domains, scaling** | [docs/DEPLOY.md](docs/DEPLOY.md) |
+| **Aerial imagery tool** | [docs/IMAGERY.md](docs/IMAGERY.md) |
+| **The steward console** | [docs/STEWARD.md](docs/STEWARD.md) |
+| **The field guide** | [docs/FIELDGUIDE.md](docs/FIELDGUIDE.md) |
+| **Where the two inventories disagree** | [docs/INVENTORY-CROSSCHECK.md](docs/INVENTORY-CROSSCHECK.md) |
+| **What became of the 2014 tags** | [docs/TAG-COVERAGE.md](docs/TAG-COVERAGE.md) |
 | **Ecosystem services with i-Tree** | [docs/ITREE.md](docs/ITREE.md) |
-| **What's planned next** | [docs/TODO.md](docs/TODO.md) |
-| **Picking up the project (start here)** | [docs/HANDOFF.md](docs/HANDOFF.md) |
-| **Assessment, November 2026** | [docs/ASSESSMENT-2026-11.md](docs/ASSESSMENT-2026-11.md) |
+| **Hosting, domains, scaling** | [docs/DEPLOY.md](docs/DEPLOY.md) |
+
+**Species pages** — how each section is written:
+
+| | |
+|---|---|
 | **Species pages and their sources** | [docs/SPECIES-PAGES.md](docs/SPECIES-PAGES.md) |
-| **How the facts were checked** | [docs/FACT-CHECK.md](docs/FACT-CHECK.md) |
+| **Worth knowing facts: how they are checked** | [docs/FACT-CHECK.md](docs/FACT-CHECK.md) |
+| **Know it by** | [docs/KNOW-IT-BY.md](docs/KNOW-IT-BY.md) |
+| **Ecosystem connections** | [docs/ECOSYSTEM-CONNECTIONS.md](docs/ECOSYSTEM-CONNECTIONS.md) |
+| **Light and growth values** | [docs/LIGHT-GROWTH.md](docs/LIGHT-GROWTH.md) |
 
 ## Commands
 

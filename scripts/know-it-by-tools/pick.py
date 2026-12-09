@@ -11,6 +11,4 @@ for r in rows:
     if r['taxon_id']==tid and r['part']==part: r.update(new); hit+=1
 if not hit: rows.append(dict(taxon_id=tid,part=part,of_species='',**new))
 w=csv.DictWriter(open(p,'w',newline=''),fieldnames=list(rows[0].keys()),lineterminator='\n'); w.writeheader(); w.writerows(rows)
-k=open('docs/KNOW-IT-BY.md').read().replace(f"- [ ] `{tid}`, {part}:",f"- [x] `{tid}`, {part}:")
-open('docs/KNOW-IT-BY.md','w').write(k)
 print(tid,part,'replaced' if hit else 'added',c['url'])
