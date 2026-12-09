@@ -83,7 +83,7 @@ export const row = (label, value) =>
  * The page around a body. `depth` counts folders below /species/; a page
  * outside it (the i-Tree page) passes `root`, its relative path to the site.
  */
-export function shell({ title, description, base, body, depth = 0, root = null, search = false, allSpecies = true }) {
+export function shell({ title, description, base, body, depth = 0, root = null, search = false, allSpecies = true, noindex = false }) {
   // Relative, so the pages work under a project path (/Florestas_VT/) and at a
   // domain root alike, without the generator having to know which.
   const up = '../'.repeat(depth);
@@ -98,7 +98,7 @@ export function shell({ title, description, base, body, depth = 0, root = null, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="icon" type="image/png" href="${mark}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" type="image/png" href="${mark}">
 <link rel="stylesheet" href="${css}">
 ${search ? `<script src="${up}search.js?v=${assetVersion()}" defer></script>\n` : ''}</head>
 <body>
@@ -728,7 +728,7 @@ export function renderSpeciesIndex(taxa, { base, config }) {
 
   const body = `<main class="page">
   <h1>Species</h1>
-  <p class="label">${mapped.length} species mapped on campus so far &middot; <a href="progress/">How complete each page is</a></p>
+  <p class="label">${mapped.length} species mapped on campus so far</p>
   ${SORT_CONTROL}
   <ul class="index" data-groups="${esc(JSON.stringify(TYPE_GROUPS))}">${items}</ul>
 </main>

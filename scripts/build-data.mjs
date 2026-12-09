@@ -340,7 +340,7 @@ writeFileSync(
   writeFileSync(join(speciesDir, 'progress', 'index.html'), shell({
     title: `Species page progress — ${config.siteName}`,
     description: 'What each species page still lacks.',
-    base: siteBase, body: progressHtml(rows, date), depth: 1,
+    base: siteBase, body: progressHtml(rows, date), depth: 1, noindex: true,
   }));
   const doc = join(root, 'docs', 'SPECIES-PROGRESS.md');
   const md = progressMarkdown(rows, date);
