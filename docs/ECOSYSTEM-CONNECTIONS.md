@@ -842,3 +842,10 @@ fern, common and creeping juniper, European beech, hedge maple, Japanese
 pieris, American elderberry. Hardy rubber tree cut to a short note.
 Butternut gained butternut canker, its main story, which the section had
 left out (Silvics; NC State). Light edits to the other 20.
+
+Batch 17 (9 December): 28 species read. Ten left as they are (green ash,
+eastern white pine, eastern cottonwood, Amur maackia, apple serviceberry,
+Nordmann fir, northern pin oak, Freeman's maple, lady fern, Christmas fern).
+Japanese pagoda tree and Japanese cedar cut to short sections. Japanese
+barberry gained its link to Lyme disease ticks (UConn; Williams, Linske and
+Ward 2017). Light edits to the other 15.
