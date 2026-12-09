@@ -453,8 +453,10 @@ Only the columns the lookup needs are published: tree number, common and
 scientific name, DBH, age class and condition. The inventory's free-text
 `Notes` column and its care-priority ratings are deliberately left out — they
 are not needed to autofill a form, and they are not worth putting on a public
-URL. The archived dataset has **12 fields** against these six, and what the
-other columns hold has never been checked — see [to-do #16](TODO.md).
+URL. The archived dataset has eleven columns against these six; checked in
+September 2026, the others are a size class (Small, Medium, Large), free-text
+notes on 48 trees and a 2014 care priority, and **no coordinates**. They are
+left out until something needs them.
 
 A surveyor can still load a different file by hand from the Saved screen, which
 overrides the published copy on that device. Any CSV with a tree-number column
