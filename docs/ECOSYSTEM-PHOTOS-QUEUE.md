@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-112 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+120 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -54,17 +54,9 @@ data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
 
 - 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (only unnamed seed-boring insects); rechecked 10 December 2026 on the owner's word: no partner named in the text, and the Korean seed study that might name the insect would not open, so still held for the owner
 - 44. Paperbark maple, *Acer griseum* (`acer-griseum`, 2 on campus) — held in batch 6: its text names no animal, insect or fungus (only seed set, male trees and crowding by other trees); rechecked 10 December 2026 on the owner's word: still nothing a photo could honestly show, so still held for the owner
-- 73. Wafer ash, *Ptelea trifoliata* (`ptelea-trifoliata`, 1 on campus)
-- 74. Buckthorn, *Rhamnus sp.* (`rhamnus-sp`, 1 on campus)
-- 75. Midland hawthorn, *Crataegus laevigata* (`crataegus-laevigata`, 0 on campus)
-- 76. Common honeylocust, *Gleditsia triacanthos* (`gleditsia-triacanthos`, 0 on campus)
-- 77. Sour cherry, *Prunus cerasus* (`prunus-cerasus`, 0 on campus)
-- 78. Peking willow, *Salix matsudana* (`salix-matsudana`, 0 on campus)
-- 79. Scotch elm, *Ulmus glabra* (`ulmus-glabra`, 0 on campus)
 
 ## Part 2. The last six campus species (written 5 December) (6)
 
-- 80. English oak, *Quercus robur* (`quercus-robur`, 4 on campus)
 - 81. Shingle oak, *Quercus imbricaria* (`quercus-imbricaria`, 4 on campus)
 - 82. Northern pin oak, *Quercus ellipsoidalis* (`quercus-ellipsoidalis`, 1 on campus)
 - 83. Swamp chestnut oak, *Quercus michauxii* (`quercus-michauxii`, 1 on campus)
