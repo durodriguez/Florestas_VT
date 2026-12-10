@@ -2,7 +2,7 @@
 
 Set 7 December 2026. Work down this list from the top; do not re-rank. The order is the order the text was written in (every species mapped on campus first, then the species not on campus in the order their text was written, then the genus pages with no mapped trees; genus pages that cover mapped trees are in Part 1 beside the species), so the species people meet most get photos first. Delete a line when its photo or photos are in `data/ecology-photos.csv`, in the same commit; the numbers keep the original order.
 
-Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
+Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
 152 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
@@ -30,8 +30,8 @@ reviewing the first batches (December 2026):
   photo wins. Search more than one for each partner and compare. iNaturalist:
   `scripts/know-it-by-tools/cands.py key "Latin name" months` (research grade,
   licenses cc0/by/by-sa/by-nc/by-nc-sa; its pictures download freely).
-  Openverse: `ovcands.py` (one search a minute). Commons: gently, one request
-  for many files, a pause between requests. Flickr blocks this session's
+  Openverse: `ovcands.py` (one search a minute). Commons: through its API, with
+  the token the environment holds (SPECIES-PAGES.md, "Reaching Commons"). Flickr blocks this session's
   downloads of the full photo (HTTP 429), so judge Flickr candidates from the
   preview sheet.
 - **Clean frames:** no hands, labels, signatures or watermarks (a photographer's
