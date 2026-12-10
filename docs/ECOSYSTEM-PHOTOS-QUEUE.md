@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-87 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+112 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -52,33 +52,8 @@ data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
 
 ## Part 1. Species and genus pages mapped on campus (written 5 and 6 December), most trees first (79)
 
-- 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (only unnamed seed-boring insects); the owner to decide
-- 36. Katsuratree, *Cercidiphyllum japonicum* (`cercidiphyllum-japonicum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (wind-pollinated; only "deer trails" in Hokkaido); the owner to decide
-- 44. Paperbark maple, *Acer griseum* (`acer-griseum`, 2 on campus) — held in batch 6: its text names no animal, insect or fungus (only seed set, male trees and crowding by other trees); the owner to decide
-- 49. European mountain ash, *Sorbus aucuparia* (`sorbus-aucuparia`, 2 on campus)
-- 50. Japanese stewartia, *Stewartia pseudocamellia* (`stewartia-pseudocamellia`, 2 on campus)
-- 51. Common lilac, *Syringa vulgaris* (`syringa-vulgaris`, 2 on campus)
-- 52. Willow, *Salix sp.* (`salix-sp`, 2 on campus)
-- 53. Mulberry, *Morus sp.* (`morus-sp`, 2 on campus)
-- 54. Spirea, *Spiraea sp.* (`spiraea-sp`, 2 on campus)
-- 55. Nordmann fir, *Abies nordmanniana* (`abies-nordmanniana`, 1 on campus)
-- 56. Japanese maple, *Acer palmatum* (`acer-palmatum`, 1 on campus)
-- 57. European hornbeam, *Carpinus betulus* (`carpinus-betulus`, 1 on campus)
-- 58. Hinoki falsecypress, *Chamaecyparis obtusa* (`chamaecyparis-obtusa`, 1 on campus)
-- 59. Turkish filbert, *Corylus colurna* (`corylus-colurna`, 1 on campus)
-- 60. Tom Thumb cotoneaster, *Cotoneaster 'Tom Thumb'* (`cotoneaster-tom-thumb`, 1 on campus)
-- 61. Russian olive, *Elaeagnus angustifolia* (`elaeagnus-angustifolia`, 1 on campus)
-- 62. English ivy, *Hedera helix* (`hedera-helix`, 1 on campus)
-- 63. Seven-son flower, *Heptacodium miconioides* (`heptacodium-miconioides`, 1 on campus)
-- 64. Beautybush, *Kolkwitzia amabilis* (`kolkwitzia-amabilis`, 1 on campus)
-- 65. Amur maackia, *Maackia amurensis* (`maackia-amurensis`, 1 on campus)
-- 66. Bigleaf magnolia, *Magnolia macrophylla* (`magnolia-macrophylla`, 1 on campus)
-- 67. Sweetbay magnolia, *Magnolia virginiana* (`magnolia-virginiana`, 1 on campus)
-- 68. White mulberry, *Morus alba* (`morus-alba`, 1 on campus)
-- 69. Japanese fiber banana, *Musa basjoo* (`musa-basjoo`, 1 on campus)
-- 70. Japanese pieris, *Pieris japonica* (`pieris-japonica`, 1 on campus)
-- 71. Snow Fountains weeping cherry, *Prunus 'Snofozam'* (`prunus-snofozam`, 1 on campus)
-- 72. Purpleleaf sand cherry, *Prunus x cistena* (`prunus-x-cistena`, 1 on campus)
+- 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (only unnamed seed-boring insects); rechecked 10 December 2026 on the owner's word: no partner named in the text, and the Korean seed study that might name the insect would not open, so still held for the owner
+- 44. Paperbark maple, *Acer griseum* (`acer-griseum`, 2 on campus) — held in batch 6: its text names no animal, insect or fungus (only seed set, male trees and crowding by other trees); rechecked 10 December 2026 on the owner's word: still nothing a photo could honestly show, so still held for the owner
 - 73. Wafer ash, *Ptelea trifoliata* (`ptelea-trifoliata`, 1 on campus)
 - 74. Buckthorn, *Rhamnus sp.* (`rhamnus-sp`, 1 on campus)
 - 75. Midland hawthorn, *Crataegus laevigata* (`crataegus-laevigata`, 0 on campus)
