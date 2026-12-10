@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-183 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+191 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -66,14 +66,6 @@ All have photos (batch 12, 10 December 2026).
 ## Part 4. Species not on campus, in the order their text was written (195)
 
 - 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
-- 145. Pawpaw, *Asimina triloba* (`asimina-triloba`)
-- 146. Persimmon, *Diospyros virginiana* (`diospyros-virginiana`)
-- 147. Sourwood, *Oxydendrum arboreum* (`oxydendrum-arboreum`)
-- 148. Southern magnolia, *Magnolia grandiflora* (`magnolia-grandiflora`)
-- 149. Cucumbertree magnolia, *Magnolia acuminata* (`magnolia-acuminata`)
-- 150. Umbrella magnolia, *Magnolia tripetala* (`magnolia-tripetala`)
-- 151. Willow oak, *Quercus phellos* (`quercus-phellos`)
-- 152. Shumard oak, *Quercus shumardii* (`quercus-shumardii`)
 - 153. Post oak, *Quercus stellata* (`quercus-stellata`)
 - 154. Overcup oak, *Quercus lyrata* (`quercus-lyrata`)
 - 155. Laurel oak, *Quercus hemisphaerica* (`quercus-hemisphaerica`)
