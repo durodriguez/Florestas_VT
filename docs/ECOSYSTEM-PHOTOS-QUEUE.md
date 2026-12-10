@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-176 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+183 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -65,14 +65,7 @@ All have photos (batch 12, 10 December 2026).
 
 ## Part 4. Species not on campus, in the order their text was written (195)
 
-- 137. Japanese barberry, *Berberis thunbergii* (`berberis-thunbergii`)
-- 138. Burning bush, *Euonymus alatus* (`euonymus-alatus`)
-- 139. Tree of heaven, *Ailanthus altissima* (`ailanthus-altissima`)
-- 140. Multiflora rose, *Rosa multiflora* (`rosa-multiflora`)
-- 141. Amur honeysuckle, *Lonicera maackii* (`lonicera-maackii`)
-- 142. Siberian elm, *Ulmus pumila* (`ulmus-pumila`)
-- 143. White poplar, *Populus alba* (`populus-alba`)
-- 144. Amur maple, *Acer ginnala* (`acer-ginnala`)
+- 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
 - 145. Pawpaw, *Asimina triloba* (`asimina-triloba`)
 - 146. Persimmon, *Diospyros virginiana* (`diospyros-virginiana`)
 - 147. Sourwood, *Oxydendrum arboreum* (`oxydendrum-arboreum`)
