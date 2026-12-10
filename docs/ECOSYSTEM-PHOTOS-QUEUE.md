@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-136 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+144 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -65,14 +65,6 @@ All have photos (batch 12, 10 December 2026).
 
 ## Part 4. Species not on campus, in the order their text was written (195)
 
-- 97. American elderberry, *Sambucus canadensis* (`sambucus-canadensis`)
-- 98. Chokecherry, *Prunus virginiana* (`prunus-virginiana`)
-- 99. Black oak, *Quercus velutina* (`quercus-velutina`)
-- 100. Scarlet oak, *Quercus coccinea* (`quercus-coccinea`)
-- 101. Chestnut oak, *Quercus montana* (`quercus-montana`)
-- 102. Red spruce, *Picea rubens* (`picea-rubens`)
-- 103. Tamarack, *Larix laricina* (`larix-laricina`)
-- 104. Slippery elm, *Ulmus rubra* (`ulmus-rubra`)
 - 105. Eastern cottonwood, *Populus deltoides* (`populus-deltoides`)
 - 106. Black willow, *Salix nigra* (`salix-nigra`)
 - 107. Virginia creeper, *Parthenocissus quinquefolia* (`parthenocissus-quinquefolia`)
