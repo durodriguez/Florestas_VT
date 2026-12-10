@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-160 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+168 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -65,14 +65,6 @@ All have photos (batch 12, 10 December 2026).
 
 ## Part 4. Species not on campus, in the order their text was written (195)
 
-- 121. Pin cherry, *Prunus pensylvanica* (`prunus-pennsylvanica`)
-- 122. American plum, *Prunus americana* (`prunus-americana`)
-- 123. Chinkapin oak, *Quercus muehlenbergii* (`quercus-muehlenbergii`)
-- 124. Red mulberry, *Morus rubra* (`morus-rubra`)
-- 125. Balsam poplar, *Populus balsamifera* (`populus-balsamifera`)
-- 126. Common juniper, *Juniperus communis* (`juniperus-communis`)
-- 127. American bladdernut, *Staphylea trifolia* (`staphylea-trifolia`)
-- 128. Fragrant sumac, *Rhus aromatica* (`rhus-aromatica`)
 - 129. Bush honeysuckle, *Diervilla lonicera* (`diervilla-lonicera`)
 - 130. Creeping juniper, *Juniperus horizontalis* (`juniperus-horizontalis`)
 - 131. Christmas fern, *Polystichum acrostichoides* (`polystichum-acrostichoides`)
