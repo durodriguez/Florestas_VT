@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-120 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+128 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -57,17 +57,10 @@ data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
 
 ## Part 2. The last six campus species (written 5 December) (6)
 
-- 81. Shingle oak, *Quercus imbricaria* (`quercus-imbricaria`, 4 on campus)
-- 82. Northern pin oak, *Quercus ellipsoidalis* (`quercus-ellipsoidalis`, 1 on campus)
-- 83. Swamp chestnut oak, *Quercus michauxii* (`quercus-michauxii`, 1 on campus)
-- 84. Alaska cedar, *Callitropsis nootkatensis* (`callitropsis-nootkatensis`, 1 on campus)
-- 85. Corneliancherry dogwood, *Cornus mas* (`cornus-mas`, 1 on campus)
+All have photos (batch 11, 10 December 2026).
 
 ## Part 3. Eight natives not on campus (written 5 December) (8)
 
-- 86. American elm, *Ulmus americana* (`ulmus-americana`)
-- 87. White ash, *Fraxinus americana* (`fraxinus-americana`)
-- 88. Quaking aspen, *Populus tremuloides* (`populus-tremuloides`)
 - 89. Shagbark hickory, *Carya ovata* (`carya-ovata`)
 - 90. Eastern redcedar, *Juniperus virginiana* (`juniperus-virginiana`)
 - 91. Allegheny serviceberry, *Amelanchier laevis* (`amelanchier-laevis`)
