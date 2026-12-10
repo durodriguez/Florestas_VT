@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-144 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+152 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -65,14 +65,6 @@ All have photos (batch 12, 10 December 2026).
 
 ## Part 4. Species not on campus, in the order their text was written (195)
 
-- 105. Eastern cottonwood, *Populus deltoides* (`populus-deltoides`)
-- 106. Black willow, *Salix nigra* (`salix-nigra`)
-- 107. Virginia creeper, *Parthenocissus quinquefolia* (`parthenocissus-quinquefolia`)
-- 108. Butternut, *Juglans cinerea* (`juglans-cinerea`)
-- 109. Bitternut hickory, *Carya cordiformis* (`carya-cordiformis`)
-- 110. Pignut hickory, *Carya glabra* (`carya-glabra`)
-- 111. Nannyberry, *Viburnum lentago* (`viburnum-lentago`)
-- 112. Arrowwood viburnum, *Viburnum dentatum* (`viburnum-dentatum`)
 - 113. Ninebark, *Physocarpus opulifolius* (`physocarpus-opulifolius`)
 - 114. Gray dogwood, *Cornus racemosa* (`cornus-racemosa`)
 - 115. Downy serviceberry, *Amelanchier arborea* (`amelanchier-arborea`)
