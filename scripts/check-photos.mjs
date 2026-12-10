@@ -22,6 +22,7 @@
 
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Papa from 'papaparse';
@@ -31,11 +32,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => Papa.parse(readFileSync(join(root, 'data', f), 'utf8'), { header: true, skipEmptyLines: true }).data;
 const UA = 'UVMTreesInventory/0.1 (+https://github.com/durodriguez/Florestas_VT)';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Commons counts requests made with the project's Wikimedia token (added by the
+// session's network proxy; see SPECIES-PAGES.md) against that account only
+// while a cookie comes back with them, so every request shares one cookie jar.
+const JAR = join(tmpdir(), 'uvm-trees-wikimedia.cookies');
+const CURL = ['-sf', '--max-time', '30', '-A', UA, '-b', JAR, '-c', JAR];
 
 /** curl, as Node's own fetch cannot always resolve hosts here; with patient retries for rate limits. */
 async function getJson(url, tries = 8) {
   for (let i = 0; i < tries; i++) {
-    try { return JSON.parse(execFileSync('curl', ['-sf', '--max-time', '30', '-A', UA, url], { maxBuffer: 1 << 26 }).toString()); }
+    try { return JSON.parse(execFileSync('curl', [...CURL, url], { maxBuffer: 1 << 26 }).toString()); }
     catch { await wait(5000 * (i + 1)); }
   }
   throw new Error(`could not fetch ${url}`);
@@ -81,7 +87,7 @@ const namesFor = (t) => {
 async function pageCategories(page) {
   for (let i = 0; i < 4; i++) {
     try {
-      const html = execFileSync('curl', ['-sf', '--max-time', '30', '-A', UA, page], { maxBuffer: 1 << 26 }).toString();
+      const html = execFileSync('curl', [...CURL, page], { maxBuffer: 1 << 26 }).toString();
       await wait(2000);
       const box = html.split('id="mw-normal-catlinks"')[1]?.split('</div>')[0] ?? '';
       return [...box.matchAll(/href="\/wiki\/Category:([^"]+)"/g)].map((m) => `category:${decodeURIComponent(m[1]).replace(/_/g, ' ')}`.toLowerCase());

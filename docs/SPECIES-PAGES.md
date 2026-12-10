@@ -672,33 +672,40 @@ magnolia hybrids, do not get it: they are identified, just not to a species.
 `data/part-photos.csv` is the record: edit it directly. Search Commons or
 iNaturalist, look at each candidate beside what taxa.csv records for that
 part, add the row with its `matches` note, then run `npm run check:photos --
-<taxon_id>` for just the species you changed, and `npm run data`. Keep
-Commons traffic low: it has throttled this project's requests more than
-once. Check only changed rows, ask for many files in one API request rather
-than one each, pause a few seconds between requests, and back off when refused
-(HTTP 429) rather than retrying quickly; a full check of every
-photo is for occasional audits only. Commons rate-limits automated requests; one request every
-couple of seconds gets through.
+<taxon_id>` for just the species you changed, and `npm run data`.
 
-**When the Commons API refuses (HTTP 429).** In November 2026 it refused this
-project's requests for hours at a time while ordinary Commons pages still
-loaded. What worked: find files through the search page
-(`commons.wikimedia.org/w/index.php?title=Special:MediaSearch&search=…`) or a
-category's own page, fetch thumbnails at a standard width (250 or 500 px; other
-widths are refused), read a file's licence, author and categories from its
-page, and wait a few seconds between requests. `npm run check:photos` falls
-back to reading each file page itself when the API refuses, at one page every
-two seconds; a full run takes about fifteen minutes.
+**Reaching Commons (December 2026).** Since 2026 Wikimedia rate-limits API
+requests that do not log in by the address they come from, and cloud
+sessions share one address with many other clients, so this project's
+requests were refused (HTTP 429) even when they were the first of the day.
+Slowing down never fixed that. What fixed it: an owner-only OAuth 2.0 token
+from the owner's Wikimedia account (read-only, basic rights, no editing
+grants), saved as a network secret for `commons.wikimedia.org` on the cloud
+environment. The session's proxy adds it to every request to that host, so
+scripts and `curl` need no key of their own; requests then count against the
+account (200 a minute for a new account), not the shared address. With it, a
+full `npm run check:photos` (464 Commons files) took under two minutes with
+no refusals. Keep a cookie jar across requests, as `check-photos.mjs` does:
+Wikimedia applies the account's allowance to owner-only tokens only when the
+cookie it sets comes back. Still make one request at a time, ask for many
+files in one request, and wait as long as a refusal's `Retry-After` says.
 
-**Searching Commons gently (November 2026).** One search request can bring
-back a dozen candidates with their licence, author and thumbnail address
-together: `api.php?action=query&generator=search&gsrsearch=<name>
+The token sits in the environment's settings, not in this repository. A
+session in an environment without it is refused as before: the owner can
+register a new token at
+`meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2`
+(type "Owner-only", "Request authorization for specific permissions", no
+grants ticked, IP ranges left open). `check-photos.mjs` still falls back to
+reading each file page, one every two seconds, when the API refuses.
+
+**Searching Commons.** One search request brings back a dozen candidates
+with their licence, author and thumbnail address together:
+`api.php?action=query&generator=search&gsrsearch=<name>
 filetype:bitmap&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=500`.
-Send the project's own User-Agent (the one in `scripts/check-photos.mjs`),
-make one request at a time with at least four seconds between them, view
-candidates as 250 px thumbnails, and when refused (HTTP 429) wait at least a
-minute, longer each time, before trying again. Refusals come in spells; a
-search that is refused in the morning often goes through an hour later.
+Send the project's own User-Agent (the one in `scripts/check-photos.mjs`) and
+view candidates as thumbnails at a standard width (250 or 500 px; other
+widths are refused by `upload.wikimedia.org`, which the token does not
+cover).
 
 **For review:** every habitat and fact in these batches is a draft, written
 here, not by a botanist.
