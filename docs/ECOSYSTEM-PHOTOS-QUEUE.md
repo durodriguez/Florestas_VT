@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-152 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+191 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -65,46 +65,7 @@ All have photos (batch 12, 10 December 2026).
 
 ## Part 4. Species not on campus, in the order their text was written (195)
 
-- 113. Ninebark, *Physocarpus opulifolius* (`physocarpus-opulifolius`)
-- 114. Gray dogwood, *Cornus racemosa* (`cornus-racemosa`)
-- 115. Downy serviceberry, *Amelanchier arborea* (`amelanchier-arborea`)
-- 116. Shadblow serviceberry, *Amelanchier canadensis* (`amelanchier-canadensis`)
-- 117. Black chokeberry, *Aronia melanocarpa* (`aronia-melanocarpa`)
-- 118. Buttonbush, *Cephalanthus occidentalis* (`cephalanthus-occidentalis`)
-- 119. Pitch pine, *Pinus rigida* (`pinus-rigida`)
-- 120. Black maple, *Acer nigrum* (`acer-nigrum`)
-- 121. Pin cherry, *Prunus pensylvanica* (`prunus-pennsylvanica`)
-- 122. American plum, *Prunus americana* (`prunus-americana`)
-- 123. Chinkapin oak, *Quercus muehlenbergii* (`quercus-muehlenbergii`)
-- 124. Red mulberry, *Morus rubra* (`morus-rubra`)
-- 125. Balsam poplar, *Populus balsamifera* (`populus-balsamifera`)
-- 126. Common juniper, *Juniperus communis* (`juniperus-communis`)
-- 127. American bladdernut, *Staphylea trifolia* (`staphylea-trifolia`)
-- 128. Fragrant sumac, *Rhus aromatica* (`rhus-aromatica`)
-- 129. Bush honeysuckle, *Diervilla lonicera* (`diervilla-lonicera`)
-- 130. Creeping juniper, *Juniperus horizontalis* (`juniperus-horizontalis`)
-- 131. Christmas fern, *Polystichum acrostichoides* (`polystichum-acrostichoides`)
-- 132. Lady fern, *Athyrium filix-femina* (`athyrium-filix-femina`)
-- 133. Northern maidenhair fern, *Adiantum pedatum* (`adiantum-pedatum`)
-- 134. New York fern, *Amauropelta noveboracensis* (`amauropelta-noveboracensis`)
-- 135. Cockspur hawthorn, *Crataegus crus-galli* (`crataegus-crus-galli`)
-- 136. Apple serviceberry, *Amelanchier x grandiflora* (`amelanchier-x-grandiflora`)
-- 137. Japanese barberry, *Berberis thunbergii* (`berberis-thunbergii`)
-- 138. Burning bush, *Euonymus alatus* (`euonymus-alatus`)
-- 139. Tree of heaven, *Ailanthus altissima* (`ailanthus-altissima`)
-- 140. Multiflora rose, *Rosa multiflora* (`rosa-multiflora`)
-- 141. Amur honeysuckle, *Lonicera maackii* (`lonicera-maackii`)
-- 142. Siberian elm, *Ulmus pumila* (`ulmus-pumila`)
-- 143. White poplar, *Populus alba* (`populus-alba`)
-- 144. Amur maple, *Acer ginnala* (`acer-ginnala`)
-- 145. Pawpaw, *Asimina triloba* (`asimina-triloba`)
-- 146. Persimmon, *Diospyros virginiana* (`diospyros-virginiana`)
-- 147. Sourwood, *Oxydendrum arboreum* (`oxydendrum-arboreum`)
-- 148. Southern magnolia, *Magnolia grandiflora* (`magnolia-grandiflora`)
-- 149. Cucumbertree magnolia, *Magnolia acuminata* (`magnolia-acuminata`)
-- 150. Umbrella magnolia, *Magnolia tripetala* (`magnolia-tripetala`)
-- 151. Willow oak, *Quercus phellos* (`quercus-phellos`)
-- 152. Shumard oak, *Quercus shumardii* (`quercus-shumardii`)
+- 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
 - 153. Post oak, *Quercus stellata* (`quercus-stellata`)
 - 154. Overcup oak, *Quercus lyrata* (`quercus-lyrata`)
 - 155. Laurel oak, *Quercus hemisphaerica* (`quercus-hemisphaerica`)
