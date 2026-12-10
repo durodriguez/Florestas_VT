@@ -703,9 +703,17 @@ with their licence, author and thumbnail address together:
 `api.php?action=query&generator=search&gsrsearch=<name>
 filetype:bitmap&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=500`.
 Send the project's own User-Agent (the one in `scripts/check-photos.mjs`) and
-view candidates as thumbnails at a standard width (250 or 500 px; other
-widths are refused by `upload.wikimedia.org`, which the token does not
-cover).
+view candidates as thumbnails at a standard width (250 or 500 px). The
+API now gives thumbnail addresses on `thumb.wikimedia.org`, which answered
+this session freely in December 2026; the same thumbnail on
+`upload.wikimedia.org` (the form `part-photos.csv` uses) was often refused
+(HTTP 429) from the cloud, and the token does not cover either host. A
+refusal there says nothing about the file: visitors' browsers load the
+photos from their own addresses. When a file is smaller than the width
+asked for, the API returns the original instead, which `upload` refuses
+with a ten-minute wait; skip it rather than wait. Keep the cookie jar in a
+file that lasts between runs: a script that starts with an empty jar sends
+its first request as an anonymous one, and those can be refused.
 
 **For review:** every habitat and fact in these batches is a draft, written
 here, not by a botanist.

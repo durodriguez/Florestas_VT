@@ -70,6 +70,8 @@ const PHOTO_NAMES = {
   'Prunus subhirtella': 'Prunus × subhirtella',
   // Commons files Korean sun pear as a variety of Callery pear.
   'Pyrus fauriei': 'Pyrus calleryana var. fauriei',
+  // iNaturalist files Peking lilac as a subspecies of Japanese tree lilac.
+  'Syringa pekinensis': 'Syringa reticulata pekinensis',
 };
 
 const namesFor = (t) => {
