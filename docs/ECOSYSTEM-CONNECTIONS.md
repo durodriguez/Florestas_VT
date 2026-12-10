@@ -130,8 +130,9 @@ free license, an author, or a note of what it shows.
 - **One photo is fine** where no honest second exists. Ostrich fern has only
   the floodplain forest: its borer moth has never been formally named, and a
   photo of another *Papaipema* would mislabel it.
-- Wikimedia rate-limits this project's scripts: search through Openverse
-  (`scripts/know-it-by-tools/ovcands.py`), which covers Flickr and Commons.
+- Search Commons directly (see [SPECIES-PAGES.md](SPECIES-PAGES.md),
+  "Reaching Commons"), and Openverse (`scripts/know-it-by-tools/ovcands.py`)
+  for Flickr.
 
 ## Rules for the text
 

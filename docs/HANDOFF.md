@@ -40,12 +40,12 @@ wrong. Written 26 November 2026; cut down 10 December 2026.
 
 ## Working gently with outside sites
 
-- **Wikimedia Commons throttles this project.** Check only the photos you
-  changed: `npm run check:photos -- <taxon_id>`. Ask about many files in one
-  request, wait a few seconds between requests, and back off when refused.
-  Search for photos through Openverse (`scripts/know-it-by-tools/ovcands.py`)
-  or iNaturalist instead. ([SPECIES-PAGES.md](SPECIES-PAGES.md), "Adding
-  photos".)
+- **Wikimedia Commons** refuses cloud sessions that do not log in. The
+  environment holds the owner's Wikimedia token for `commons.wikimedia.org`,
+  which the proxy adds by itself; with it Commons answers normally. Keep a
+  cookie jar, one request at a time. If Commons answers 429 to the first
+  request of a session, the token is missing from that environment.
+  ([SPECIES-PAGES.md](SPECIES-PAGES.md), "Reaching Commons".)
 - **Sources that open from cloud sessions:** NC State, Trees and Shrubs
   Online, the Forest Service (Silvics, FEIS, the seed manual), Oregon State,
   USDA PLANTS and NRCS plant guides, GBIF and PubMed. Missouri Botanical
