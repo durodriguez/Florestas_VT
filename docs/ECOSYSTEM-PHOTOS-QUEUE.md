@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-152 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+160 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -65,14 +65,6 @@ All have photos (batch 12, 10 December 2026).
 
 ## Part 4. Species not on campus, in the order their text was written (195)
 
-- 113. Ninebark, *Physocarpus opulifolius* (`physocarpus-opulifolius`)
-- 114. Gray dogwood, *Cornus racemosa* (`cornus-racemosa`)
-- 115. Downy serviceberry, *Amelanchier arborea* (`amelanchier-arborea`)
-- 116. Shadblow serviceberry, *Amelanchier canadensis* (`amelanchier-canadensis`)
-- 117. Black chokeberry, *Aronia melanocarpa* (`aronia-melanocarpa`)
-- 118. Buttonbush, *Cephalanthus occidentalis* (`cephalanthus-occidentalis`)
-- 119. Pitch pine, *Pinus rigida* (`pinus-rigida`)
-- 120. Black maple, *Acer nigrum* (`acer-nigrum`)
 - 121. Pin cherry, *Prunus pensylvanica* (`prunus-pennsylvanica`)
 - 122. American plum, *Prunus americana* (`prunus-americana`)
 - 123. Chinkapin oak, *Quercus muehlenbergii* (`quercus-muehlenbergii`)
