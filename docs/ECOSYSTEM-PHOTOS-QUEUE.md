@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search through Openverse (`scripts/know-it-by-tools/ovcands.py`); Wikimedia throttles this project. One photo is fine where no honest second exists.
 
-103 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+111 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -55,14 +55,6 @@ data`, `npx vitest run`, `npm run build`, commit, push, report in plain words
 - 35. Three-flower maple, *Acer triflorum* (`acer-triflorum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (only unnamed seed-boring insects); the owner to decide
 - 36. Katsuratree, *Cercidiphyllum japonicum* (`cercidiphyllum-japonicum`, 3 on campus) — held in batch 5: its text names no animal, insect or fungus (wind-pollinated; only "deer trails" in Hokkaido); the owner to decide
 - 44. Paperbark maple, *Acer griseum* (`acer-griseum`, 2 on campus) — held in batch 6: its text names no animal, insect or fungus (only seed set, male trees and crowding by other trees); the owner to decide
-- 65. Amur maackia, *Maackia amurensis* (`maackia-amurensis`, 1 on campus)
-- 66. Bigleaf magnolia, *Magnolia macrophylla* (`magnolia-macrophylla`, 1 on campus)
-- 67. Sweetbay magnolia, *Magnolia virginiana* (`magnolia-virginiana`, 1 on campus)
-- 68. White mulberry, *Morus alba* (`morus-alba`, 1 on campus)
-- 69. Japanese fiber banana, *Musa basjoo* (`musa-basjoo`, 1 on campus)
-- 70. Japanese pieris, *Pieris japonica* (`pieris-japonica`, 1 on campus)
-- 71. Snow Fountains weeping cherry, *Prunus 'Snofozam'* (`prunus-snofozam`, 1 on campus)
-- 72. Purpleleaf sand cherry, *Prunus x cistena* (`prunus-x-cistena`, 1 on campus)
 - 73. Wafer ash, *Ptelea trifoliata* (`ptelea-trifoliata`, 1 on campus)
 - 74. Buckthorn, *Rhamnus sp.* (`rhamnus-sp`, 1 on campus)
 - 75. Midland hawthorn, *Crataegus laevigata* (`crataegus-laevigata`, 0 on campus)
