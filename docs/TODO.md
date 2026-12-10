@@ -167,8 +167,11 @@ From the November 2026 assessment, still open.
 - **Know it by photos and notes:** the pages short of four tiles or notes are
   counted in [SPECIES-PROGRESS.md](SPECIES-PROGRESS.md); the photos being
   looked for, and those to replace, are in [PHOTO-GAPS.md](PHOTO-GAPS.md).
-  Also: blue ash's flower and fruit tiles and Purple Robe locust's pods have
-  no photo of their own (the build warns); oak catkin photos are rare, so try
+  Also: blue ash's flower and fruit tiles, Purple Robe locust's pods and Tom
+  Thumb cotoneaster's fruit have no photo of their own (the build warns; Tom
+  Thumb seldom fruits, so its tile shows creeping cotoneaster's berries,
+  marked as the species', and it still wants a fall-color photo, which no
+  open source had in December 2026); oak catkin photos are rare, so try
   each species' Commons category page rather than a search; the 460 Commons
   photos were never checked for hands and props; and swaps worth making as
   photos turn up (bitternut hickory's sulfur-yellow buds, Osage orange's
