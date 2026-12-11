@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-231 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+269 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -66,46 +66,8 @@ All have photos (batch 12, 10 December 2026).
 ## Part 4. Species not on campus, in the order their text was written (195)
 
 - 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
-- 193. Arnold horsechestnut, *Aesculus x arnoldiana* (`aesculus-x-arnoldiana`)
-- 194. Hybrid witchhazel, *Hamamelis x intermedia* (`hamamelis-x-intermedia`)
-- 195. Blue holly, *Ilex x meserveae* (`ilex-x-meserveae`)
-- 196. European linden, *Tilia x europaea* (`tilia-x-europaea`)
-- 197. Spaeth alder, *Alnus x spaethii* (`alnus-x-spaethii`)
-- 198. Crimson Spire oak, *Quercus x bimundorum* (`quercus-x-bimundorum`)
-- 199. Ware oak, *Quercus x warei* (`quercus-x-warei`)
-- 200. Swedish whitebeam, *Sorbus x hybrida* (`sorbus-x-hybrida`)
-- 201. Oakleaf mountain ash, *Sorbus x thuringiaca* (`sorbus-x-thuringiaca`)
-- 202. Weeping willow, *Salix babylonica* (`salix-babylonica`)
-- 203. White willow, *Salix alba* (`salix-alba`)
-- 204. Flowering cherry, *Prunus serrulata* (`prunus-serrulata`)
-- 205. Weeping cherry, *Prunus subhirtella* (`prunus-subhirtella`)
-- 206. Peach, *Prunus persica* (`prunus-persica`)
-- 207. Common pear, *Pyrus communis* (`pyrus-communis`)
-- 208. English walnut, *Juglans regia* (`juglans-regia`)
-- 209. European ash, *Fraxinus excelsior* (`fraxinus-excelsior`)
-- 210. Sycamore maple, *Acer pseudoplatanus* (`acer-pseudoplatanus`)
-- 211. Common larch, *Larix decidua* (`larix-decidua`)
-- 212. English yew, *Taxus baccata* (`taxus-baccata`)
-- 213. Panicle hydrangea, *Hydrangea paniculata* (`hydrangea-paniculata`)
-- 214. Japanese spirea, *Spiraea japonica* (`spiraea-japonica`)
-- 215. Cedar of Lebanon, *Cedrus libani* (`cedrus-libani`)
-- 216. Atlas cedar, *Cedrus atlantica* (`cedrus-atlantica`)
-- 217. Japanese cedar, *Cryptomeria japonica* (`cryptomeria-japonica`)
-- 218. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`)
-- 219. Serbian spruce, *Picea omorika* (`picea-omorika`)
-- 220. Oriental spruce, *Picea orientalis* (`picea-orientalis`)
-- 221. Mugo pine, *Pinus mugo* (`pinus-mugo`)
-- 222. Swiss stone pine, *Pinus cembra* (`pinus-cembra`)
-- 223. Japanese white pine, *Pinus parviflora* (`pinus-parviflora`)
-- 224. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`)
-- 225. Bosnian pine, *Pinus heldreichii* (`pinus-heldreichii`)
-- 226. Wintercreeper, *Euonymus fortunei* (`euonymus-fortunei`)
-- 227. Boston ivy, *Parthenocissus tricuspidata* (`parthenocissus-tricuspidata`)
-- 228. Old-fashioned weigela, *Weigela florida* (`weigela-florida`)
-- 229. Common privet, *Ligustrum vulgare* (`ligustrum-vulgare`)
-- 230. Japanese kerria, *Kerria japonica* (`kerria-japonica`)
-- 231. Chinese chestnut, *Castanea mollissima* (`castanea-mollissima`)
-- 232. Goldenrain tree, *Koelreuteria paniculata* (`koelreuteria-paniculata`)
+- 218. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (only timber use, moist soils and the five sacred trees of Kiso), so there is nothing a photo could honestly show; held for the owner
+- 224. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (it says the sources record little about what feeds on it and it has no serious pests); held for the owner
 - 233. Japanese pagoda tree, *Styphnolobium japonicum* (`styphnolobium-japonicum`)
 - 234. Persian ironwood, *Parrotia persica* (`parrotia-persica`)
 - 235. Hardy rubber tree, *Eucommia ulmoides* (`eucommia-ulmoides`)
