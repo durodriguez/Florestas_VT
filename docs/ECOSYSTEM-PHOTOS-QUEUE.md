@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-269 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+302 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -68,46 +68,13 @@ All have photos (batch 12, 10 December 2026).
 - 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
 - 218. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (only timber use, moist soils and the five sacred trees of Kiso), so there is nothing a photo could honestly show; held for the owner
 - 224. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (it says the sources record little about what feeds on it and it has no serious pests); held for the owner
-- 233. Japanese pagoda tree, *Styphnolobium japonicum* (`styphnolobium-japonicum`)
-- 234. Persian ironwood, *Parrotia persica* (`parrotia-persica`)
-- 235. Hardy rubber tree, *Eucommia ulmoides* (`eucommia-ulmoides`)
-- 236. Lacebark elm, *Ulmus parvifolia* (`ulmus-parvifolia`)
-- 237. Japanese elm, *Ulmus davidiana var. japonica* (`ulmus-davidiana-japonica`)
-- 238. Bigleaf linden, *Tilia platyphyllos* (`tilia-platyphyllos`)
-- 239. Mongolian linden, *Tilia mongolica* (`tilia-mongolica`)
-- 240. Mimosa, *Albizia julibrissin* (`albizia-julibrissin`)
-- 241. Black alder, *Alnus glutinosa* (`alnus-glutinosa`)
-- 242. Manchurian alder, *Alnus hirsuta* (`alnus-hirsuta`)
-- 243. Tatarian maple, *Acer tataricum* (`acer-tataricum`)
-- 244. Trident maple, *Acer buergerianum* (`acer-buergeranum`)
-- 245. Shantung maple, *Acer truncatum* (`acer-truncatum`)
-- 246. Miyabe maple, *Acer miyabei* (`acer-miyabei`)
-- 247. Korean maple, *Acer pseudosieboldianum* (`acer-pseudosieboldianum`)
-- 248. Japanese angelica tree, *Aralia elata* (`aralia-elata`)
-- 249. Siberian peashrub, *Caragana arborescens* (`caragana-arborescens`)
-- 250. Chinese redbud, *Cercis chinensis* (`cercis-chinensis`)
-- 251. Chinese fringetree, *Chionanthus retusus* (`chionanthus-retusus`)
-- 252. Japanese clethra, *Clethra barbinervis* (`clethra-barbinervis`)
-- 253. Japanese cornel, *Cornus officinalis* (`cornus-officinalis`)
-- 254. Contorted hazelnut, *Corylus avellana* (`corylus-avellana`)
-- 255. Creeping cotoneaster, *Cotoneaster adpressus* (`cotoneaster-adpressus`)
-- 256. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`)
-- 257. Chinese juniper, *Juniperus chinensis* (`juniperus-chinensis`)
-- 258. Star magnolia, *Magnolia stellata* (`magnolia-stellata`)
-- 259. Japanese flowering crabapple, *Malus floribunda* (`malus-floribunda`)
-- 260. Sargent crabapple, *Malus sargentii* (`malus-sargentii`)
-- 261. Korean sun pear, *Pyrus fauriei* (`pyrus-fauriei`)
-- 262. Purple leaf plum, *Prunus cerasifera* (`prunus-cerasifera`)
-- 263. Amur chokecherry, *Prunus maackii* (`prunus-maackii`)
-- 264. European bird cherry, *Prunus padus* (`prunus-padus`)
-- 265. Sawtooth oak, *Quercus acutissima* (`quercus-acutissima`)
-- 266. Ghost bramble, *Rubus thibetanus* (`rubus-thibetanus`)
-- 267. Japanese snowbell, *Styrax japonicus* (`styrax-japonicus`)
-- 268. Peking lilac, *Syringa pekinensis* (`syringa-pekinensis`)
-- 269. Siberian iris, *Iris sibirica* (`iris-sibirica`)
-- 270. Swedish whitebeam, *Scandosorbus intermedia* (`scandosorbus-intermedia`)
-- 271. Speckled alder, *Alnus incana subsp. rugosa* (`alnus-incana-rugosa`)
-- 272. Royal Frost birch, *Betula 'Penci 2'* (`betula-penci-2`)
+- 235. Hardy rubber tree, *Eucommia ulmoides* (`eucommia-ulmoides`) — held in batch 30 (11 December 2026): its text names no animal, insect or fungus (wind-pollinated, almost free of pests, little recorded about what uses it), so there is nothing a photo could honestly show; held for the owner
+- 243. Tatarian maple, *Acer tataricum* (`acer-tataricum`) — held in batch 31 (11 December 2026): its text names no animal, insect or fungus (only its spread by wind-borne seed and the thickets it forms), so there is nothing a photo could honestly show; held for the owner
+- 246. Miyabe maple, *Acer miyabei* (`acer-miyabei`) — held in batch 31 (11 December 2026): its text says little is recorded about what uses it and names no animal, insect or fungus (only the Japanese alder and maple it grows with); held for the owner
+- 247. Korean maple, *Acer pseudosieboldianum* (`acer-pseudosieboldianum`) — held in batch 31 (11 December 2026): its text says no animal is recorded using it in North America and names none at home; held for the owner
+- 256. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`) — held in batch 32 (11 December 2026): its text says what visits or eats its flowers and haws here has not been recorded, and names no animal, insect or fungus at home either, so there is nothing a photo could honestly show; held for the owner
+- 261. Korean sun pear, *Pyrus fauriei* (`pyrus-fauriei`) — held in batch 33 (11 December 2026): its text says little is recorded about its wildlife and that which animals eat its fruit has not been recorded, and it names no animal, insect or fungus, so there is nothing a photo could honestly show; held for the owner
+- 266. Ghost bramble, *Rubus thibetanus* (`rubus-thibetanus`) — held in batch 34 (11 December 2026): its text says what eats its berries here has not been recorded and names no animal, insect or fungus (only Ernest Wilson, who collected it), so there is nothing a photo could honestly show; held for the owner
 - 273. Verdant Hills boxwood, *Buxus 'Verdant Hills'* (`buxus-verdant-hills`)
 - 274. Karl Foerster feather reed grass, *Calamagrostis x acutiflora 'Karl Foerster'* (`calamagrostis-x-acutiflora-karl-foerster`)
 - 275. Brilliance autumn fern, *Dryopteris erythrosora 'Brilliance'* (`dryopteris-erythrosora-brilliance`)
