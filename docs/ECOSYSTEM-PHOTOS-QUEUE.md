@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-325 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+328 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -81,6 +81,3 @@ All have photos (batch 12, 10 December 2026).
 ## Part 5. Genus pages with no trees mapped on campus (11)
 
 - 296. Hybrid paperbark maple, *Acer griseum x maximowiczianum* (`acer-griseum-x-maximowiczianum`) — held in batch 37 (11 December 2026): its text says nothing has been published on its own wildlife and names no animal, insect or fungus (only that paperbark maple has no significant pests and poor seed), so there is nothing a photo could honestly show; held for the owner
-- 297. Lilac, *Syringa sp.* (`syringa-sp`)
-- 298. Forsythia, *Forsythia sp.* (`forsythia-sp`)
-- 299. Iris, *Iris sp.* (`iris-sp`)
