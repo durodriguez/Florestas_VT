@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-255 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+261 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -66,14 +66,8 @@ All have photos (batch 12, 10 December 2026).
 ## Part 4. Species not on campus, in the order their text was written (195)
 
 - 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
-- 217. Japanese cedar, *Cryptomeria japonica* (`cryptomeria-japonica`)
-- 218. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`)
-- 219. Serbian spruce, *Picea omorika* (`picea-omorika`)
-- 220. Oriental spruce, *Picea orientalis* (`picea-orientalis`)
-- 221. Mugo pine, *Pinus mugo* (`pinus-mugo`)
-- 222. Swiss stone pine, *Pinus cembra* (`pinus-cembra`)
-- 223. Japanese white pine, *Pinus parviflora* (`pinus-parviflora`)
-- 224. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`)
+- 218. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (only timber use, moist soils and the five sacred trees of Kiso), so there is nothing a photo could honestly show; held for the owner
+- 224. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (it says the sources record little about what feeds on it and it has no serious pests); held for the owner
 - 225. Bosnian pine, *Pinus heldreichii* (`pinus-heldreichii`)
 - 226. Wintercreeper, *Euonymus fortunei* (`euonymus-fortunei`)
 - 227. Boston ivy, *Parthenocissus tricuspidata* (`parthenocissus-tricuspidata`)
