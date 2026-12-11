@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-302 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+310 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -75,14 +75,6 @@ All have photos (batch 12, 10 December 2026).
 - 256. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`) — held in batch 32 (11 December 2026): its text says what visits or eats its flowers and haws here has not been recorded, and names no animal, insect or fungus at home either, so there is nothing a photo could honestly show; held for the owner
 - 261. Korean sun pear, *Pyrus fauriei* (`pyrus-fauriei`) — held in batch 33 (11 December 2026): its text says little is recorded about its wildlife and that which animals eat its fruit has not been recorded, and it names no animal, insect or fungus, so there is nothing a photo could honestly show; held for the owner
 - 266. Ghost bramble, *Rubus thibetanus* (`rubus-thibetanus`) — held in batch 34 (11 December 2026): its text says what eats its berries here has not been recorded and names no animal, insect or fungus (only Ernest Wilson, who collected it), so there is nothing a photo could honestly show; held for the owner
-- 273. Verdant Hills boxwood, *Buxus 'Verdant Hills'* (`buxus-verdant-hills`)
-- 274. Karl Foerster feather reed grass, *Calamagrostis x acutiflora 'Karl Foerster'* (`calamagrostis-x-acutiflora-karl-foerster`)
-- 275. Brilliance autumn fern, *Dryopteris erythrosora 'Brilliance'* (`dryopteris-erythrosora-brilliance`)
-- 276. Show Off forsythia, *Forsythia x intermedia 'Mindor'* (`forsythia-x-intermedia-mindor`)
-- 277. Blue Chiffon rose of Sharon, *Hibiscus syriacus 'Notwoodthree'* (`hibiscus-syriacus-notwoodthree`)
-- 278. White Chiffon rose of Sharon, *Hibiscus syriacus 'Notwoodtwo'* (`hibiscus-syriacus-notwoodtwo`)
-- 279. Adagio maiden grass, *Miscanthus sinensis 'Adagio'* (`miscanthus-sinensis-adagio`)
-- 280. Gracillimus maiden grass, *Miscanthus sinensis 'Gracillimus'* (`miscanthus-sinensis-gracillimus`)
 - 281. Dwarf Everbearing black mulberry, *Morus nigra 'Dwarf Everbearing'* (`morus-nigra-dwarf-everbearing`)
 - 282. Brouwer's Beauty andromeda, *Pieris 'Brouwer's Beauty'* (`pieris-brouwers-beauty`)
 - 283. Heritage oak, *Quercus x macdanielii 'Clemons'* (`quercus-x-macdanielii-clemons`)
