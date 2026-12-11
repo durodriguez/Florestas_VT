@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-191 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+231 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -66,46 +66,6 @@ All have photos (batch 12, 10 December 2026).
 ## Part 4. Species not on campus, in the order their text was written (195)
 
 - 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
-- 153. Post oak, *Quercus stellata* (`quercus-stellata`)
-- 154. Overcup oak, *Quercus lyrata* (`quercus-lyrata`)
-- 155. Laurel oak, *Quercus hemisphaerica* (`quercus-hemisphaerica`)
-- 156. Ohio buckeye, *Aesculus glabra* (`aesculus-glabra`)
-- 157. Yellow buckeye, *Aesculus flava* (`aesculus-flava`)
-- 158. Red buckeye, *Aesculus pavia* (`aesculus-pavia`)
-- 159. Bottlebrush buckeye, *Aesculus parviflora* (`aesculus-parviflora`)
-- 160. American holly, *Ilex opaca* (`ilex-opaca`)
-- 161. Inkberry, *Ilex glabra* (`ilex-glabra`)
-- 162. Smooth hydrangea, *Hydrangea arborescens* (`hydrangea-arborescens`)
-- 163. Oakleaf hydrangea, *Hydrangea quercifolia* (`hydrangea-quercifolia`)
-- 164. Carolina allspice, *Calycanthus floridus* (`calycanthus-floridus`)
-- 165. Virginia sweetspire, *Itea virginica* (`itea-virginica`)
-- 166. Dwarf fothergilla, *Fothergilla gardenii* (`fothergilla-gardenii`)
-- 167. Large fothergilla, *Fothergilla major* (`fothergilla-major`)
-- 168. Blackhaw, *Viburnum prunifolium* (`viburnum-prunifolium`)
-- 169. Catawba rhododendron, *Rhododendron catawbiense* (`rhododendron-catawbiense`)
-- 170. Devil's walkingstick, *Aralia spinosa* (`aralia-spinosa`)
-- 171. Sweet crabapple, *Malus coronaria* (`malus-coronaria`)
-- 172. Southern catalpa, *Catalpa bignonioides* (`catalpa-bignonioides`)
-- 173. Sugarberry, *Celtis laevigata* (`celtis-laevigata`)
-- 174. Pecan, *Carya illinoinensis* (`carya-illinoinensis`)
-- 175. Shellbark hickory, *Carya laciniosa* (`carya-laciniosa`)
-- 176. American smoketree, *Cotinus obovatus* (`cotinus-obovatus`)
-- 177. Green hawthorn, *Crataegus viridis* (`crataegus-viridis`)
-- 178. Blue ash, *Fraxinus quadrangulata* (`fraxinus-quadrangulata`)
-- 179. Atlantic white cedar, *Chamaecyparis thyoides* (`chamaecyparis-thyoides`)
-- 180. Pond cypress, *Taxodium ascendens* (`taxodium-ascendens`)
-- 181. Rocky Mountain juniper, *Juniperus scopulorum* (`juniperus-scopulorum`)
-- 182. Limber pine, *Pinus flexilis* (`pinus-flexilis`)
-- 183. Fraser fir, *Abies fraseri* (`abies-fraseri`)
-- 184. Grand fir, *Abies grandis* (`abies-grandis`)
-- 185. Coast redwood, *Sequoia sempervirens* (`sequoia-sempervirens`)
-- 186. Giant sequoia, *Sequoiadendron giganteum* (`sequoiadendron-giganteum`)
-- 187. Osage orange, *Maclura pomifera* (`maclura-pomifera`)
-- 188. London planetree, *Platanus x acerifolia* (`platanus-x-acerifolia`)
-- 189. Yoshino cherry, *Prunus x yedoensis* (`prunus-x-yedoensis`)
-- 190. Saucer magnolia, *Magnolia x soulangiana* (`magnolia-x-soulangiana`)
-- 191. Loebner magnolia, *Magnolia x loebneri* (`magnolia-x-loebneri`)
-- 192. Red horsechestnut, *Aesculus x carnea* (`aesculus-x-carnea`)
 - 193. Arnold horsechestnut, *Aesculus x arnoldiana* (`aesculus-x-arnoldiana`)
 - 194. Hybrid witchhazel, *Hamamelis x intermedia* (`hamamelis-x-intermedia`)
 - 195. Blue holly, *Ilex x meserveae* (`ilex-x-meserveae`)
