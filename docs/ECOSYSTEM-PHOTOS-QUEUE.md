@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-295 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+302 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -74,14 +74,7 @@ All have photos (batch 12, 10 December 2026).
 - 247. Korean maple, *Acer pseudosieboldianum* (`acer-pseudosieboldianum`) — held in batch 31 (11 December 2026): its text says no animal is recorded using it in North America and names none at home; held for the owner
 - 256. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`) — held in batch 32 (11 December 2026): its text says what visits or eats its flowers and haws here has not been recorded, and names no animal, insect or fungus at home either, so there is nothing a photo could honestly show; held for the owner
 - 261. Korean sun pear, *Pyrus fauriei* (`pyrus-fauriei`) — held in batch 33 (11 December 2026): its text says little is recorded about its wildlife and that which animals eat its fruit has not been recorded, and it names no animal, insect or fungus, so there is nothing a photo could honestly show; held for the owner
-- 265. Sawtooth oak, *Quercus acutissima* (`quercus-acutissima`)
-- 266. Ghost bramble, *Rubus thibetanus* (`rubus-thibetanus`)
-- 267. Japanese snowbell, *Styrax japonicus* (`styrax-japonicus`)
-- 268. Peking lilac, *Syringa pekinensis* (`syringa-pekinensis`)
-- 269. Siberian iris, *Iris sibirica* (`iris-sibirica`)
-- 270. Swedish whitebeam, *Scandosorbus intermedia* (`scandosorbus-intermedia`)
-- 271. Speckled alder, *Alnus incana subsp. rugosa* (`alnus-incana-rugosa`)
-- 272. Royal Frost birch, *Betula 'Penci 2'* (`betula-penci-2`)
+- 266. Ghost bramble, *Rubus thibetanus* (`rubus-thibetanus`) — held in batch 34 (11 December 2026): its text says what eats its berries here has not been recorded and names no animal, insect or fungus (only Ernest Wilson, who collected it), so there is nothing a photo could honestly show; held for the owner
 - 273. Verdant Hills boxwood, *Buxus 'Verdant Hills'* (`buxus-verdant-hills`)
 - 274. Karl Foerster feather reed grass, *Calamagrostis x acutiflora 'Karl Foerster'* (`calamagrostis-x-acutiflora-karl-foerster`)
 - 275. Brilliance autumn fern, *Dryopteris erythrosora 'Brilliance'* (`dryopteris-erythrosora-brilliance`)
