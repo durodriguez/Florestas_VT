@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-281 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+288 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -72,14 +72,7 @@ All have photos (batch 12, 10 December 2026).
 - 243. Tatarian maple, *Acer tataricum* (`acer-tataricum`) — held in batch 31 (11 December 2026): its text names no animal, insect or fungus (only its spread by wind-borne seed and the thickets it forms), so there is nothing a photo could honestly show; held for the owner
 - 246. Miyabe maple, *Acer miyabei* (`acer-miyabei`) — held in batch 31 (11 December 2026): its text says little is recorded about what uses it and names no animal, insect or fungus (only the Japanese alder and maple it grows with); held for the owner
 - 247. Korean maple, *Acer pseudosieboldianum* (`acer-pseudosieboldianum`) — held in batch 31 (11 December 2026): its text says no animal is recorded using it in North America and names none at home; held for the owner
-- 249. Siberian peashrub, *Caragana arborescens* (`caragana-arborescens`)
-- 250. Chinese redbud, *Cercis chinensis* (`cercis-chinensis`)
-- 251. Chinese fringetree, *Chionanthus retusus* (`chionanthus-retusus`)
-- 252. Japanese clethra, *Clethra barbinervis* (`clethra-barbinervis`)
-- 253. Japanese cornel, *Cornus officinalis* (`cornus-officinalis`)
-- 254. Contorted hazelnut, *Corylus avellana* (`corylus-avellana`)
-- 255. Creeping cotoneaster, *Cotoneaster adpressus* (`cotoneaster-adpressus`)
-- 256. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`)
+- 256. Russian hawthorn, *Crataegus ambigua* (`crataegus-ambigua`) — held in batch 32 (11 December 2026): its text says what visits or eats its flowers and haws here has not been recorded, and names no animal, insect or fungus at home either, so there is nothing a photo could honestly show; held for the owner
 - 257. Chinese juniper, *Juniperus chinensis* (`juniperus-chinensis`)
 - 258. Star magnolia, *Magnolia stellata* (`magnolia-stellata`)
 - 259. Japanese flowering crabapple, *Malus floribunda* (`malus-floribunda`)
