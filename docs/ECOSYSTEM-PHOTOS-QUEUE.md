@@ -4,7 +4,7 @@ Set 7 December 2026. Work down this list from the top; do not re-rank. The order
 
 Rules and workflow: [ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md), "Layout and photos". In short: one or two photos per species, each of a partner the text names (an animal, insect or fungus; not the tree), captioned with that name, openly licensed (no ND), clean and natural, checked against its own description. Search Commons, iNaturalist and Openverse (`scripts/know-it-by-tools/ovcands.py`) and compare. One photo is fine where no honest second exists.
 
-269 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
+276 species and genus pages already have photos and are not listed. Genus pages may take photos of named species in the genus, as the text names them.
 
 
 ## How a batch is done
@@ -68,14 +68,7 @@ All have photos (batch 12, 10 December 2026).
 - 144. Amur maple, *Acer ginnala* (`acer-ginnala`) — held in batch 18 (10 December 2026): its text names no animal, insect or fungus (it says the sources say little about wildlife and no source counts its insects), so there is nothing a photo could honestly show; held for the owner
 - 218. Sawara falsecypress, *Chamaecyparis pisifera* (`chamaecyparis-pisifera`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (only timber use, moist soils and the five sacred trees of Kiso), so there is nothing a photo could honestly show; held for the owner
 - 224. Lacebark pine, *Pinus bungeana* (`pinus-bungeana`) — held in batch 28 (11 December 2026): its text names no animal, insect or fungus (it says the sources record little about what feeds on it and it has no serious pests); held for the owner
-- 233. Japanese pagoda tree, *Styphnolobium japonicum* (`styphnolobium-japonicum`)
-- 234. Persian ironwood, *Parrotia persica* (`parrotia-persica`)
-- 235. Hardy rubber tree, *Eucommia ulmoides* (`eucommia-ulmoides`)
-- 236. Lacebark elm, *Ulmus parvifolia* (`ulmus-parvifolia`)
-- 237. Japanese elm, *Ulmus davidiana var. japonica* (`ulmus-davidiana-japonica`)
-- 238. Bigleaf linden, *Tilia platyphyllos* (`tilia-platyphyllos`)
-- 239. Mongolian linden, *Tilia mongolica* (`tilia-mongolica`)
-- 240. Mimosa, *Albizia julibrissin* (`albizia-julibrissin`)
+- 235. Hardy rubber tree, *Eucommia ulmoides* (`eucommia-ulmoides`) — held in batch 30 (11 December 2026): its text names no animal, insect or fungus (wind-pollinated, almost free of pests, little recorded about what uses it), so there is nothing a photo could honestly show; held for the owner
 - 241. Black alder, *Alnus glutinosa* (`alnus-glutinosa`)
 - 242. Manchurian alder, *Alnus hirsuta* (`alnus-hirsuta`)
 - 243. Tatarian maple, *Acer tataricum* (`acer-tataricum`)
