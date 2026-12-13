@@ -18,11 +18,6 @@ The same applies when the session was started with a designated branch in this
 repository. That designation says where *this project's* commits go. It does
 not make this repository the default home for unrelated work.
 
-A related project of the user's, with its own repository:
-[BTV_Simulator](https://github.com/durodriguez/BTV_Simulator) — an educational
-Burlington city-simulator game. It reuses this project's build architecture and
-tree data, which makes it *adjacent*, not part of this repository.
-
 ## Default method for anything written about plants
 
 The owner's standing rule for every note, fact, description, caption or
