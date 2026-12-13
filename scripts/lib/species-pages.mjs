@@ -353,7 +353,7 @@ function yearSection(t) {
  * the files every page shares. All but the first three are optional, so a
  * page can be rendered from a taxon alone.
  */
-export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = [], range: rangeIn = null, maps = null, shared = {}, extras = null }) {
+export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = [], range: rangeIn = null, maps = null, shared = {}, extras = null, typical = null }) {
   const t = taxon;
   // A European or East Asian range is drawn only on its own map, framed to
   // it; without one, none.
@@ -384,15 +384,26 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     }).join('')}</ul>`
     : '';
 
-  const drawing = treeDrawing({ ...t, crownForm: extras?.crownForm ?? null });
+  // A genus page has no size of its own: it draws a typical one, the median
+  // of its species' on file (build-data.mjs), and says so.
+  const ownSize = !!(t.matureHeightFt && t.matureSpreadFt);
+  const stand = !ownSize && typical ? typical : null;
+  const drawing = treeDrawing({ ...t, crownForm: extras?.crownForm ?? null }, { typical: stand });
   const stats = [
     t.matureHeightFt ? `<div><dt>Mature height</dt><dd>${t.matureHeightFt} ft</dd></div>` : '',
     t.matureSpreadFt ? `<div><dt>Spread</dt><dd>${t.matureSpreadFt} ft</dd></div>` : '',
+    stand ? `<div><dt>Typical height</dt><dd>${stand.heightFt} ft</dd></div><div><dt>Spread</dt><dd>${stand.spreadFt} ft</dd></div>` : '',
     t.zones ? `<div><dt>Hardiness zones</dt><dd>${esc(t.zones)}</dd></div>` : '',
   ].join('');
+  const caption = stand
+    ? stand.of === 1
+      ? `A typical ${esc(t.common.toLowerCase())}, at the size of the one kind on file here, drawn to scale beside a person.`
+      : `A typical ${esc(t.common.toLowerCase())}, the median size of the ${stand.of} kinds on file here, drawn to scale beside a person.`
+    : t.type === 'vine' ? 'At maturity, climbing a wall, drawn to scale beside a person.'
+    : 'At maturity, drawn to scale beside a person.';
   const drawingCard = drawing
     ? `<figure class="mature">${drawing}<dl class="stats">${stats}</dl>
-      <figcaption>At maturity, drawn to scale beside a person.</figcaption></figure>`
+      <figcaption>${caption}</figcaption></figure>`
     : '';
   // Worth knowing: about the species, not the campus: the fun fact, then the
   // facts in data/facts.csv. (Until November 2026 it ended with the campus's
@@ -409,8 +420,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   const lede = t.description ? `<p class="lede">${esc(t.description)}</p>` : '';
 
   // The top of the page: the drawing of the tree at maturity, with the
-  // description and Worth knowing beside it; without a drawing (shrubs,
-  // ferns, a tree without its size on file), the two side by side.
+  // description and Worth knowing beside it; without a drawing (a page with
+  // no size on file, of its own or its genus's), the two side by side.
   const hero = drawingCard
     ? `<section class="hero">${drawingCard}<div class="hero-text">${lede}${factsBox}</div></section>`
     : `<section class="intro${factsBox ? '' : ' intro--one'}">
@@ -927,6 +938,7 @@ figure { margin: 0; }
 .td-trunk { fill: #6b4a33; }
 .td-limb { fill: none; stroke: #6b4a33; stroke-linecap: round; }
 .td-person { fill: var(--ink); opacity: .75; }
+.td-wall { fill: #e7e1d6; stroke: #cfc6b6; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .4rem; margin: .5rem 0 .3rem; }
 .stats div { background: var(--bg); border-radius: 8px; padding: .35rem .55rem; }
 .stats dt { font-size: .68rem; color: var(--dim); }

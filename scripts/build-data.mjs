@@ -308,6 +308,26 @@ const europeMapOf = (t) => {
 
 // Not for the placeholder of an unidentified plant: there is no species to describe.
 const describable = result.dataset.taxa.filter((t) => t.id !== UNKNOWN_TAXON);
+
+// A genus page ("Lilac", syringa-sp) has no size of its own; its drawing is of
+// a typical one, the median height and spread of the genus's taxa that have
+// both, of its own type where there are any (the lilac shrubs, not the tree
+// lilacs).
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+const typicalSize = new Map();
+for (const taxon of describable) {
+  if (taxon.species || (taxon.matureHeightFt && taxon.matureSpreadFt)) continue;
+  const kin = describable.filter((o) => o.genus === taxon.genus && o.id !== taxon.id && o.matureHeightFt && o.matureSpreadFt);
+  const sameType = kin.filter((o) => o.type === taxon.type);
+  const sized = sameType.length ? sameType : kin;
+  if (sized.length) {
+    typicalSize.set(taxon.id, { heightFt: median(sized.map((o) => o.matureHeightFt)), spreadFt: median(sized.map((o) => o.matureSpreadFt)), of: sized.length });
+  }
+}
 for (const taxon of describable) {
   const dir = join(speciesDir, taxon.id);
   mkdirSync(dir, { recursive: true });
@@ -316,6 +336,7 @@ for (const taxon of describable) {
     areas: [...(areasByTaxon.get(taxon.id) ?? [])].sort(),
     trees: treesByTaxon.get(taxon.id) ?? [],
     extras: extrasBuilt.extras.get(taxon.id),
+    typical: typicalSize.get(taxon.id) ?? null,
     range: rangeOf(taxon),
     maps: { campus, range: europeMapOf(taxon) },
     shared,
