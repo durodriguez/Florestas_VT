@@ -673,6 +673,14 @@ class App {
 
     this.buildCampusToggles();
 
+    // The legend starts open where there is room for it and folded to one
+    // line on a phone. Widening the window past the phone layout opens it,
+    // since there its summary is hidden and it could not be opened again.
+    const phone = window.matchMedia('(max-width: 48rem)');
+    const legendBox = $<HTMLDetailsElement>('#legend-box');
+    legendBox.open = !phone.matches;
+    phone.addEventListener('change', () => { if (!phone.matches) legendBox.open = true; });
+
     $<HTMLSelectElement>('#color-by').addEventListener('change', (e) => {
       this.colorBy = (e.target as HTMLSelectElement).value as ColorBy;
       // The list of what's in season starts open where there is room for it;
