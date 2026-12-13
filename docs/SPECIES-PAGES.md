@@ -16,22 +16,44 @@ by species, most common first.
 1. **The name**, its family and type above it, and its origin (Vermont native,
    introduced, Vermont invasive) as a badge.
 2. **The drawing**, with the description and Worth knowing (3) beside it.
-   - *The drawing* (`scripts/lib/tree-drawing.mjs`, tested): the tree at
+   - *The drawing* (`scripts/lib/tree-drawing.mjs`, tested): the plant at
      maturity, from the mature height and spread in `taxa.csv`, beside a 6 ft
-     person, with a guide every 20 ft. Every species is drawn at the same
-     scale (3.4 px to the foot), so a dogwood's frame is shorter than an
-     oak's. A trunk, its main limbs and clusters of leaves, lit from the upper
-     left, in the species' crown form from `data/crown-forms.csv`: rounded,
-     oval, pyramidal, conical, columnar, spreading, vase, weeping or tiered
-     (an old white pine's level limbs). Without one, conifers are a cone and
-     everything else an oval. Everything random is seeded by the taxon's id,
-     so a drawing is the same on every build. Only trees with both a height
-     and a spread get one.
+     person. Every page has one (since December 2026; before that only trees
+     did, and 110 pages opened without one).
+     - *Trees* are all drawn at the same scale (3.4 px to the foot, a guide
+       every 20 ft), so a dogwood's frame is shorter than an oak's. A trunk,
+       its main limbs and clusters of leaves, lit from the upper left, in the
+       species' crown form from `data/crown-forms.csv`: rounded, oval,
+       pyramidal, conical, columnar, spreading, vase, weeping or tiered (an
+       old white pine's level limbs). Without one, conifers are a cone and
+       everything else an oval.
+     - *Shrubs*: the same leaves on five to eight stems from the ground, in
+       a mound (`mounded`) unless `crown-forms.csv` gives another form.
+       Conifer shrubs (yew, juniper, mugo pine) take the evergreen greens;
+       broadleaf evergreens do not yet, as `taxa.csv` does not say which
+       shrubs keep their leaves.
+     - *Ferns* (by family) are fronds of paired leaflets, *grasses* a fountain
+       of blades under their plumes, the *banana* (Musaceae) a stem with its
+       paddle leaves and a shorter stem beside it, any *other perennial* (the
+       irises) a fan of sword leaves, and a *vine* a sheet of leaves climbing
+       a wall. These are chosen by type and family; `crown-forms.csv` can
+       name `fronds`, `fountain`, `sword`, `paddle` or `climbing` for a plant
+       that is not a tree or shrub.
+     - Anything that is not a tree and is 16 ft or under is drawn closer, in
+       a frame of 8, 16 or 20 ft (guides every 2, 4 or 5 ft) the height of a
+       tree's smallest frame, so a 2 ft fern is not a smudge. The person is
+       scaled with it.
+     - A *genus page* ("Lilac", `syringa-sp`) has no size of its own. It is
+       drawn at a typical size, the median height and spread of the genus's
+       taxa on file, of its own type where there are any, and its caption
+       and stats say so ("Typical height").
+     - Everything random is seeded by the taxon's id, so a drawing is the
+       same on every build.
    - No campus photo here: since November 2026 they are all under On campus,
      newest first. The newest one used to lead the page beside the drawing;
      the top is the drawing's, to be brought up to standard species by species.
-   - A page without a drawing (shrubs, vines, ferns, a tree without its size on
-     file) opens with the description and Worth knowing side by side.
+   - A page without a drawing (none now; one with no size of its own or its
+     genus's) opens with the description and Worth knowing side by side.
 3. **The description**, and with it **Worth knowing**: the fun fact, then the
    facts in `data/facts.csv`, about the species. Until November 2026 it ended
    with facts about the campus's own trees (the only one mapped, the largest
@@ -287,7 +309,7 @@ Files beside `taxa.csv`, read by `scripts/lib/species-extras.mjs`
 
 | File | Columns | Shown |
 | --- | --- | --- |
-| `data/crown-forms.csv` | taxon_id, crown_form | the drawing's shape |
+| `data/crown-forms.csv` | taxon_id, crown_form | the drawing's shape (a tree's or shrub's crown; for other plants, see the drawing above) |
 | `data/habitat.csv` | taxon_id, habitat, distribution, source, source_url | Where it grows wild, as *Habitat* and *Distribution*, with or without a range map |
 | `data/facts.csv` | taxon_id, fact, source, source_url, cultivars | Worth knowing, after the fun fact, in file order |
 | `data/ecology.csv` | taxon_id, heading, text, source, source_url, cultivars | Ecosystem connections: the row with no heading is the summary, then the subheads in file order ([ECOSYSTEM-CONNECTIONS.md](ECOSYSTEM-CONNECTIONS.md)) |

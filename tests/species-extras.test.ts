@@ -8,7 +8,7 @@ import { yearSummary as mjsSummary, yearTable as mjsTable } from '../scripts/lib
 // @ts-expect-error -- plain .mjs module, intentionally untyped
 import { BURLINGTON, SIZE, describeRange, inRange, project, rangeTouches, whereIn } from '../scripts/lib/range-map.mjs';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
-import { CROWN_FORMS, crownForm, treeDrawing } from '../scripts/lib/tree-drawing.mjs';
+import { CROWN_FORMS, crownForm, scaleFor, treeDrawing } from '../scripts/lib/tree-drawing.mjs';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
 import { pairSources, sourceLinks, speciesExtras, staleGaps } from '../scripts/lib/species-extras.mjs';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
@@ -86,7 +86,7 @@ describe('native range maps', () => {
   });
 });
 
-describe('the drawing of a tree at maturity', () => {
+describe('the drawing of a plant at maturity', () => {
   const tree = { id: 'acer-rubrum', common: 'Red maple', family: 'Sapindaceae', type: 'deciduous-tree', matureHeightFt: 60, matureSpreadFt: 40 };
 
   it('is the same on every build', () => {
@@ -100,9 +100,38 @@ describe('the drawing of a tree at maturity', () => {
     expect(treeDrawing(tree)).toContain('60 ft tall and 40 ft wide');
   });
 
-  it('draws only trees with a height and a spread on file', () => {
-    expect(treeDrawing({ ...tree, type: 'shrub' })).toBe('');
+  it('draws anything with a height and a spread on file, or a stand-in size', () => {
+    for (const type of ['shrub', 'perennial', 'grass', 'vine']) expect(treeDrawing({ ...tree, type })).toContain('<svg');
     expect(treeDrawing({ ...tree, matureSpreadFt: null })).toBe('');
+    const genus = { ...tree, id: 'acer-sp', common: 'Maple', matureHeightFt: null, matureSpreadFt: null };
+    expect(treeDrawing(genus)).toBe('');
+    expect(treeDrawing(genus, { typical: { heightFt: 48, spreadFt: 33, of: 30 } })).toContain('a typical maple at maturity, about 48 ft tall');
+  });
+
+  it('draws a plant under 16 ft that is not a tree closer, and the person with it', () => {
+    const fern = { id: 'adiantum-pedatum', common: 'Northern maidenhair fern', family: 'Pteridaceae', type: 'perennial', matureHeightFt: 2, matureSpreadFt: 2 };
+    expect(scaleFor(2, false)).toEqual({ px: 17, frameFt: 8, step: 2 });
+    expect(scaleFor(12, false).frameFt).toBe(16);
+    expect(scaleFor(12, true)).toEqual({ px: 3.4, frameFt: 40, step: 20 });
+    expect(scaleFor(30, false)).toEqual(scaleFor(30, true));
+    expect(treeDrawing(fern)).toContain('>8 ft</text>');
+    expect(treeDrawing(fern)).toMatch(/class="td-person" transform="matrix\(5\.0 /);
+    expect(treeDrawing(tree)).toContain('<g class="td-person"><circle');
+  });
+
+  it('gives each kind of plant its own form', () => {
+    expect(crownForm({ type: 'shrub', family: 'Oleaceae' })).toBe('mounded');
+    expect(crownForm({ type: 'shrub', family: 'Fabaceae', crownForm: 'vase' })).toBe('vase');
+    expect(crownForm({ type: 'perennial', family: 'Dryopteridaceae' })).toBe('fronds');
+    expect(crownForm({ type: 'perennial', family: 'Musaceae' })).toBe('paddle');
+    expect(crownForm({ type: 'perennial', family: 'Iridaceae' })).toBe('sword');
+    expect(crownForm({ type: 'grass', family: 'Poaceae' })).toBe('fountain');
+    expect(crownForm({ type: 'vine', family: 'Vitaceae' })).toBe('climbing');
+    // A tree cannot take a fern's form from crown-forms.csv.
+    expect(crownForm({ type: 'deciduous-tree', family: 'Sapindaceae', crownForm: 'fronds' })).toBe('oval');
+    const vine = { id: 'hedera-helix', common: 'English ivy', family: 'Araliaceae', type: 'vine', matureHeightFt: 50, matureSpreadFt: 15 };
+    expect(treeDrawing(vine)).toContain('class="td-wall"');
+    expect(treeDrawing(vine)).toContain('climbing a wall');
   });
 
   it('gives conifers a cone and other trees an oval, for now', () => {
@@ -429,8 +458,12 @@ describe('what species pages add by hand', () => {
   it('draws every crown form', () => {
     for (const form of CROWN_FORMS) {
       const svg = treeDrawing({ id: `t-${form}`, common: 'Tree', family: 'Fagaceae', type: 'deciduous-tree', matureHeightFt: 50, matureSpreadFt: 30, crownForm: form });
-      expect(svg, form).toMatch(/<ellipse cx=/);
+      expect(svg, form).toMatch(/<ellipse cx=|<path d=/);
       expect(svg, form).not.toContain('NaN');
+      // And on a small plant that is not a tree, which may take any form.
+      const small = treeDrawing({ id: `p-${form}`, common: 'Plant', family: 'Iridaceae', type: 'perennial', matureHeightFt: 4, matureSpreadFt: 3, crownForm: form });
+      expect(small, form).toMatch(/<ellipse cx=|<path d=/);
+      expect(small, form).not.toContain('NaN');
     }
   });
 
