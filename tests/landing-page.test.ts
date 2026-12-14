@@ -16,7 +16,7 @@ describe('the landing page', () => {
     expect(html).toContain('<h1>UVM Campus Trees</h1>');
     expect(html).toContain('<b>2,146</b><span>plants mapped</span>');
     expect(html).toContain('<b>129</b><span>species</span>');
-    expect(html).toContain('<b>∞</b><span>value</span>');
+    expect(html).toContain('<b class="inf">∞</b><span>value</span>');
     expect(html).not.toContain('campus areas');
   });
 
