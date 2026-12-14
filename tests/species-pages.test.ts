@@ -435,7 +435,7 @@ describe('Ecosystem connections', () => {
     };
     const html = page(taxon(), { extras: { habitat: { text: 'Woods.', distribution: 'Europe.', sources: [c] }, facts: [{ text: 'Old.', sources: [{ name: 'Smith 2001, Ecology', url: 'https://doi.org/10.1/x' }] }], ecology: cited } });
     expect(section(html)).not.toContain('<sup');
-    const list = html.slice(html.indexOf('<b>This page draws on.</b>'));
+    const list = html.slice(html.indexOf('<b>This page draws on</b>'));
     const names = [...list.matchAll(/<li>(?:<a href="([^"]+)" rel="noopener">)?([^<]+)/g)].map((m) => [m[2], m[1] ?? '']);
     // Alphabetical; a name met again is not repeated, and keeps the first link it was given.
     expect(names).toEqual([['Fire Effects Information System', 'https://www.fs.usda.gov/database/feis/x.html'], ['Morton Arboretum', 'https://mortonarb.org/x/'], ['Smith 2001, Ecology', 'https://doi.org/10.1/x']]);
