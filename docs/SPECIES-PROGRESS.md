@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 2 | 96% |
 | On campus: cultivars and forms | 11 | 6 | 95% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 144 | 98% |
+| Not yet mapped: species | 176 | 146 | 98% |
 | Not yet mapped: hybrids | 16 | 8 | 91% |
 | Not yet mapped: cultivars and forms | 89 | 51 | 94% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 336 | 97% |
+| **All** | 420 | 338 | 97% |
 
 ## Most often missing
 
-- know it by photos (4): 81 pages
+- know it by photos (4): 79 pages
 - know it by notes: 13 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
@@ -103,7 +103,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Japanese flowering crabapple** (`malus-floribunda`): know it by photos (4) (2 of 4)
 - [ ] **Korean sun pear** (`pyrus-fauriei`): know it by photos (4) (1 of 4)
 - [ ] **Lacebark elm** (`ulmus-parvifolia`): know it by photos (4) (3 of 4)
-- [ ] **Laurel oak** (`quercus-hemisphaerica`): know it by photos (4) (3 of 4)
 - [ ] **Methley plum** (`prunus-salicina-methley`): growing details (lifespan)
 - [ ] **Mongolian linden** (`tilia-mongolica`): know it by photos (4) (2 of 4)
 - [ ] **Overcup oak** (`quercus-lyrata`): know it by photos (4) (3 of 4)
@@ -111,7 +110,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Peking willow** (`salix-matsudana`): know it by photos (4) (2 of 4)
 - [ ] **Princeton Sentry ginkgo** (`ginkgo-biloba-princeton-sentry`): know it by photos (4) (3 of 4)
 - [ ] **Russian hawthorn** (`crataegus-ambigua`): know it by photos (4) (2 of 4)
-- [ ] **Shumard oak** (`quercus-shumardii`): know it by photos (4) (3 of 4)
 - [ ] **Spaeth alder** (`alnus-x-spaethii`): know it by photos (4) (2 of 4)
 - [ ] **Swedish whitebeam** (`sorbus-x-hybrida`): know it by photos (4) (3 of 4)
 - [ ] **Trident maple** (`acer-buergeranum`): know it by photos (4) (3 of 4)
