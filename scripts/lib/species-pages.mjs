@@ -88,7 +88,7 @@ export const row = (label, value) =>
  * The page around a body. `depth` counts folders below /species/; a page
  * outside it (the i-Tree page) passes `root`, its relative path to the site.
  */
-export function shell({ title, description, base, body, depth = 0, root = null, search = false, allSpecies = true, noindex = false }) {
+export function shell({ title, description, base, body, depth = 0, root = null, search = false, allSpecies = true, noindex = false, head = '' }) {
   // Relative, so the pages work under a project path (/Florestas_VT/) and at a
   // domain root alike, without the generator having to know which.
   const up = '../'.repeat(depth);
@@ -105,7 +105,7 @@ export function shell({ title, description, base, body, depth = 0, root = null, 
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" type="image/png" href="${mark}">
 <link rel="stylesheet" href="${css}">
-${search ? `<script src="${root === null ? up : `${root}species/`}search.js?v=${assetVersion()}" defer></script>\n` : ''}</head>
+${search ? `<script src="${root === null ? up : `${root}species/`}search.js?v=${assetVersion()}" defer></script>\n` : ''}${head}</head>
 <body>
 <header class="bar">
   <a class="bar-home" href="${esc(base)}"><img class="bar-mark" src="${mark}" alt="" width="30" height="30">UVM Trees</a>
@@ -384,7 +384,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
       const taken = photoTaken(p.taken);
       return `<li>
         ${shotButton(p)}
-        <span><a href="${esc(base)}?plant=${encodeURIComponent(p.id)}">${esc(p.id)}</a>${taken ? ` &middot; ${esc(taken)}` : ''}</span>
+        <span><a href="${esc(base)}explorer/?plant=${encodeURIComponent(p.id)}">${esc(p.id)}</a>${taken ? ` &middot; ${esc(taken)}` : ''}</span>
       </li>`;
     }).join('')}</ul>`
     : '';
@@ -527,7 +527,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // One row of buttons, as the map's record panel has: the map first, then
   // Wikipedia beside it.
   const buttons = [
-    t.count > 0 ? `<a class="btn" href="${esc(base)}?taxon=${encodeURIComponent(t.id)}">Show them on the map</a>` : '',
+    t.count > 0 ? `<a class="btn" href="${esc(base)}explorer/?taxon=${encodeURIComponent(t.id)}">Show them on the map</a>` : '',
     t.wikipedia ? `<a class="btn" href="${esc(t.wikipedia)}" rel="noopener">Wikipedia</a>` : '',
   ].filter(Boolean);
   const actions = buttons.length ? `<p class="actions">${buttons.join('\n    ')}</p>` : '';

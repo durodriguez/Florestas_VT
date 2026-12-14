@@ -158,7 +158,7 @@ describe('the campus on a species page', () => {
   it('draws each tree as a link to it on the map', () => {
     const frame = campusFrame(trees);
     const svg = campusSvg(frame, trees.slice(0, 1), '/Florestas_VT/');
-    expect(svg).toContain('<a href="/Florestas_VT/?plant=UVM-0001">');
+    expect(svg).toContain('<a href="/Florestas_VT/explorer/?plant=UVM-0001">');
     for (const t of trees) {
       const [x, y] = frame.xy(t.lng, t.lat);
       expect(x).toBeGreaterThanOrEqual(0);

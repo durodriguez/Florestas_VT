@@ -32,6 +32,15 @@ npm run dev          # http://localhost:5173
 
 ## What it does
 
+**Addresses** — on GitHub Pages the site lives at
+`https://durodriguez.github.io/Florestas_VT/uvmtrees/`: a landing page there,
+the map at `explorer/`, the field guide at `fieldguide/`, the species pages at
+`species/`. Every address below is relative to that. The site lived one
+folder up until December 2026; every old address forwards to its new one,
+keeping `?plant=` and the rest, so QR labels and shared links keep working
+(see [docs/DEPLOY.md](docs/DEPLOY.md)).
+
+
 **Map** — plant markers over three keyless basemaps (OpenStreetMap,
 Esri satellite, Esri topographic) — no API key, no account. Markers scale with trunk diameter, and can be
 colored by plant type, origin, condition or campus area, with a matching

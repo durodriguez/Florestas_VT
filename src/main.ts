@@ -92,7 +92,7 @@ class App {
       },
     });
 
-    document.title = dataset.config.siteName;
+    document.title = `Map Explorer — ${dataset.config.siteName}`;
     $('#site-name').textContent = dataset.config.shortName;
     $('#site-tagline').textContent = dataset.config.tagline;
 
@@ -478,7 +478,7 @@ class App {
         <span class="tour-pick-meta">${t.stops.length} stops &middot; about ${mi < 0.95 ? mi.toFixed(1) : Math.round(mi)} mi from stop to stop</span>
         <span class="tour-pick-desc">${prose(t.description)}</span>
       </button>
-      <a class="tour-walk" href="fieldguide/?tour=${encodeURIComponent(t.id)}">Walk it with the field guide, stop by stop &rsaquo;</a></li>`;
+      <a class="tour-walk" href="${BASE}fieldguide/?tour=${encodeURIComponent(t.id)}">Walk it with the field guide, stop by stop &rsaquo;</a></li>`;
     }).join('');
   }
 

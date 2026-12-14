@@ -19,6 +19,7 @@ import { speciesExtras, staleGaps } from './lib/species-extras.mjs';
 import { campusFrame, campusBaseSvg } from './lib/campus-map.mjs';
 import { renderItreePage } from './lib/itree-page.mjs';
 import { renderAboutSourcesPage } from './lib/about-sources-page.mjs';
+import { renderLandingPage, LANDING_PHOTOS } from './lib/landing-page.mjs';
 import { collectionHealth } from './lib/health.mjs';
 import { reviewSubmission } from './lib/review.mjs';
 import { SPECIES_SEARCH_JS } from './lib/species-search.mjs';
@@ -397,6 +398,28 @@ const aboutDir = join(root, 'public', 'about-sources');
 mkdirSync(aboutDir, { recursive: true });
 writeFileSync(join(aboutDir, 'index.html'), renderAboutSourcesPage({ base: siteBase, config }));
 
+// ---- the landing page ---------------------------------------------------------
+// The front page, at the top of the site: what the inventory is and a card
+// for each tool (scripts/lib/landing-page.mjs). Its counts are the ones the
+// map and the species index show: plants standing on the map, species with
+// at least one of them, and the campus areas they stand in.
+{
+  const areas = new Set(standing.map((t) => t.campus).filter(Boolean));
+  for (const p of LANDING_PHOTOS) {
+    if (!result.dataset.taxa.some((t) => t.id === p.taxon)) console.warn(`  ! landing page photo ${p.file}: no taxon ${p.taxon}`);
+  }
+  writeFileSync(join(root, 'public', 'index.html'), renderLandingPage({
+    counts: {
+      plants: standing.length,
+      species: describable.filter((t) => t.count > 0).length,
+      areas: areas.size,
+    },
+    tours: result.dataset.tours.map((t) => ({ id: t.id, name: t.name, stops: t.stops.length })),
+    base: siteBase,
+    config,
+  }));
+}
+
 // ---- collection health ------------------------------------------------------
 // Diversity, pest exposure, origin, condition and survey progress (health.mjs),
 // for the steward console's Collection health section. The console is for
@@ -489,4 +512,5 @@ console.log(`  public/field/species.json ${kb(speciesJson)}  (${species.length} 
 console.log(`  public/field/trees.json   ${kb(treesJson)}  (${trees.length} mapped trees to match against)`);
 console.log(`  public/species/           ${result.dataset.taxa.length} species pages + an index`);
 if (result.dataset.itree) console.log('  public/itree/             the i-Tree estimates page');
+console.log('  public/index.html         the landing page');
 console.log(`  data version              ${version}`);
