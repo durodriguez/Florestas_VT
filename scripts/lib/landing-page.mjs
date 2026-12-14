@@ -117,7 +117,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
     <div>
       <p class="eyebrow">${esc(config.institution)}</p>
       <h1>UVM Campus Trees</h1>
-      <p class="lede">Every tree, shrub and vine mapped on campus, from the giants of the University Green to the white pines of Redstone. Find one on the map, learn to recognize it, or take a walk.</p>
+      <p class="lede">From the giants of the University Green to the white pines of Redstone. Explore them on the map, learn to recognize their traits, or follow a guided walk.</p>
       <ul class="lp-stats">
         <li><b>${n(counts.plants)}</b><span>plants mapped</span></li>
         <li><b>${n(counts.species)}</b><span>species</span></li>
@@ -130,7 +130,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
   </div>
 </section>
 <section class="lp-why">
-  <h2>Why the trees matter</h2>
+  <h2>Why our trees matter</h2>
   <div class="cols">
     <p>Trees are a large part of what makes the UVM campus what it is. American elms once arched over the University Green, until Dutch elm disease took most of them in the 1960s and 70s. What grows here now is a mix of Vermont natives and trees from Europe and Asia, from the old silver maples and red oaks on the Green to the white pines of Redstone.</p>
     <p>They earn their place. Trees shade buildings and paths and cool the air around them on hot days. Their crowns catch rain and their roots help it soak into the ground before it reaches the storm drains, and they give birds, insects and other animals food and shelter.</p>
