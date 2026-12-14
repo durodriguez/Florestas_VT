@@ -210,7 +210,7 @@ function tourBar(s: TourStop): string {
         <button type="button" class="tour-btn" data-tour-go="prev" ${s.prev ? '' : 'disabled'}>&lsaquo; Previous</button>
         ${s.next
           ? `<button type="button" class="tour-btn tour-btn--next" data-tour-go="next">Next: ${escapeHtml(s.next.taxon.common)}${s.toNext === null ? '' : `, ${Math.round(s.toNext)} m`} &rsaquo;</button>`
-          : '<button type="button" class="tour-btn tour-btn--next" data-tour-go="end">End of the tour</button>'}
+          : '<button type="button" class="tour-btn tour-btn--next" data-tour-go="end">End of the walk</button>'}
       </div>
     </div>`;
 }

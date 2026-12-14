@@ -20,10 +20,10 @@ describe('the landing page', () => {
   });
 
   it('links each tool relatively, so it works under any base', () => {
-    for (const href of ['explorer/', 'fieldguide/', 'species/', 'fieldguide/?tab=tours', 'fieldguide/?tour=giants-of-the-green', 'about-sources/']) {
+    for (const href of ['explorer/', 'fieldguide/', 'species/', 'fieldguide/?tab=walks', 'fieldguide/?walk=giants-of-the-green', 'about-sources/']) {
       expect(html).toContain(`href="${href}"`);
     }
-    expect(html).toContain('<a href="fieldguide/?tour=giants-of-the-green">Giants of the Green</a>: 10 stops');
+    expect(html).toContain('<a href="fieldguide/?walk=giants-of-the-green">Giants of the Green</a>: 10 stops');
     expect(html).toContain('mailto:trees@example.edu');
   });
 
