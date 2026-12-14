@@ -128,8 +128,8 @@ describe('renderSpeciesPage', () => {
     });
     const at = (s: string) => html.indexOf(s);
     // The illustration leads, in the band with the name; no campus photo there.
-    const band = html.slice(at('<section class="sp-band">'), at('</section>'));
-    expect(at('<section class="sp-band">')).toBeGreaterThan(-1);
+    const band = html.slice(at('<section class="hero">'), at('</section>'));
+    expect(at('<section class="hero">')).toBeGreaterThan(-1);
     expect(band).toContain('class="plate"');
     expect(band).not.toContain('uvm.edu/photos');
     expect(at('class="lead"')).toBe(-1);
@@ -145,15 +145,15 @@ describe('renderSpeciesPage', () => {
 
   it('leads with the illustration from R2, in a band with the name and sizes', () => {
     const html = page(taxon({ matureHeightFt: 60, matureSpreadFt: 40 }));
-    const band = html.slice(html.indexOf('<section class="sp-band">'), html.indexOf('</section>'));
-    expect(band).toContain('<h1>');
+    const band = html.slice(html.indexOf('<section class="hero">'), html.indexOf('</section>'));
+    expect(html.indexOf('<h1>')).toBeLessThan(html.indexOf('<section class="hero">'));
     expect(band).toContain('<dt>Mature height</dt><dd>60 ft</dd>');
     expect(band).toContain('src="https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/webp/tilia-cordata.webp"');
     // Until the WebP is uploaded, the full plate stands in.
     expect(band).toContain("this.src='https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/tilia-cordata.png'");
     expect(band).not.toContain('<svg');
     // The description and Worth knowing follow the band.
-    expect(html.indexOf('class="intro')).toBeGreaterThan(html.indexOf('<section class="sp-band">'));
+    expect(band).toContain('class="hero-text"');
   });
 
   it('sets figures flush, so Know it by\'s tiles keep their full width', () => {

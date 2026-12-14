@@ -563,17 +563,16 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     : '';
 
   const body = `<main class="page sp">
-  <section class="sp-band">
-    <header class="sp-head">
-      ${kicker ? `<p class="kicker">${kicker}</p>` : ''}
-      <h1>${esc(t.common)}</h1>
-      <p class="sci">${sciHtml(t)}</p>
-      ${origin ? `<p class="badge badge--${esc(t.origin)}">${esc(origin)}</p>` : ''}
-      ${stats ? `<dl class="stats">${stats}</dl>${standNote}` : ''}
-    </header>
-    ${plate}
+  <header class="sp-head">
+    ${kicker ? `<p class="kicker">${kicker}</p>` : ''}
+    <h1>${esc(t.common)}</h1>
+    <p class="sci">${sciHtml(t)}</p>
+    ${origin ? `<p class="badge badge--${esc(t.origin)}">${esc(origin)}</p>` : ''}
+  </header>
+  <section class="hero">
+    <div class="mature">${plate}${stats ? `<dl class="stats">${stats}</dl>${standNote}` : ''}</div>
+    <div class="hero-text">${lede}${factsBox}</div>
   </section>
-  ${intro}
 
   ${knowItBy(t, extras?.photos, credits, extras?.know)}
   ${whichOne(t, extras?.kin, credits)}
@@ -926,26 +925,16 @@ h2 {
 .badge--vermont-native { background: var(--mint); color: var(--green-light); }
 .badge--vermont-invasive { background: #fbe3dc; color: #7a2410; }
 
-/* The band at the top (since December 2026): the paper of the illustration
-   run the width of the window, the name and sizes on the left, the plate on
-   the right; the plate first on a phone. Paper and ink stay light in dark
-   mode, as a printed plate would. The border-image paints the band past the
-   page's column without widening the page. */
-.sp-band {
-  --band-ink: #1b201d; --band-dim: #5d665f; --band-rule: #dcd6c8;
-  display: grid; grid-template-columns: 1fr 26rem; gap: 2rem; align-items: center;
-  margin: -1.5rem 0 0; padding: 1.8rem 0; color: var(--band-ink);
-  border-image: conic-gradient(${PLATE_PAPER} 0 0) fill 0 // 0 100vw;
-  border-bottom: 1px solid var(--border);
-}
-.sp-band .kicker, .sp-band .sci { color: var(--band-dim); }
-.sp-band .sp-head h1 { margin-bottom: .1rem; }
-.sp-band .badge:not(.badge--vermont-native):not(.badge--vermont-invasive) { background: #efe7d6; color: #6b4f12; }
-.sp-band .badge--vermont-native { background: #e1efe5; color: #1f6f4a; }
-.sp-band .stats { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--band-rule); }
-.sp-band .stats dt { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--band-dim); }
-.sp-band .stats dd { margin: .1rem 0 0; font-weight: 700; font-size: 1.35rem; }
-.stand-note { margin: .5rem 0 0; font-size: .78rem; color: var(--band-dim); }
+/* v2 (preview): the illustration in a card on the left, its sizes under it,
+   the description and Worth knowing beside it. */
+.hero { display: grid; grid-template-columns: 22rem 1fr; gap: 1.6rem; margin-top: 1.4rem; align-items: start; }
+.hero-text .worth { margin-top: 1.3rem; }
+.mature { background: ${PLATE_PAPER}; border-radius: 14px; padding: .8rem; color: #1b201d; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .4rem; margin: .5rem 0 .1rem; }
+.stats div { background: #fff; border-radius: 8px; padding: .35rem .55rem; }
+.stats dt { font-size: .68rem; color: #5d665f; }
+.stats dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.stand-note { margin: .4rem 0 0; font-size: .78rem; color: #5d665f; }
 /* Every figure on the page (Know it by's tiles, the maps, the plate) sits
    flush: the browser's default 40 px side margins would shrink them. */
 figure { margin: 0; }
@@ -1050,8 +1039,8 @@ figure { margin: 0; }
 @media (max-width: 48rem) {
   .sp-head h1 { font-size: 1.9rem; }
   .intro, .wild, .oncampus { grid-template-columns: 1fr; }
-  .sp-band { grid-template-columns: 1fr; gap: .6rem; padding: .6rem 0 1.4rem; }
-  .sp-band .plate { order: -1; max-width: 26rem; width: 100%; margin: 0 auto; }
+  .hero { grid-template-columns: 1fr; }
+  .mature { max-width: 26rem; width: 100%; margin: 0 auto; }
   .parts { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
   .campus { max-width: 15rem; }
 }
