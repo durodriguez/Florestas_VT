@@ -27,10 +27,14 @@ import { yearTable, yearSummary, MONTH_NAMES } from './year.mjs';
 import { describeRange, rangeSvg } from './range-map.mjs';
 import { campusSvg } from './campus-map.mjs';
 import { GROWTH_INCHES } from './vocab.mjs';
+import { plainProse, proseHtml } from './sci-names.mjs';
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/** A prose value from the data files, with its *marked* scientific names in italics (sci-names.mjs). */
+const prose = (s) => proseHtml(s, esc);
 
 const MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /**
@@ -187,10 +191,10 @@ function addSources(refs, sources = []) {
 function sourceList(found) {
   if (!found.length) return '';
   // Alphabetical, as a reading list is: no one source put first.
-  const refs = [...found].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  const refs = [...found].sort((a, b) => plainProse(a.name).localeCompare(plainProse(b.name), 'en', { sensitivity: 'base' }));
   return `<section class="credits" aria-labelledby="sources-head">
     <p id="sources-head"><b>This page draws on.</b></p>
-    <ul class="drawn-on">${refs.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</li>`).join('')}</ul>
+    <ul class="drawn-on">${refs.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${prose(s.name)}</a>` : prose(s.name)}</li>`).join('')}</ul>
     <p class="credit-line">How these pages are written and checked: <a href="../../about-sources/">About our sources</a>.</p>
   </section>`;
 }
@@ -249,7 +253,7 @@ function defaultTiles(t, photos) {
   const cones = t.family === 'Pinaceae' || t.family === 'Cupressaceae';
   const when = (color, months) => [titleCase(color), monthRange(months)].filter(Boolean).map(esc).join(' &middot; ');
   return [
-    { key: 'bark', def: true, label: 'Bark', parts: ['bark'], says: esc(t.bark) },
+    { key: 'bark', def: true, label: 'Bark', parts: ['bark'], says: prose(t.bark) },
     { key: 'leaves', def: true, label: needles ? 'Needles' : 'Leaves', parts: ['leaves'], says: leafCaption(t) },
     { key: 'flowers', def: true, label: cones ? 'Pollen cones' : 'Flowers', parts: ['flowers'], says: when(t.flowerColor, t.flowerMonths) },
     { key: 'fruit', def: true, label: cones ? 'Cones' : t.genus === 'Quercus' ? 'Acorns' : 'Fruit', parts: ['fruit'], says: when(t.fruitColor, t.fruitMonths) },
@@ -272,7 +276,7 @@ export function chooseTiles(t, photos, know) {
   for (const k of know) {
     const ok = k.parts.every((p) => photos[p] && (!k.inherited || photos[p].inherited));
     if (ok) {
-      tiles.push({ label: k.label, parts: k.parts, says: esc(k.text), inherited: k.inherited, sources: k.sources });
+      tiles.push({ label: k.label, parts: k.parts, says: prose(k.text), inherited: k.inherited, sources: k.sources });
       k.parts.forEach((p) => used.add(p));
       continue;
     }
@@ -415,14 +419,14 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // own, campusFacts: the only one mapped, the largest trunk measured.)
   // A cultivar's page adds its species' facts marked as holding for it too
   // (facts.csv's cultivars column), under a line saying whose they are.
-  const facts = [t.funFact ? esc(t.funFact) : '', ...added.map((f) => esc(f.text))].filter(Boolean);
-  const fromSpecies = (extras?.speciesFacts ?? []).map((f) => esc(f.text));
+  const facts = [t.funFact ? prose(t.funFact) : '', ...added.map((f) => prose(f.text))].filter(Boolean);
+  const fromSpecies = (extras?.speciesFacts ?? []).map((f) => prose(f.text));
   const list = (items) => `<ul>${items.map((f) => `<li>${f}</li>`).join('')}</ul>`;
   const factsBox = facts.length || fromSpecies.length
     ? `<aside class="worth"><h2>Worth knowing</h2>${facts.length ? list(facts) : ''}${fromSpecies.length
       ? `<p class="worth-of">Of the species, <i>${esc(`${t.genus} ${t.species}`)}</i>:</p>${list(fromSpecies)}` : ''}</aside>`
     : '';
-  const lede = t.description ? `<p class="lede">${esc(t.description)}</p>` : '';
+  const lede = t.description ? `<p class="lede">${prose(t.description)}</p>` : '';
 
   // Where it grows wild, as a field guide has it: Habitat (the ground and
   // light it grows in) and Distribution (where in the world), from
@@ -434,8 +438,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   const habitatText = habitat?.text ?? '';
   const distributionText = habitat?.distribution || (range ? describeRange(range.where) : '');
   const growing = [
-    habitatText ? `<h3>Habitat</h3><p>${esc(habitatText)}</p>` : '',
-    distributionText ? `<h3>Distribution</h3><p>${esc(distributionText)}</p>` : '',
+    habitatText ? `<h3>Habitat</h3><p>${prose(habitatText)}</p>` : '',
+    distributionText ? `<h3>Distribution</h3><p>${prose(distributionText)}</p>` : '',
   ].join('\n      ');
   // A cultivar's or variety's habitat and range are its species', said once.
   const ofSpecies = (t.cultivar || t.infra) && (habitat?.inherited || range)
@@ -492,17 +496,17 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   }
   const ecoPhotos = (heading) => (ecology.photos ?? []).filter((p) => p.heading === heading).map((p) => {
     const { big, smallW, bigW } = photoSizes(p);
-    return `<figure class="eco-photo eco-photo--${p.side}"><button type="button" class="shot-open" aria-label="Show the photo of the ${esc(p.caption.toLowerCase())} full size" data-full="${esc(big)}" data-credit="${esc(`${p.caption}. Photo: ${p.author}, ${p.license}, ${p.site}`)}">
-        <img src="${esc(p.image)}" srcset="${esc(p.image)} ${smallW}w, ${esc(big)} ${bigW}w" sizes="(max-width: 34rem) 33vw, 16rem" alt="${esc(p.caption)}" loading="lazy">
-      </button><figcaption>${esc(p.caption)}${footnote(credits, esc(p.caption), p)}</figcaption></figure>`;
+    return `<figure class="eco-photo eco-photo--${p.side}"><button type="button" class="shot-open" aria-label="Show the photo of the ${esc(plainProse(p.caption).toLowerCase())} full size" data-full="${esc(big)}" data-credit="${esc(`${plainProse(p.caption)}. Photo: ${p.author}, ${p.license}, ${p.site}`)}">
+        <img src="${esc(p.image)}" srcset="${esc(p.image)} ${smallW}w, ${esc(big)} ${bigW}w" sizes="(max-width: 34rem) 33vw, 16rem" alt="${esc(plainProse(p.caption))}" loading="lazy">
+      </button><figcaption>${prose(p.caption)}${footnote(credits, prose(p.caption), p)}</figcaption></figure>`;
   }).join('');
   const ecologySection = () => ecology
     ? `<h2>Ecosystem connections</h2>
   ${ecology.inherited ? `<p class="note of-species">For <i>${esc(`${t.genus} ${t.species}`)}</i>, the species this was selected from.</p>` : ''}
   <section class="wild wild--text eco">
     <div>
-      ${ecoPhotos('')}<p>${esc(ecology.summary)}</p>
-      ${ecology.sections.map((x) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('\n      ')}
+      ${ecoPhotos('')}<p>${prose(ecology.summary)}</p>
+      ${ecology.sections.map((x) => `${ecoPhotos(x.heading)}<h3>${esc(x.heading)}</h3><p>${prose(x.text)}</p>`).join('\n      ')}
     </div>
   </section>`
     : '';
@@ -539,12 +543,12 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     row('Fall color', esc(titleCase(t.fallColor))),
     row('Mature height', t.matureHeightFt === null ? '' : `${t.matureHeightFt} ft`),
     row('Mature spread', t.matureSpreadFt === null ? '' : `${t.matureSpreadFt} ft`),
-    row('Lifespan', esc(t.lifespan ?? '')),
+    row('Lifespan', prose(t.lifespan ?? '')),
     row('Growth', t.growth ? `${esc(sentenceCase(t.growth))} (${esc(GROWTH_INCHES[t.growth] ?? '')})` : ''),
-    row('Bark', esc(t.bark)),
-    row('Soil', esc(t.soil)),
+    row('Bark', prose(t.bark)),
+    row('Soil', prose(t.soil)),
     row('Light', esc(sentenceCase(t.light ?? ''))),
-    row('Pests and disease', esc(t.pests)),
+    row('Pests and disease', prose(t.pests)),
     row('Hardiness zones', esc(t.zones)),
   ].join('');
 
@@ -603,7 +607,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
 
   return shell({
     title: `${t.common} (${t.sci}) — ${config.siteName}`,
-    description: t.description || `${t.common}, ${t.sci}, on the ${config.institution} campus.`,
+    description: plainProse(t.description) || `${t.common}, ${t.sci}, on the ${config.institution} campus.`,
     base, body, depth: 1, search: true,
   });
 }

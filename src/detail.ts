@@ -4,6 +4,10 @@ import { ORIGIN_LABELS, TYPE_LABELS } from './palette';
 import { photoSeries, photoTaken, photoUrl, plateUrl } from './photos';
 import { championPoints } from './notable';
 import { measuredOn, whenText } from './measured';
+import { proseHtml } from '../scripts/lib/sci-names.mjs';
+
+/** Prose from the data files: escaped, with *marked* scientific names in italics. */
+const prose = (s: string): string => proseHtml(s, escapeHtml);
 
 const MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -149,12 +153,12 @@ function aboutTaxon(t: Taxon, countOnCampus = true): string {
       ${row('Fall color', titleCase(t.fallColor))}
       ${row('Mature height', numOr(t.matureHeightFt, ' ft'))}
       ${row('Mature spread', numOr(t.matureSpreadFt, ' ft'))}
-      ${row('Lifespan', t.lifespan ? escapeHtml(t.lifespan) : null)}
+      ${row('Lifespan', t.lifespan ? prose(t.lifespan) : null)}
       ${row('Growth', t.growth ? `${sentenceCase(t.growth)} (${GROWTH_INCHES[t.growth] ?? ''})` : null)}
-      ${row('Bark', t.bark ? escapeHtml(t.bark) : null)}
-      ${row('Soil', t.soil ? escapeHtml(t.soil) : null)}
+      ${row('Bark', t.bark ? prose(t.bark) : null)}
+      ${row('Soil', t.soil ? prose(t.soil) : null)}
       ${row('Light', t.light ? sentenceCase(t.light) : null)}
-      ${row('Pests and disease', t.pests ? escapeHtml(t.pests) : null)}
+      ${row('Pests and disease', t.pests ? prose(t.pests) : null)}
       ${row('Hardiness zones', t.zones)}
       ${countOnCampus ? row('On campus', mapped) : ''}
     </dl>
@@ -201,7 +205,7 @@ function tourBar(s: TourStop): string {
   return `
     <div class="tour-bar">
       <p class="tour-bar-head"><strong>${escapeHtml(s.tour.name)}</strong> &middot; Stop ${s.index + 1} of ${s.tour.stops.length}</p>
-      ${note ? `<p class="tour-bar-note">${escapeHtml(note)}</p>` : ''}
+      ${note ? `<p class="tour-bar-note">${prose(note)}</p>` : ''}
       <div class="tour-bar-nav">
         <button type="button" class="tour-btn" data-tour-go="prev" ${s.prev ? '' : 'disabled'}>&lsaquo; Previous</button>
         ${s.next
@@ -268,10 +272,10 @@ export function renderDetail(plant: Plant, dataset: Dataset, base: string, stop?
     ${removed}
     ${photo}
     ${plant.story ? `<p class="detail-story">${escapeHtml(plant.story)}</p>` : ''}
-    ${t.description ? `<p class="detail-desc"><strong>Description:</strong> ${escapeHtml(t.description)}</p>` : ''}
+    ${t.description ? `<p class="detail-desc"><strong>Description:</strong> ${prose(t.description)}</p>` : ''}
     ${t.funFact ? `<details class="detail-fact">
       <summary>Fun fact</summary>
-      <p>${escapeHtml(t.funFact)}</p>
+      <p>${prose(t.funFact)}</p>
     </details>` : ''}
     ${dedication}
 
@@ -400,10 +404,10 @@ export function renderCityDetail(tree: CityTree, base: string): string {
       boundary. It is the city's tree, not part of the UVM collection.
     </p>
 
-    ${t.description ? `<p class="detail-desc"><strong>Description:</strong> ${escapeHtml(t.description)}</p>` : ''}
+    ${t.description ? `<p class="detail-desc"><strong>Description:</strong> ${prose(t.description)}</p>` : ''}
     ${t.funFact ? `<details class="detail-fact">
       <summary>Fun fact</summary>
-      <p>${escapeHtml(t.funFact)}</p>
+      <p>${prose(t.funFact)}</p>
     </details>` : ''}
 
     <h3 class="detail-section">This tree</h3>

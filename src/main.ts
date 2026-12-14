@@ -17,6 +17,10 @@ import { initPanelSplit } from './panel-split';
 import { SHARE_BUTTON, renderShareMenu } from './share';
 import type { CityTree, ColorBy, Dataset, FilterState, Plant, Tour } from './types';
 import type { TreeDisplay } from './tree-display';
+import { proseHtml } from '../scripts/lib/sci-names.mjs';
+
+/** Prose from the data files: escaped, with *marked* scientific names in italics. */
+const prose = (s: string): string => proseHtml(s, escapeHtml);
 
 const BASE = import.meta.env.BASE_URL;
 const MAX_RESULTS_RENDERED = 250;
@@ -471,7 +475,7 @@ class App {
       return `<li><button type="button" class="tour-pick" data-tour="${escapeHtml(t.id)}">
         <span class="tour-pick-name">${escapeHtml(t.name)}</span>
         <span class="tour-pick-meta">${t.stops.length} stops &middot; about ${mi < 0.95 ? mi.toFixed(1) : Math.round(mi)} mi from stop to stop</span>
-        <span class="tour-pick-desc">${escapeHtml(t.description)}</span>
+        <span class="tour-pick-desc">${prose(t.description)}</span>
       </button>
       <a class="tour-walk" href="fieldguide/?tour=${encodeURIComponent(t.id)}">Walk it with the field guide, stop by stop &rsaquo;</a></li>`;
     }).join('');

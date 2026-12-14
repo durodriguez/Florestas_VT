@@ -15,6 +15,7 @@ import 'leaflet/dist/leaflet.css';
 import './styles.css';
 
 import L from 'leaflet';
+import { proseHtml } from '../../scripts/lib/sci-names.mjs';
 import { loadData } from '../data';
 import { basemaps } from '../basemaps';
 import { notableFacts } from '../notable';
@@ -42,6 +43,8 @@ const NEAR_START_M = 150;
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+/** Prose from the data files: escaped, with *marked* scientific names in italics. */
+const prose = (s: string): string => proseHtml(s, esc);
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 let dataset: Dataset;
@@ -364,7 +367,7 @@ function renderTourList(): void {
     return `<li><button type="button" class="fg-tour" data-tour="${esc(t.id)}">
       <b>${esc(t.name)}</b>
       <span class="fg-tour-meta">${t.stops.length} stops · about ${miles(t.lengthM)} mi from stop to stop${esc(from)}</span>
-      <span class="fg-tour-desc">${esc(t.description)}</span>
+      <span class="fg-tour-desc">${prose(t.description)}</span>
     </button></li>`;
   }).join('');
 }
@@ -446,7 +449,7 @@ function renderWalk(): void {
     </div>
     <button type="button" class="fg-card fg-card--stop" data-plant="${esc(p.id)}">
       <span class="fg-thumb">${thumb(p)}</span>
-      <span class="fg-card-text"><b>${esc(p.taxon.common)}</b>${note ? `<span class="fg-note">${esc(note)}</span>` : ''}${fromYou}</span>
+      <span class="fg-card-text"><b>${esc(p.taxon.common)}</b>${note ? `<span class="fg-note">${prose(note)}</span>` : ''}${fromYou}</span>
     </button>
     ${offer}
     <div class="fg-walk-nav">
@@ -538,8 +541,8 @@ function openTree(p: Plant, how: Hist = 'push'): void {
         </table>
         ${summary ? `<p class="fg-summary">${esc(summary)}</p>` : ''}
         <p class="fg-note">Table shows typical months for this species.</p>`}
-      ${t.description ? `<h2>Look for</h2><p>${esc(t.description)}</p>` : ''}
-      ${t.funFact ? `<details class="fg-fun"><summary>Did you know?</summary><p>${esc(t.funFact)}</p></details>` : ''}
+      ${t.description ? `<h2>Look for</h2><p>${prose(t.description)}</p>` : ''}
+      ${t.funFact ? `<details class="fg-fun"><summary>Did you know?</summary><p>${prose(t.funFact)}</p></details>` : ''}
       ${p.dedicationLabel ? `<h2>Dedication plaque</h2><p class="fg-plaque">${esc(p.dedicationLabel)}</p>` : ''}
       ${others.length ? `
         <h2>Others of its kind</h2>
@@ -598,7 +601,7 @@ function tourBar(p: Plant): string {
     const next = n === null ? undefined : walking.stops[n];
     return `<div class="fg-tourbar">
       <p><b>${esc(walking.tour.name)}</b> · Stop ${i + 1} of ${walking.stops.length}</p>
-      ${note ? `<p>${esc(note)}</p>` : ''}
+      ${note ? `<p>${prose(note)}</p>` : ''}
       ${next ? `<button type="button" class="fg-step fg-step--next" data-next="${n}">Next: ${esc(next.taxon.common)}, ${esc(stepText(step(p, next)))} &rsaquo;</button>` : '<p><b>The last stop.</b></p>'}
     </div>`;
   }
@@ -607,7 +610,7 @@ function tourBar(p: Plant): string {
   if (!on) return '';
   const i = on.stops.findIndex((s) => s.plantId === p.id);
   return `<div class="fg-tourbar">
-    <p>Stop ${i + 1} of ${on.stops.length} on <b>${esc(on.name)}</b>. ${esc(on.stops[i]!.note)}</p>
+    <p>Stop ${i + 1} of ${on.stops.length} on <b>${esc(on.name)}</b>. ${prose(on.stops[i]!.note)}</p>
     <button type="button" class="fg-step" data-walk="${esc(on.id)}" data-stop="${i}">Walk the tour from here &rsaquo;</button>
   </div>`;
 }
