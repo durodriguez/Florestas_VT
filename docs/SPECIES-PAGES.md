@@ -13,47 +13,34 @@ by species, most common first.
 
 ## What a page shows, in order
 
-1. **The name**, its family and type above it, and its origin (Vermont native,
-   introduced, Vermont invasive) as a badge.
-2. **The drawing**, with the description and Worth knowing (3) beside it.
-   - *The drawing* (`scripts/lib/tree-drawing.mjs`, tested): the plant at
-     maturity, from the mature height and spread in `taxa.csv`, beside a 6 ft
-     person. Every page has one (since December 2026; before that only trees
-     did, and 110 pages opened without one).
-     - *Trees* are all drawn at the same scale (3.4 px to the foot, a guide
-       every 20 ft), so a dogwood's frame is shorter than an oak's. A trunk,
-       its main limbs and clusters of leaves, lit from the upper left, in the
-       species' crown form from `data/crown-forms.csv`: rounded, oval,
-       pyramidal, conical, columnar, spreading, vase, weeping or tiered (an
-       old white pine's level limbs). Without one, conifers are a cone and
-       everything else an oval.
-     - *Shrubs*: the same leaves on five to eight stems from the ground, in
-       a mound (`mounded`) unless `crown-forms.csv` gives another form.
-       Conifer shrubs (yew, juniper, mugo pine) take the evergreen greens;
-       broadleaf evergreens do not yet, as `taxa.csv` does not say which
-       shrubs keep their leaves.
-     - *Ferns* (by family) are fronds of paired leaflets, *grasses* a fountain
-       of blades under their plumes, the *banana* (Musaceae) a stem with its
-       paddle leaves and a shorter stem beside it, any *other perennial* (the
-       irises) a fan of sword leaves, and a *vine* a sheet of leaves climbing
-       a wall. These are chosen by type and family; `crown-forms.csv` can
-       name `fronds`, `fountain`, `sword`, `paddle` or `climbing` for a plant
-       that is not a tree or shrub.
-     - Anything that is not a tree and is 16 ft or under is drawn closer, in
-       a frame of 8, 16 or 20 ft (guides every 2, 4 or 5 ft) the height of a
-       tree's smallest frame, so a 2 ft fern is not a smudge. The person is
-       scaled with it.
-     - A *genus page* ("Lilac", `syringa-sp`) has no size of its own. It is
-       drawn at a typical size, the median height and spread of the genus's
-       taxa on file, of its own type where there are any, and its caption
-       and stats say so ("Typical height").
-     - Everything random is seeded by the taxon's id, so a drawing is the
-       same on every build.
+1. **The band** (since December 2026): a cream band the width of the window,
+   in the paper colour of the illustrations. On the left the name, its family
+   and type above it, its origin (Vermont native, introduced, Vermont
+   invasive) as a badge, and under a rule the mature height, spread and
+   hardiness zones. On the right **the illustration**. On a phone the
+   illustration comes first, the name and sizes under it. The band's paper
+   and ink stay light in dark mode, as a printed plate would.
+   - *The illustration* (`scripts/lib/illustrations.mjs`): one watercolour
+     plate per taxon, 419 in all, kept out of the repository in a public
+     Cloudflare R2 bucket and named by taxon id. `<id>.png` is the original,
+     1752 x 2336 with the plant's names lettered at its foot (about 3.5 MB).
+     The page loads `webp/<id>.webp`, made by
+     `scripts/illustrations-webp.py`: the plate cut square above its
+     lettering (the page sets the name itself), padded either side with the
+     paper colour, 1200 px, about 150 KB. Until a WebP is uploaded the page
+     falls back to the PNG, cropped square by CSS.
+   - A new taxon needs both files in the bucket: its plate, and its WebP made
+     with the script and uploaded to `webp/`.
+   - A *genus page* ("Lilac", `syringa-sp`) has no size of its own. It shows
+     a typical one, the median height and spread of the genus's taxa on file,
+     of its own type where there are any, labelled "Typical height" with a
+     line saying what it is the median of.
+   - This replaced the drawing of the plant at maturity beside a 6 ft person
+     (`scripts/lib/tree-drawing.mjs`, December 2026 and before). The module
+     and its tests are kept, but no page uses it now.
    - No campus photo here: since November 2026 they are all under On campus,
-     newest first. The newest one used to lead the page beside the drawing;
-     the top is the drawing's, to be brought up to standard species by species.
-   - A page without a drawing (none now; one with no size of its own or its
-     genus's) opens with the description and Worth knowing side by side.
+     newest first.
+2. Under the band, **the description** with **Worth knowing** (3) beside it.
 3. **The description**, and with it **Worth knowing**: the fun fact, then the
    facts in `data/facts.csv`, about the species. Until November 2026 it ended
    with facts about the campus's own trees (the only one mapped, the largest
