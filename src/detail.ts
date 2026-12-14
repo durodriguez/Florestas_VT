@@ -230,7 +230,7 @@ export function renderDetail(plant: Plant, dataset: Dataset, base: string, stop?
       const u = plateUrl(t.id);
       return `<figure class="detail-figure detail-figure--plate">
          <button type="button" class="detail-photo-open" data-action="photo" aria-label="Show the illustration full size">
-           <img class="detail-photo detail-plate" src="${escapeHtml(u.webp)}" onerror="this.onerror=null;this.src='${escapeHtml(u.png)}'"
+           <img class="detail-photo detail-plate" src="${escapeHtml(u.webp)}" onerror="if(this.dataset.png){this.onerror=null;this.closest('figure').style.display='none'}else{this.dataset.png='1';this.src='${escapeHtml(u.png)}'}"
              alt="Illustration of ${escapeHtml(t.common)}" loading="lazy">
          </button>
          <figcaption class="detail-photo-date">Illustration</figcaption>
