@@ -20,7 +20,7 @@ import { basemaps } from '../basemaps';
 import { notableFacts } from '../notable';
 import { isPale, MONTH_NAMES, SEASON_LABELS, season, summarizeSeason } from '../season';
 import { dotScale } from '../tree-display';
-import { photoTaken, photoUrl, plateUrl } from '../photos';
+import { photoTaken, photoUrl, plateUrl, showFull } from '../photos';
 import { whenText } from '../measured';
 import { distanceMeters } from '../geo';
 import { aroundYou, type Pick } from './picks';
@@ -513,7 +513,7 @@ function openTree(p: Plant, how: Hist = 'push'): void {
            <img src="${esc(photo)}" alt="${esc(t.common)}, ${esc(p.id)}"><span class="fg-photo-full" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
          </button>${taken ? `<figcaption>Photographed ${esc(taken)}</figcaption>` : ''}`
       : `<button type="button" class="fg-photo-open" data-photo aria-label="See the whole illustration">
-           <img src="${esc(plateUrl(t.id).webp)}" onerror="if(this.dataset.png){this.onerror=null;this.closest('figure').style.display='none'}else{this.dataset.png='1';this.src='${esc(plateUrl(t.id).png)}'}" alt="Illustration of ${esc(t.common)}">
+           <img src="${esc(plateUrl(t.id).webp)}" data-full="${esc(plateUrl(t.id).png)}" onerror="if(this.dataset.png){this.onerror=null;this.closest('figure').style.display='none'}else{this.dataset.png='1';this.src='${esc(plateUrl(t.id).png)}'}" alt="Illustration of ${esc(t.common)}">
          </button><figcaption>Illustration</figcaption>`}</figure>
     <div class="fg-tree-body">
       ${tourBar(p)}
@@ -574,8 +574,9 @@ function openPhoto(): void {
   const caption = $('fg-tree').querySelector('.fg-photo figcaption')?.textContent ?? '';
   $('fg-lightbox').innerHTML = `
     <button type="button" class="fg-lb-close" data-close aria-label="Close the photo">✕</button>
-    <img src="${esc(img.src)}" alt="${esc(img.alt)}">
+    <img alt="${esc(img.alt)}">
     <p>${esc(caption)}</p>`;
+  showFull($('fg-lightbox').querySelector('img')!, img);
   $('fg-lightbox').hidden = false;
   history.pushState({ ...(history.state ?? {}), photo: true }, '', location.href);
 }

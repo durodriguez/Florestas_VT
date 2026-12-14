@@ -14,6 +14,7 @@ import {
 } from './filters';
 import { distanceMeters } from './geo';
 import { initPanelSplit } from './panel-split';
+import { showFull } from './photos';
 import { SHARE_BUTTON, renderShareMenu } from './share';
 import type { CityTree, ColorBy, Dataset, FilterState, Plant, Tour } from './types';
 import type { TreeDisplay } from './tree-display';
@@ -873,7 +874,7 @@ class App {
     box.setAttribute('aria-label', 'Photo, full size');
     box.innerHTML = `<button type="button" class="lightbox-close" aria-label="Close the photo">&times;</button>`;
     const big = document.createElement('img');
-    big.src = img.src;
+    showFull(big, img);
     big.alt = img.alt;
     box.append(big);
     box.addEventListener('click', () => this.closePhoto());

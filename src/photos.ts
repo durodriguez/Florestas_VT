@@ -79,3 +79,18 @@ export function plateUrl(taxonId: string): { webp: string; png: string } {
   const slug = encodeURIComponent(taxonId);
   return { webp: `${ILLUSTRATION_BASE}/webp/${slug}.webp`, png: `${ILLUSTRATION_BASE}/${slug}.png` };
 }
+
+/**
+ * The image a full-size viewer shows for `small`. A plate's WebP is cropped
+ * square and leaves off the names lettered at its foot, so a plate carries
+ * the whole PNG in data-full: the viewer shows the WebP at once and swaps in
+ * the PNG, names and all, once it has loaded (as the species pages do).
+ */
+export function showFull(big: HTMLImageElement, small: HTMLImageElement): void {
+  big.src = small.currentSrc || small.src;
+  const full = small.dataset.full;
+  if (!full || full === big.src) return;
+  const loader = new Image();
+  loader.onload = () => { if (big.isConnected) big.src = full; };
+  loader.src = full;
+}
