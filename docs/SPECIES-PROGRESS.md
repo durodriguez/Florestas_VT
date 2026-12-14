@@ -24,7 +24,7 @@ from and count as filled. The same list, with links, is on the site at
 ## Most often missing
 
 - know it by photos (4): 61 pages
-- know it by notes: 13 pages
+- know it by notes: 12 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
 - growing details: 2 pages
@@ -53,7 +53,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Prairifire crabapple** (`malus-prairifire`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Ragin' Red flowering dogwood** (`cornus-florida-ragin-red`): worth knowing (3) (2 of 3); know it by photos (4) (3 of 4)
 - [ ] **Royal Frost birch** (`betula-penci-2`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Shirazz magnolia** (`magnolia-shirazz`): know it by photos (4) (1 of 4); know it by notes (none on flowers)
 - [ ] **Ultimate Yellow magnolia** (`magnolia-ultimate-yellow`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Adagio maiden grass** (`miscanthus-sinensis-adagio`): know it by photos (4) (1 of 4)
 - [ ] **Blue Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodthree`): know it by photos (4) (2 of 4)
@@ -95,6 +94,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Peking willow** (`salix-matsudana`): know it by photos (4) (2 of 4)
 - [ ] **Princeton Sentry ginkgo** (`ginkgo-biloba-princeton-sentry`): know it by photos (4) (3 of 4)
 - [ ] **Russian hawthorn** (`crataegus-ambigua`): know it by photos (4) (3 of 4)
+- [ ] **Shirazz magnolia** (`magnolia-shirazz`): know it by photos (4) (1 of 4)
 - [ ] **Spaeth alder** (`alnus-x-spaethii`): know it by photos (4) (3 of 4)
 - [ ] **Swedish whitebeam** (`sorbus-x-hybrida`): know it by photos (4) (3 of 4)
 - [ ] **Triumph elm** (`ulmus-morton-glossy`): know it by photos (4) (3 of 4)
