@@ -61,6 +61,9 @@ const problems = [];
  */
 const PHOTO_NAMES = {
   'Platanus x acerifolia': 'Platanus × hispanica',
+  // Commons files both whitebeams under Hedlundia (Sennikov & Kurtto 2017).
+  'Sorbus x hybrida': 'Hedlundia hybrida',
+  'Scandosorbus intermedia': 'Hedlundia intermedia',
   'Magnolia x soulangiana': 'Magnolia × soulangeana',
   // Both sites now file Peking willow, and dragon's claw willow, under weeping willow.
   'Salix matsudana': 'Salix babylonica',

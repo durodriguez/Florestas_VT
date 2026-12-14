@@ -15,16 +15,16 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 2 | 96% |
 | On campus: cultivars and forms | 11 | 6 | 95% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 136 | 97% |
-| Not yet mapped: hybrids | 16 | 8 | 89% |
+| Not yet mapped: species | 176 | 137 | 97% |
+| Not yet mapped: hybrids | 16 | 8 | 91% |
 | Not yet mapped: cultivars and forms | 89 | 49 | 93% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 326 | 97% |
+| **All** | 420 | 327 | 97% |
 
 ## Most often missing
 
-- know it by photos (4): 92 pages
-- know it by notes: 18 pages
+- know it by photos (4): 91 pages
+- know it by notes: 13 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
 - growing details: 2 pages
@@ -42,8 +42,6 @@ from and count as filled. The same list, with links, is on the site at
 ## Not yet mapped: pages with gaps
 
 - [ ] **Hybrid paperbark maple** (`acer-griseum-x-maximowiczianum`): where it grows wild; crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Harvest Gold linden** (`tilia-x-mongolica`): crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Karl Foerster feather reed grass** (`calamagrostis-x-acutiflora-karl-foerster`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Picta Japanese kerria** (`kerria-japonica-picta`): worth knowing (3) (2 of 3); know it by photos (4) (3 of 4)
 - [ ] **Verdant Hills boxwood** (`buxus-verdant-hills`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Arnold horsechestnut** (`aesculus-x-arnoldiana`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
@@ -51,16 +49,14 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Crimson Spire oak** (`quercus-x-bimundorum`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Donald Wyman crabapple** (`malus-donald-wyman`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Golden Raindrops crabapple** (`malus-schmidtcutleaf`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
+- [ ] **Harvest Gold linden** (`tilia-x-mongolica`): crown shape; know it by photos (4) (1 of 4)
 - [ ] **Heritage oak** (`quercus-x-macdanielii-clemons`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Judy Zuk magnolia** (`magnolia-judy-zuk`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Prairifire crabapple** (`malus-prairifire`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Ragin' Red flowering dogwood** (`cornus-florida-ragin-red`): worth knowing (3) (2 of 3); know it by photos (4) (3 of 4)
 - [ ] **Royal Frost birch** (`betula-penci-2`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Shirazz magnolia** (`magnolia-shirazz`): know it by photos (4) (1 of 4); know it by notes (none on flowers)
-- [ ] **Swedish whitebeam** (`scandosorbus-intermedia`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Swedish whitebeam** (`sorbus-x-hybrida`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Ultimate Yellow magnolia** (`magnolia-ultimate-yellow`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Ware oak** (`quercus-x-warei`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Adagio maiden grass** (`miscanthus-sinensis-adagio`): know it by photos (4) (1 of 4)
 - [ ] **Blue Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodthree`): know it by photos (4) (2 of 4)
 - [ ] **Blue holly** (`ilex-x-meserveae`): know it by photos (4) (3 of 4)
@@ -80,6 +76,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Ghost bramble** (`rubus-thibetanus`): know it by photos (4) (2 of 4)
 - [ ] **Gracillimus maiden grass** (`miscanthus-sinensis-gracillimus`): know it by photos (4) (1 of 4)
 - [ ] **Japanese kerria** (`kerria-japonica`): know it by photos (4) (3 of 4)
+- [ ] **Karl Foerster feather reed grass** (`calamagrostis-x-acutiflora-karl-foerster`): know it by photos (4) (3 of 4)
 - [ ] **Lady fern** (`athyrium-filix-femina`): know it by photos (4) (2 of 4)
 - [ ] **Large fothergilla** (`fothergilla-major`): know it by photos (4) (3 of 4)
 - [ ] **Miss Kim lilac** (`syringa-pubescens-patula-miss-kim`): know it by photos (4) (1 of 4)
@@ -125,7 +122,9 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Shellbark hickory** (`carya-laciniosa`): know it by photos (4) (3 of 4)
 - [ ] **Shumard oak** (`quercus-shumardii`): know it by photos (4) (3 of 4)
 - [ ] **Spaeth alder** (`alnus-x-spaethii`): know it by photos (4) (2 of 4)
+- [ ] **Swedish whitebeam** (`sorbus-x-hybrida`): know it by photos (4) (3 of 4)
 - [ ] **Trident maple** (`acer-buergeranum`): know it by photos (4) (2 of 4)
 - [ ] **Triumph elm** (`ulmus-morton-glossy`): know it by photos (4) (3 of 4)
+- [ ] **Ware oak** (`quercus-x-warei`): know it by photos (4) (1 of 4)
 - [ ] **Weeping cherry** (`prunus-subhirtella`): know it by photos (4) (3 of 4)
 - [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): know it by photos (4) (3 of 4)
