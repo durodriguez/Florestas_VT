@@ -168,6 +168,14 @@ describe('renderSpeciesPage', () => {
     expect(SPECIES_CSS).toMatch(/(^|\n)figure \{ margin: 0; \}/);
   });
 
+  it('opens the whole illustration, lettering and all, full size on a tap', () => {
+    const html = page(taxon({ matureHeightFt: 60, matureSpreadFt: 40 }));
+    expect(html).toContain('class="shot-open plate-open"');
+    expect(html).toContain('data-full="https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/tilia-cordata.png"');
+    // Every page has the illustration, so every page has the viewer.
+    expect(html).toContain("box.className = 'lightbox'");
+  });
+
   it('keeps Worth knowing to the species: no campus facts', () => {
     const html = page(taxon({ count: 1 }), { trees: [{ id: 'UVM-0001', lat: 44.478, lng: -73.199, dbh: 30, campus: 'Central Campus' }] });
     const worth = html.slice(html.indexOf('class="worth"'), html.indexOf('</aside>'));
@@ -186,7 +194,9 @@ describe('renderSpeciesPage', () => {
 
   it('escapes text that came from the CSV', () => {
     const html = page(taxon({ common: 'Pear <script>', description: 'a & b' }));
-    expect(html).not.toContain('<script>');
+    // The page's own inline script (the photo viewer) is the only <script>.
+    expect(html.split('<script>').length).toBe(2);
+    expect(html).not.toContain('Pear <script>');
     expect(html).toContain('Pear &lt;script&gt;');
     expect(html).toContain('a &amp; b');
   });

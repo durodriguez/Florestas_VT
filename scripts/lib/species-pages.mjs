@@ -403,8 +403,11 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // The illustration (since December 2026; illustrations.mjs), from the R2
   // bucket: the square WebP, or the full plate until that is uploaded.
   const art = illustrationUrls(t.id);
-  const plate = `<figure class="plate"><img src="${esc(art.webp)}" width="1200" height="1200" alt="Illustration of ${esc(t.common.toLowerCase())}, ${esc(t.sci)}" fetchpriority="high"
-        onerror="this.onerror=null;this.src='${esc(art.png)}';this.parentNode.classList.add('plate--png')"></figure>`;
+  // A tap opens the whole plate, its lettered names included, full size
+  // (LIGHTBOX_JS), showing the square WebP while the PNG loads.
+  const plate = `<figure class="plate"><button type="button" class="shot-open plate-open" aria-label="Show the whole illustration full size" data-full="${esc(art.png)}" data-label="Illustration, full size">
+        <img src="${esc(art.webp)}" width="1200" height="1200" alt="Illustration of ${esc(t.common.toLowerCase())}, ${esc(t.sci)}" fetchpriority="high"
+        onerror="this.onerror=null;this.src='${esc(art.png)}';this.closest('.plate').classList.add('plate--png')"></button></figure>`;
   // Worth knowing: about the species, not the campus: the fun fact, then the
   // facts in data/facts.csv. (Until November 2026 it ended with the campus's
   // own, campusFacts: the only one mapped, the largest trunk measured.)
@@ -593,7 +596,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   ${refs.length || mapCredit || credits.length ? `<div class="sources">${sourceList(refs)}${mapCredit}${photoCredits(credits)}</div>` : ''}
   <p class="foot">Something look wrong? Email
     <a href="mailto:${esc(config.contactEmail)}?subject=${encodeURIComponent(`${config.siteName} species ${t.id}`)}">${esc(config.contactEmail)}</a>.</p>
-</main>${photos.length || extras?.photos || extras?.ecology?.photos?.length ? `\n<script>${LIGHTBOX_JS}</script>` : ''}`;
+</main>
+<script>${LIGHTBOX_JS}</script>`;
 
   return shell({
     title: `${t.common} (${t.sci}) — ${config.siteName}`,
@@ -643,11 +647,19 @@ const LIGHTBOX_JS = `(() => {
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Photo, full size');
-    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close the photo">&times;</button>';
+    box.setAttribute('aria-label', btn.dataset.label || 'Photo, full size');
+    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>';
     const big = document.createElement('img');
-    big.src = btn.dataset.full || img.currentSrc || img.src;
     big.alt = img.alt;
+    const full = btn.dataset.full || img.currentSrc || img.src;
+    // A large file (the illustration's 3.5 MB plate) shows the image already
+    // on the page until it has loaded.
+    big.src = img.currentSrc || img.src;
+    if (full !== big.src) {
+      const hi = new Image();
+      hi.onload = () => { big.src = full; };
+      hi.src = full;
+    }
     box.append(big);
     if (btn.dataset.credit) {
       const cap = document.createElement('p');
@@ -936,7 +948,8 @@ h2 {
    flush: the browser's default 40 px side margins would shrink them. */
 figure { margin: 0; }
 .plate { aspect-ratio: 1; }
-.plate img { display: block; width: 100%; height: 100%; }
+.plate .shot-open, .plate img { display: block; width: 100%; height: 100%; }
+.plate .shot-open { border-radius: 6px; }
 /* The full plate, until its square WebP is uploaded: cut to the square
    above its lettering. */
 .plate--png img { object-fit: cover; object-position: 50% 30%; }
