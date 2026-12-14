@@ -343,7 +343,7 @@ function yearSection(t) {
   return `<h2>Through the year</h2>
   <table class="year"><thead><tr><td></td>${head}</tr></thead><tbody>${body}</tbody></table>
   ${summary ? `<p class="year-words">${esc(summary)}</p>` : ''}
-  <p class="note">Typical months for this species, not dates seen on campus.</p>`;
+  <p class="note">Typical months for this species, which may differ on campus.</p>`;
 }
 
 /**
