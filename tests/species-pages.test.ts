@@ -253,6 +253,22 @@ describe('renderSpeciesIndex', () => {
     expect(html).toContain('href="tilia-cordata/"');
     expect(html).not.toContain('Black maple');
   });
+
+  it('with full, lists every taxon from beside /species/, kept out of search engines', () => {
+    const html = renderSpeciesIndex(
+      [taxon(), taxon({ id: 'acer-nigrum', common: 'Black maple', sci: 'Acer nigrum', count: 0 })],
+      { base: '/', config, full: true },
+    );
+    expect(html).toContain('2 species in the list, 1 of them mapped on campus');
+    expect(html).toContain('href="../species/acer-nigrum/"');
+    expect(html).toContain('href="../species/tilia-cordata/"');
+    expect(html).toContain('not mapped');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toMatch(/href="\.\.\/species\/species\.css\?v=/);
+    expect(html).toMatch(/<script src="\.\.\/species\/search\.js\?v=/);
+    // The public index never points to it.
+    expect(renderSpeciesIndex([taxon()], { base: '/', config })).not.toContain('species_full');
+  });
 });
 
 describe('Know it by, for a cultivar', () => {
