@@ -41,7 +41,9 @@ disagree; only the way in differs. The code is in `src/fieldguide/`.
     beside it; narrower, it sits above the page. Either way it is cropped
     to fill its frame, aimed a little above the middle, where a crown usually is, with when it was taken. A tap on it (or on ⤢)
     opens the whole photo, uncropped, on black; the phone's back button
-    closes it. With no photo, a panel in the tree's season color;
+    closes it. With no photo (most trees, so far), the species' watercolour
+    plate stands in, whole on its paper colour, captioned "Illustration"
+    (since December 2026); the cards under Around you use it too;
   - its number, campus and tag; its name, scientific name, family and
     origin; its notable notes and its story;
   - **two tiles** (`src/fieldguide/tiles.ts`): its size (trunk diameter, else

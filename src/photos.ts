@@ -72,3 +72,10 @@ export function photoSeries(
   if (plant.photo && !seen.has(plant.photo)) out.unshift({ file: plant.photo, on: plant.photoOn ?? plant.surveyedOn });
   return out;
 }
+
+/** the species plate, standing in for a tree with no photo of its own. */
+export const ILLUSTRATION_BASE = 'https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev';
+export function plateUrl(taxonId: string): { webp: string; png: string } {
+  const slug = encodeURIComponent(taxonId);
+  return { webp: `${ILLUSTRATION_BASE}/webp/${slug}.webp`, png: `${ILLUSTRATION_BASE}/${slug}.png` };
+}
