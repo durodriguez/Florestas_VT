@@ -1,7 +1,7 @@
 import type { CityTree, CityTreeItree, Dataset, Observation, Plant, Taxon, Tour } from './types';
 import { escapeHtml } from './map';
 import { ORIGIN_LABELS, TYPE_LABELS } from './palette';
-import { photoSeries, photoTaken, photoUrl } from './photos';
+import { photoSeries, photoTaken, photoUrl, plateUrl } from './photos';
 import { championPoints } from './notable';
 import { measuredOn, whenText } from './measured';
 
@@ -226,7 +226,16 @@ export function renderDetail(plant: Plant, dataset: Dataset, base: string, stop?
          ${taken ? `<figcaption class="detail-photo-date">Photographed ${escapeHtml(taken)}</figcaption>` : ''}
          ${photoStrip(plant, base, dataset.config.photoBaseUrl)}
        </figure>`
-    : '';
+    : (() => {
+      const u = plateUrl(t.id);
+      return `<figure class="detail-figure detail-figure--plate">
+         <button type="button" class="detail-photo-open" data-action="photo" aria-label="Show the illustration full size">
+           <img class="detail-photo detail-plate" src="${escapeHtml(u.webp)}" onerror="this.onerror=null;this.src='${escapeHtml(u.png)}'"
+             alt="Illustration of ${escapeHtml(t.common)}" loading="lazy">
+         </button>
+         <figcaption class="detail-photo-date">Illustration</figcaption>
+       </figure>`;
+    })();
 
   // Two ways for a plant to be absent, and they are not the same claim. One
   // stood here and came down; the other was recorded and never found. Saying

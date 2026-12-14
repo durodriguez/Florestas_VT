@@ -20,7 +20,7 @@ import { basemaps } from '../basemaps';
 import { notableFacts } from '../notable';
 import { isPale, MONTH_NAMES, SEASON_LABELS, season, summarizeSeason } from '../season';
 import { dotScale } from '../tree-display';
-import { photoTaken, photoUrl } from '../photos';
+import { photoTaken, photoUrl, plateUrl } from '../photos';
 import { whenText } from '../measured';
 import { distanceMeters } from '../geo';
 import { aroundYou, type Pick } from './picks';
@@ -283,7 +283,7 @@ function thumb(p: Plant): string {
   const photo = p.photo ? photoUrl(p.photo, BASE, dataset.config.photoBaseUrl) : '';
   return photo
     ? `<img src="${esc(photo)}" alt="" loading="lazy">`
-    : `<span class="fg-disc" style="background:${esc(season(p.taxon, MONTH).color)}"></span>`;
+    : `<img class="fg-thumb-plate" src="${esc(plateUrl(p.taxon.id).webp)}" alt="" loading="lazy">`;
 }
 
 function card(p: Pick): string {
@@ -508,11 +508,13 @@ function openTree(p: Plant, how: Hist = 'push'): void {
 
   $('fg-tree').innerHTML = `
     <div class="fg-tree-top"><button type="button" class="fg-back" data-back>&lsaquo; Map</button><span class="fg-tree-name" aria-hidden="true">${esc(t.common)}</span></div>
-    <figure class="fg-photo${photo ? '' : ' fg-photo--none'}" style="--c:${esc(now.color)}">${photo
+    <figure class="fg-photo${photo ? '' : ' fg-photo--plate'}" style="--c:${esc(now.color)}">${photo
       ? `<button type="button" class="fg-photo-open" data-photo aria-label="See the whole photo">
            <img src="${esc(photo)}" alt="${esc(t.common)}, ${esc(p.id)}"><span class="fg-photo-full" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
          </button>${taken ? `<figcaption>Photographed ${esc(taken)}</figcaption>` : ''}`
-      : '<span class="fg-nophoto">No photo of this tree yet</span>'}</figure>
+      : `<button type="button" class="fg-photo-open" data-photo aria-label="See the whole illustration">
+           <img src="${esc(plateUrl(t.id).webp)}" onerror="this.onerror=null;this.src='${esc(plateUrl(t.id).png)}'" alt="Illustration of ${esc(t.common)}">
+         </button><figcaption>Illustration</figcaption>`}</figure>
     <div class="fg-tree-body">
       ${tourBar(p)}
       ${ABSENT[p.status] ? `<p class="fg-absent">${ABSENT[p.status]}</p>` : ''}
