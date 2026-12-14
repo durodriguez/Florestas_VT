@@ -17,13 +17,13 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: named only to genus | 13 | 13 | 100% |
 | Not yet mapped: species | 176 | 161 | 99% |
 | Not yet mapped: hybrids | 16 | 8 | 91% |
-| Not yet mapped: cultivars and forms | 89 | 54 | 95% |
+| Not yet mapped: cultivars and forms | 89 | 55 | 95% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 357 | 98% |
+| **All** | 420 | 358 | 98% |
 
 ## Most often missing
 
-- know it by photos (4): 60 pages
+- know it by photos (4): 59 pages
 - know it by notes: 7 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
@@ -67,7 +67,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (2 of 4)
 - [ ] **Northern maidenhair fern** (`adiantum-pedatum`): know it by photos (4) (2 of 4)
 - [ ] **Picta Japanese kerria** (`kerria-japonica-picta`): worth knowing (3) (2 of 3)
-- [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): know it by photos (4) (1 of 4)
+- [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): know it by photos (4) (2 of 4)
 - [ ] **Show Off forsythia** (`forsythia-x-intermedia-mindor`): know it by photos (4) (2 of 4)
 - [ ] **Triple Crown thornless blackberry** (`rubus-triple-crown`): know it by photos (4) (1 of 4)
 - [ ] **White Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodtwo`): know it by photos (4) (3 of 4)
@@ -78,7 +78,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Cameo magnolia** (`magnolia-cameo`): know it by photos (4) (1 of 4)
 - [ ] **Chinese juniper** (`juniperus-chinensis`): know it by photos (4) (3 of 4)
 - [ ] **Copper Curls Peking lilac** (`syringa-pekinensis-copper-curls`): know it by photos (4) (3 of 4)
-- [ ] **Donald Wyman crabapple** (`malus-donald-wyman`): know it by photos (4) (3 of 4)
 - [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (3 of 4)
 - [ ] **Gold Star magnolia** (`magnolia-gold-star`): know it by photos (4) (3 of 4)
 - [ ] **Golden Raindrops crabapple** (`malus-schmidtcutleaf`): know it by photos (4) (1 of 4)

@@ -822,6 +822,12 @@ again. The rules since:
 3. **It must be identified to species at its source**: on Commons, filed in a
    category that names the species; on iNaturalist, research grade.
    `npm run check:photos` checks every row for this.
+   **Exception for cultivars (owner's decision, 14 December 2026):** a
+   named cultivar can never be research grade on iNaturalist and is seldom
+   in a Commons category, so a photo the photographer labelled with the
+   cultivar (a Flickr photo of their own plant, an iNaturalist observation
+   naming it from a garden tag) is accepted once checked by eye against
+   taxa.csv. check:photos still flags the iNaturalist ones; that is expected.
 4. **When in doubt, leave the part empty** and add it to PHOTO-GAPS.md.
 5. **Prefer a clean photo** (the owner's standard, November 2026): a close-up
    of the part itself, filling the frame, against a blurred background, with
