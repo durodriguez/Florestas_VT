@@ -105,7 +105,7 @@ export function shell({ title, description, base, body, depth = 0, root = null, 
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" type="image/png" href="${mark}">
 <link rel="stylesheet" href="${css}">
-${search ? `<script src="${up}search.js?v=${assetVersion()}" defer></script>\n` : ''}</head>
+${search ? `<script src="${root === null ? up : `${root}species/`}search.js?v=${assetVersion()}" defer></script>\n` : ''}</head>
 <body>
 <header class="bar">
   <a class="bar-home" href="${esc(base)}"><img class="bar-mark" src="${mark}" alt="" width="30" height="30">UVM Trees</a>
@@ -736,32 +736,48 @@ const SORT_JS = `(() => {
  * The species mapped on campus, for someone browsing rather than searching.
  * Every taxon in the list still gets its own page; a species joins this index
  * the first time a plant of it is mapped, with no other step.
+ *
+ * With `full`, the same list of every taxon in taxa.csv, mapped or not, for
+ * /species_full/: the owner's own checklist (December 2026). Nothing on the
+ * site links to it and search engines are asked to leave it out.
  */
-export function renderSpeciesIndex(taxa, { base, config }) {
-  const mapped = taxa.filter((t) => t.count > 0);
-  const sorted = [...mapped].sort((a, b) => a.common.localeCompare(b.common));
-  const items = sorted.map((t) => `<li data-sci="${esc(t.sci)}" data-type="${esc(t.type || 'unknown')}" data-count="${t.count}">
-    <a href="${encodeURIComponent(t.id)}/">
+export function renderSpeciesIndex(taxa, { base, config, full = false }) {
+  const listed = full ? taxa : taxa.filter((t) => t.count > 0);
+  const sorted = [...listed].sort((a, b) => a.common.localeCompare(b.common));
+  // The full list lives beside /species/, so its rows reach into it.
+  const page = full ? '../species/' : '';
+  const items = sorted.map((t) => `<li data-sci="${esc(t.sci)}" data-type="${esc(t.type || 'unknown')}" data-count="${t.count ?? 0}">
+    <a href="${page}${encodeURIComponent(t.id)}/">
       <span class="idx-common">${esc(t.common)}</span>
       <span class="idx-sci">${esc(t.sci)}</span>
     </a>
-    <span class="idx-count">${t.count} mapped</span>
+    <span class="idx-count">${t.count ? `${t.count} mapped` : 'not mapped'}</span>
   </li>`).join('');
 
+  const mappedCount = taxa.filter((t) => t.count > 0).length;
+  const label = full
+    ? `${listed.length} species in the list, ${mappedCount} of them mapped on campus`
+    : `${listed.length} species mapped on campus so far`;
   const body = `<main class="page">
-  <h1>Species</h1>
-  <p class="label">${mapped.length} species mapped on campus so far</p>
+  <h1>${full ? 'All species in the list' : 'Species'}</h1>
+  <p class="label">${label}</p>
   ${SORT_CONTROL}
   <ul class="index" data-groups="${esc(JSON.stringify(TYPE_GROUPS))}">${items}</ul>
 </main>
 <script>${SORT_JS}</script>`;
 
-  return shell({
-    title: `Species — ${config.siteName}`,
-    description: `Every species of tree, shrub and vine mapped so far on the ${config.siteName} map.`,
-    // The index is the page "All species" leads to, so it leaves the link out.
-    base, body, depth: 0, search: true, allSpecies: false,
-  });
+  return full
+    ? shell({
+      title: `All species in the list — ${config.siteName}`,
+      description: `Every taxon in the ${config.siteName} species list, mapped or not.`,
+      base, body, root: '../', search: true, noindex: true,
+    })
+    : shell({
+      title: `Species — ${config.siteName}`,
+      description: `Every species of tree, shrub and vine mapped so far on the ${config.siteName} map.`,
+      // The index is the page "All species" leads to, so it leaves the link out.
+      base, body, depth: 0, search: true, allSpecies: false,
+    });
 }
 
 /** One stylesheet for all of them, rather than a copy inlined in each. */

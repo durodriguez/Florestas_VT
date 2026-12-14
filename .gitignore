@@ -9,6 +9,7 @@ public/labels/
 *.csv.bak
 .data-version
 public/species/
+public/species_full/
 public/itree/
 public/about-sources/
 public/health/

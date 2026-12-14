@@ -348,6 +348,14 @@ writeFileSync(
   join(speciesDir, 'index.html'),
   renderSpeciesIndex(describable, { base: siteBase, config }),
 );
+// Every taxon, mapped or not, at /species_full/: for the owner only, so it is
+// linked from nowhere on the site and carries noindex.
+{
+  const fullDir = join(root, 'public', 'species_full');
+  rmSync(fullDir, { recursive: true, force: true });
+  mkdirSync(fullDir, { recursive: true });
+  writeFileSync(join(fullDir, 'index.html'), renderSpeciesIndex(describable, { base: siteBase, config, full: true }));
+}
 
 // ---- species page progress ---------------------------------------------------
 // What each page still lacks, item by item (lib/completeness.mjs): a page at
