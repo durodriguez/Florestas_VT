@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Papa from 'papaparse';
-import { photoUrl } from '../src/photos';
+import { photoUrl, showFull } from '../src/photos';
 // @ts-expect-error — plain .mjs, no type declarations
 import { PHOTO_EXT, needsStandardizing, standardName } from '../scripts/lib/photos.mjs';
 
@@ -72,5 +72,28 @@ describe('photos on file', () => {
 
   it('exist for every record that names one', () => {
     expect(referenced.filter((f) => !onDisk.includes(f))).toEqual([]);
+  });
+});
+
+describe('showFull', () => {
+  // A plate's WebP leaves off the lettered names; the full-size viewer must
+  // end on the whole PNG, on every screen size.
+  it('opens a plate on its WebP, then swaps in the PNG with the names', () => {
+    const loaders: { onload?: () => void; src?: string }[] = [];
+    (globalThis as any).Image = class { onload?: () => void; src?: string; constructor() { loaders.push(this); } };
+    const small = { currentSrc: '', src: 'x/webp/acer-rubrum.webp', dataset: { full: 'x/acer-rubrum.png' } } as any;
+    const big = { src: '', isConnected: true } as any;
+    showFull(big, small);
+    expect(big.src).toBe('x/webp/acer-rubrum.webp');
+    expect(loaders[0]!.src).toBe('x/acer-rubrum.png');
+    loaders[0]!.onload!();
+    expect(big.src).toBe('x/acer-rubrum.png');
+  });
+
+  it('leaves a photo as it is', () => {
+    const small = { currentSrc: '', src: 'p/493.webp', dataset: {} } as any;
+    const big = { src: '' } as any;
+    showFull(big, small);
+    expect(big.src).toBe('p/493.webp');
   });
 });
