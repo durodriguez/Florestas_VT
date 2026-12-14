@@ -15,15 +15,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: hybrids | 3 | 2 | 96% |
 | On campus: cultivars and forms | 11 | 7 | 96% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 160 | 99% |
+| Not yet mapped: species | 176 | 161 | 99% |
 | Not yet mapped: hybrids | 16 | 8 | 91% |
 | Not yet mapped: cultivars and forms | 89 | 53 | 94% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 355 | 98% |
+| **All** | 420 | 356 | 98% |
 
 ## Most often missing
 
-- know it by photos (4): 62 pages
+- know it by photos (4): 61 pages
 - know it by notes: 13 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
@@ -59,10 +59,9 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Blue Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodthree`): know it by photos (4) (2 of 4)
 - [ ] **Blue holly** (`ilex-x-meserveae`): know it by photos (4) (3 of 4)
 - [ ] **Brilliance autumn fern** (`dryopteris-erythrosora-brilliance`): know it by photos (4) (1 of 4)
-- [ ] **Brouwer's Beauty andromeda** (`pieris-brouwers-beauty`): know it by photos (4) (1 of 4)
+- [ ] **Brouwer's Beauty andromeda** (`pieris-brouwers-beauty`): know it by photos (4) (3 of 4)
 - [ ] **Bush honeysuckle** (`diervilla-lonicera`): know it by photos (4) (3 of 4)
 - [ ] **Chinese redbud** (`cercis-chinensis`): know it by photos (4) (3 of 4)
-- [ ] **Christmas fern** (`polystichum-acrostichoides`): know it by photos (4) (3 of 4)
 - [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (3 of 4)
 - [ ] **Dwarf Everbearing black mulberry** (`morus-nigra-dwarf-everbearing`): know it by photos (4) (3 of 4)
 - [ ] **Fall Gold raspberry** (`rubus-idaeus-fall-gold`): know it by photos (4) (3 of 4)
@@ -71,7 +70,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Karl Foerster feather reed grass** (`calamagrostis-x-acutiflora-karl-foerster`): know it by photos (4) (3 of 4)
 - [ ] **Lady fern** (`athyrium-filix-femina`): know it by photos (4) (3 of 4)
 - [ ] **Miss Kim lilac** (`syringa-pubescens-patula-miss-kim`): know it by photos (4) (1 of 4)
-- [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (1 of 4)
+- [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (2 of 4)
 - [ ] **Northern maidenhair fern** (`adiantum-pedatum`): know it by photos (4) (2 of 4)
 - [ ] **Picta Japanese kerria** (`kerria-japonica-picta`): worth knowing (3) (2 of 3)
 - [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): know it by photos (4) (1 of 4)
@@ -85,7 +84,7 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Chinese juniper** (`juniperus-chinensis`): know it by photos (4) (3 of 4)
 - [ ] **Copper Curls Peking lilac** (`syringa-pekinensis-copper-curls`): know it by photos (4) (3 of 4)
 - [ ] **Elizabeth magnolia** (`magnolia-elizabeth`): know it by photos (4) (3 of 4)
-- [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (2 of 4)
+- [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (3 of 4)
 - [ ] **Gold Star magnolia** (`magnolia-gold-star`): know it by photos (4) (3 of 4)
 - [ ] **Italian plum** (`prunus-domestica-italian-prune`): growing details (lifespan)
 - [ ] **Japanese flowering crabapple** (`malus-floribunda`): know it by photos (4) (2 of 4)
