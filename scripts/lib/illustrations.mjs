@@ -12,7 +12,9 @@
  *
  * Until a WebP is uploaded the page falls back to the PNG, cropped to the
  * same square by CSS (.plate--png): heavier, and a tall tree's tip can be
- * clipped, but never a broken image.
+ * clipped, but never a broken image. If the PNG is missing too (a taxon just
+ * added to taxa.csv, its plate not yet painted), the plate is hidden
+ * (.plate--none) and the card shows only the sizes.
  */
 export const ILLUSTRATION_BASE = 'https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev';
 

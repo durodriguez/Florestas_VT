@@ -401,13 +401,15 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
       : `Typical size: the median of the ${stand.of} kinds on file here.`}</p>`
     : '';
   // The illustration (since December 2026; illustrations.mjs), from the R2
-  // bucket: the square WebP, or the full plate until that is uploaded.
+  // bucket: the square WebP, or the full plate until that is uploaded. A
+  // newly added taxon may have neither yet: then the plate is hidden
+  // (.plate--none) and the card shows only its sizes, never a broken image.
   const art = illustrationUrls(t.id);
   // A tap opens the whole plate, its lettered names included, full size
   // (LIGHTBOX_JS), showing the square WebP while the PNG loads.
   const plate = `<figure class="plate"><button type="button" class="shot-open plate-open" aria-label="Show the whole illustration full size" data-full="${esc(art.png)}" data-label="Illustration, full size">
         <img src="${esc(art.webp)}" width="1200" height="1200" alt="Illustration of ${esc(t.common.toLowerCase())}, ${esc(t.sci)}" fetchpriority="high"
-        onerror="this.onerror=null;this.src='${esc(art.png)}';this.closest('.plate').classList.add('plate--png')"></button></figure>`;
+        onerror="var f=this.closest('.plate');if(f.classList.contains('plate--png')){this.onerror=null;f.classList.add('plate--none')}else{f.classList.add('plate--png');this.src='${esc(art.png)}'}"></button></figure>`;
   // Worth knowing: about the species, not the campus: the fun fact, then the
   // facts in data/facts.csv. (Until November 2026 it ended with the campus's
   // own, campusFacts: the only one mapped, the largest trunk measured.)
@@ -953,6 +955,9 @@ figure { margin: 0; }
 /* The full plate, until its square WebP is uploaded: cut to the square
    above its lettering. */
 .plate--png img { object-fit: cover; object-position: 50% 30%; }
+/* No plate in the bucket yet (a newly added taxon): the card keeps its sizes. */
+.plate--none { display: none; }
+.mature:has(.plate--none) .stats { margin-top: 0; }
 .sp figcaption { font-size: .78rem; color: var(--dim); margin-top: .35rem; }
 .sp figcaption a { color: inherit; }
 

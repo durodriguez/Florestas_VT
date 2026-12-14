@@ -34,7 +34,11 @@ by species, most common first.
      opens the whole PNG plate, its lettered names included, in the photo
      viewer, showing the WebP until the PNG has loaded.
    - A new taxon needs both files in the bucket: its plate, and its WebP made
-     with the script and uploaded to `webp/`.
+     with the script and uploaded to `webp/`. Until the PNG is there, the
+     page hides the plate and the card shows only the sizes (`.plate--none`,
+     December 2026), so a taxon can go live before its plate is painted.
+     419 taxa had plates when that was added; Methley and Italian plum
+     (December 2026) were the first added without.
    - A *genus page* ("Lilac", `syringa-sp`) has no size of its own. It shows
      a typical one, the median height and spread of the genus's taxa on file,
      of its own type where there are any, labelled "Typical height" with a
