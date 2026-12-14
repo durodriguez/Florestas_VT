@@ -60,7 +60,6 @@ better than none. Delete a line once its photo is replaced.
 - **Dragon's claw willow**, fruit — `salix-matsudana-tortuosa` (2 on campus)
 - **Allegheny serviceberry**, bark — `amelanchier-laevis`
 - **Atlantic white cedar**, fruit — `chamaecyparis-thyoides`
-- **Black willow**, leaves — `salix-nigra`
 - **Blue ash**, flowers — `fraxinus-quadrangulata`
 - **Blue ash**, fruit — `fraxinus-quadrangulata`
 - **Christmas fern**, leaves — `polystichum-acrostichoides`
