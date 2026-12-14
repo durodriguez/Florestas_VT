@@ -177,7 +177,7 @@ function plantNamed(id: string | null): Plant | undefined {
 function url(): string {
   const q = new URLSearchParams();
   if (walking) {
-    q.set('tour', walking.tour.id);
+    q.set('walk', walking.tour.id);
     q.set('stop', String(walking.index + 1));
   }
   if (reading) q.set('plant', reading.id);
@@ -188,7 +188,7 @@ function url(): string {
 /** Bring the page to what the address says: after Back, or on a shared link. */
 function followUrl(): void {
   const q = new URLSearchParams(location.search);
-  const tour = tours.find((t) => t.id === q.get('tour'));
+  const tour = tours.find((t) => t.id === (q.get('walk') ?? q.get('tour')));
   const stop = Math.max(0, (Number(q.get('stop')) || 1) - 1);
   if (tour && walking?.tour !== tour) startTour(tour, stop, 'none');
   else if (tour && walking && walking.index !== stop) goToStop(stop, 'none');
@@ -205,10 +205,10 @@ window.addEventListener('popstate', () => {
 
 // ---------------------------------------------------------------- the sheet
 
-function setTab(tab: 'around' | 'tours'): void {
+function setTab(tab: 'around' | 'walks'): void {
   for (const b of document.querySelectorAll<HTMLElement>('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
   $('fg-around').hidden = tab !== 'around';
-  $('fg-tours').hidden = tab !== 'tours';
+  $('fg-tours').hidden = tab !== 'walks';
   $('fg-count').hidden = tab !== 'around';
   // The gold rings belong to "Around you".
   if (tab === 'around') pickLayer.addTo(map);
@@ -216,7 +216,7 @@ function setTab(tab: 'around' | 'tours'): void {
 }
 $('fg-tabs').addEventListener('click', (e) => {
   const tab = (e.target as Element).closest<HTMLElement>('[data-tab]')?.dataset.tab;
-  if (tab === 'around' || tab === 'tours') setTab(tab);
+  if (tab === 'around' || tab === 'walks') setTab(tab);
 });
 
 // ---------------------------------------------------------------- around you
@@ -417,7 +417,7 @@ function startTour(tour: Tour, index: number, how: Hist): void {
   map.fitBounds(L.latLngBounds(stops.map((p) => [p.lat, p.lng] as [number, number])), {
     paddingTopLeft: [24 + c.left, 70], paddingBottomRight: [24, 24 + c.bottom], maxZoom: 19,
   });
-  // Marked, so "End tour" can go back through history to where it started.
+  // Marked, so "End walk" can go back through history to where it started.
   record(how, how === 'push' ? { tourStart: true } : null);
 }
 
@@ -446,7 +446,7 @@ function renderWalk(): void {
   $('fg-walk').innerHTML = `
     <div class="fg-walk-head">
       <h2><span>${esc(tour.name)}</span> <small>Stop ${index + 1} of ${stops.length}${walking.dir === -1 ? ', in reverse' : ''}</small></h2>
-      <button type="button" class="fg-linkbtn" data-go="end">End tour</button>
+      <button type="button" class="fg-linkbtn" data-go="end">End walk</button>
     </div>
     <button type="button" class="fg-card fg-card--stop" data-plant="${esc(p.id)}">
       <span class="fg-thumb">${thumb(p)}</span>
@@ -457,13 +457,13 @@ function renderWalk(): void {
       <button type="button" class="fg-step" data-go="prev" ${around.prev === null ? 'disabled' : ''} aria-label="Previous stop">&lsaquo;</button>
       ${next
         ? `<button type="button" class="fg-step fg-step--next" data-go="next">Next: ${esc(next.taxon.common)}, ${esc(stepText(step(p, next)))} &rsaquo;</button>`
-        : '<button type="button" class="fg-step fg-step--next" data-go="end">End of the tour</button>'}
+        : '<button type="button" class="fg-step fg-step--next" data-go="end">End of the walk</button>'}
     </div>
-    <a class="fg-walk-explorer" href="${esc(BASE)}explorer/?tour=${encodeURIComponent(tour.id)}">This tour in the explorer</a>`;
+    <a class="fg-walk-explorer" href="${esc(BASE)}explorer/?walk=${encodeURIComponent(tour.id)}">This walk in the explorer</a>`;
   sheetSplit.refit();
 }
 
-/** "End tour": back through history if the tour began here, so Back and this agree. */
+/** "End walk": back through history if the tour began here, so Back and this agree. */
 function leaveTour(): void {
   if (history.state?.tourStart && !reading) history.back();
   else endTour('replace');
@@ -476,7 +476,7 @@ function endTour(how: Hist): void {
   $('fg-walk').hidden = true;
   sheetSplit.refit();
   $('fg-tabs').hidden = false;
-  setTab('tours');
+  setTab('walks');
   record(how, null);
 }
 
@@ -613,7 +613,7 @@ function tourBar(p: Plant): string {
   const i = on.stops.findIndex((s) => s.plantId === p.id);
   return `<div class="fg-tourbar">
     <p>Stop ${i + 1} of ${on.stops.length} on <b>${esc(on.name)}</b>. ${prose(on.stops[i]!.note)}</p>
-    <button type="button" class="fg-step" data-walk="${esc(on.id)}" data-stop="${i}">Walk the tour from here &rsaquo;</button>
+    <button type="button" class="fg-step" data-walk="${esc(on.id)}" data-stop="${i}">Walk it from here &rsaquo;</button>
   </div>`;
 }
 
@@ -694,7 +694,7 @@ loadData(BASE).then((d) => {
   const p = plantNamed(q.get('plant'));
   followUrl();
   // ?tab=tours opens on the list of tours: where the landing page's walks card points.
-  if (q.get('tab') === 'tours' && !walking && !reading && tours.length) setTab('tours');
+  if (['walks', 'tours'].includes(q.get('tab') ?? '') && !walking && !reading && tours.length) setTab('walks');
   // An old number, since changed to match the tree's tag: show the current one.
   if (reading && q.get('plant') !== reading.id) record('replace');
   if (p && !walking) map.setView([p.lat, p.lng], 19);

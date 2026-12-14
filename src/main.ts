@@ -478,7 +478,7 @@ class App {
         <span class="tour-pick-meta">${t.stops.length} stops &middot; about ${mi < 0.95 ? mi.toFixed(1) : Math.round(mi)} mi from stop to stop</span>
         <span class="tour-pick-desc">${prose(t.description)}</span>
       </button>
-      <a class="tour-walk" href="${BASE}fieldguide/?tour=${encodeURIComponent(t.id)}">Walk it with the field guide, stop by stop &rsaquo;</a></li>`;
+      <a class="tour-walk" href="${BASE}fieldguide/?walk=${encodeURIComponent(t.id)}">Walk it with the field guide, stop by stop &rsaquo;</a></li>`;
     }).join('');
   }
 
@@ -495,7 +495,8 @@ class App {
     $<HTMLInputElement>('#search').value = '';
     $('#filter-dbh-value').textContent = 'Any size';
     this.setUrlParam('taxon', null);
-    this.setUrlParam('tour', id);
+    this.setUrlParam('tour', null);
+    this.setUrlParam('walk', id);
     this.refresh();
     const stops = this.tourPlants(tour);
     this.map.fitTo(stops);
@@ -506,6 +507,7 @@ class App {
     if (this.filters.tour === null) return;
     this.filters.tour = null;
     this.setUrlParam('tour', null);
+    this.setUrlParam('walk', null);
     this.refresh();
     // The record stays open, without the tour bar.
     if (this.selected) this.select(this.selected);
@@ -538,7 +540,7 @@ class App {
 
     // A shared tour link opens the tour, and its first stop unless the link
     // names a tree of its own.
-    const tourId = params.get('tour');
+    const tourId = params.get('walk') ?? params.get('tour');
     if (tourId) this.startTour(tourId, !params.get('plant'));
 
     if (params.get('city') === '1' && this.cityTrees.length) {
@@ -610,6 +612,7 @@ class App {
         if (value.trim() !== '' && this.filters.tour !== null) {
           this.filters.tour = null;
           this.setUrlParam('tour', null);
+          this.setUrlParam('walk', null);
         }
         if (value.trim() !== '' && this.filters.taxon !== null) this.setTaxon(null);
         else this.refresh();
@@ -735,6 +738,7 @@ class App {
 
     $('#clear-filters').addEventListener('click', () => {
       this.setUrlParam('tour', null);
+      this.setUrlParam('walk', null);
       this.filters = emptyFilters();
       this.userPos = null;
       $<HTMLFormElement>('#filters').reset();

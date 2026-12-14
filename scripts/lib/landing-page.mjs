@@ -14,9 +14,10 @@ import { esc, shell } from './species-pages.mjs';
  * The four photos across the top: campus trees, from the survey photos in
  * public/photos/, cut down to 360 px wide in public/landing/ so the front page
  * stays light. Each links to its species page. The cards' pictures are in the
- * same folder: explorer.webp, fieldguide.webp and walk.webp are screenshots
- * of the tools, and species.webp is three more campus photos side by side
- * (ginkgo UVM-2353, Freeman maple UVM-4708, Sargent cherry UVM-4003).
+ * same folder, 1080 x 675 (16:10) screenshots of each tool: the explorer
+ * with a ginkgo open (UVM-0778), the red maple species page, and for the field
+ * guide and walks two phone screens each (Around you and a tree; the walks
+ * list and a stop on Giants of the Green), framed on a pale green ground.
  */
 export const LANDING_PHOTOS = [
   { file: 'red-maple.webp', taxon: 'acer-rubrum', name: 'Red maple', plant: 'UVM-1736' },
@@ -66,7 +67,7 @@ const CSS = `<style>
   .lp-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; list-style: none; margin: 0; padding: 0; }
   .lp-tool { position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg); transition: box-shadow .15s, transform .15s; }
   .lp-tool:hover { box-shadow: 0 6px 22px rgba(0,0,0,.08); transform: translateY(-1px); }
-  .lp-tool .shot { height: 190px; background: var(--sunk) center/cover no-repeat; border-bottom: 1px solid var(--border); }
+  .lp-tool .shot { aspect-ratio: 16 / 10; background: var(--sunk) center top/cover no-repeat; border-bottom: 1px solid var(--border); }
   .lp-tool .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .lp-tool h3 { margin: 0; font-size: 20px; display: flex; align-items: baseline; gap: 10px; }
   .lp-tool .tag { font-size: 12px; font-weight: 600; color: var(--green); background: var(--mint); border-radius: 999px; padding: 2px 9px; }
@@ -94,7 +95,6 @@ const CSS = `<style>
     .lp-why .cols { grid-template-columns: 1fr; gap: 12px; }
     .lp-wrap { padding: 26px 18px 36px; }
     .lp-tools, .lp-about { grid-template-columns: 1fr; }
-    .lp-tool .shot { height: 150px; }
   }
 </style>
 `;
@@ -110,7 +110,7 @@ const CSS = `<style>
  */
 export function renderLandingPage({ counts, tours, base, config }) {
   const photos = LANDING_PHOTOS.map((p) => `<a href="species/${encodeURIComponent(p.taxon)}/" title="${esc(p.name)}, ${esc(p.plant)}"><img src="landing/${esc(p.file)}" alt="${esc(p.name)} on campus" width="360" height="478"></a>`).join('\n      ');
-  const walks = tours.map((t) => `<li><a href="fieldguide/?tour=${encodeURIComponent(t.id)}">${esc(t.name)}</a>: ${n(t.stops)} stops</li>`).join('\n          ');
+  const walks = tours.map((t) => `<li><a href="fieldguide/?walk=${encodeURIComponent(t.id)}">${esc(t.name)}</a>: ${n(t.stops)} stops</li>`).join('\n          ');
 
   const body = `<section class="lp-hero">
   <div class="lp-hero-in">
@@ -173,7 +173,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
         <ul class="walks">
           ${walks}
         </ul>
-        <a class="go" href="fieldguide/?tab=tours">See the walks ›</a>
+        <a class="go" href="fieldguide/?tab=walks">See the walks ›</a>
       </div>
     </div></li>
   </ul>
