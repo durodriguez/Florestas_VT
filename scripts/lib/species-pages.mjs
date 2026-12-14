@@ -946,7 +946,10 @@ h2 {
 .sp-band .stats dt { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--band-dim); }
 .sp-band .stats dd { margin: .1rem 0 0; font-weight: 700; font-size: 1.35rem; }
 .stand-note { margin: .5rem 0 0; font-size: .78rem; color: var(--band-dim); }
-.plate { margin: 0; aspect-ratio: 1; }
+/* Every figure on the page (Know it by's tiles, the maps, the plate) sits
+   flush: the browser's default 40 px side margins would shrink them. */
+figure { margin: 0; }
+.plate { aspect-ratio: 1; }
 .plate img { display: block; width: 100%; height: 100%; }
 /* The full plate, until its square WebP is uploaded: cut to the square
    above its lettering. */

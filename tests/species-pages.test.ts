@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 // @ts-expect-error -- plain .mjs module, intentionally untyped
-import { renderSpeciesPage, renderSpeciesIndex } from '../scripts/lib/species-pages.mjs';
+import { renderSpeciesPage, renderSpeciesIndex, SPECIES_CSS } from '../scripts/lib/species-pages.mjs';
 
 const config = { siteName: 'UVM Trees', institution: 'University of Vermont', contactEmail: 'campustrees@uvm.edu' };
 
@@ -154,6 +154,12 @@ describe('renderSpeciesPage', () => {
     expect(band).not.toContain('<svg');
     // The description and Worth knowing follow the band.
     expect(html.indexOf('class="intro')).toBeGreaterThan(html.indexOf('<section class="sp-band">'));
+  });
+
+  it('sets figures flush, so Know it by\'s tiles keep their full width', () => {
+    // Dropped with the drawing's styles in December 2026, which gave every
+    // figure the browser's 40 px side margins.
+    expect(SPECIES_CSS).toMatch(/(^|\n)figure \{ margin: 0; \}/);
   });
 
   it('keeps Worth knowing to the species: no campus facts', () => {
