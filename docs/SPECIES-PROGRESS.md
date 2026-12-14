@@ -17,15 +17,14 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: named only to genus | 13 | 13 | 100% |
 | Not yet mapped: species | 176 | 135 | 97% |
 | Not yet mapped: hybrids | 16 | 7 | 88% |
-| Not yet mapped: cultivars and forms | 89 | 45 | 90% |
+| Not yet mapped: cultivars and forms | 89 | 46 | 92% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 319 | 96% |
+| **All** | 420 | 320 | 96% |
 
 ## Most often missing
 
-- know it by photos (4): 93 pages
-- know it by notes: 36 pages
-- ecosystem connections: 13 pages
+- know it by photos (4): 92 pages
+- know it by notes: 31 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
 - growing details: 2 pages
@@ -44,19 +43,7 @@ from and count as filled. The same list, with links, is on the site at
 ## Not yet mapped: pages with gaps
 
 - [ ] **Hybrid paperbark maple** (`acer-griseum-x-maximowiczianum`): where it grows wild; crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **PJM rhododendron** (`rhododendron-pjm`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
-- [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
-- [ ] **Accolade elm** (`ulmus-morton`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Cameo magnolia** (`magnolia-cameo`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Donald Wyman crabapple** (`malus-donald-wyman`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Gold Star magnolia** (`magnolia-gold-star`): ecosystem connections; know it by photos (4) (1 of 4); know it by notes (none on flowers)
-- [ ] **Golden Raindrops crabapple** (`malus-schmidtcutleaf`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Harvest Gold linden** (`tilia-x-mongolica`): crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Judy Zuk magnolia** (`magnolia-judy-zuk`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Prairifire crabapple** (`malus-prairifire`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Shirazz magnolia** (`magnolia-shirazz`): ecosystem connections; know it by photos (4) (1 of 4); know it by notes (none on flowers)
-- [ ] **Triumph elm** (`ulmus-morton-glossy`): ecosystem connections; know it by photos (4) (1 of 4); know it by notes (none on leaves)
-- [ ] **Ultimate Yellow magnolia** (`magnolia-ultimate-yellow`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Brouwer's Beauty andromeda** (`pieris-brouwers-beauty`): know it by photos (4) (1 of 4); know it by notes (none on flowers)
 - [ ] **Dwarf Everbearing black mulberry** (`morus-nigra-dwarf-everbearing`): know it by photos (4) (3 of 4); know it by notes (none on bark, leaves, fruit)
 - [ ] **Karl Foerster feather reed grass** (`calamagrostis-x-acutiflora-karl-foerster`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
@@ -65,15 +52,21 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Verdant Hills boxwood** (`buxus-verdant-hills`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Arnold horsechestnut** (`aesculus-x-arnoldiana`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Autumn Brilliance serviceberry** (`amelanchier-x-grandiflora-autumn-brilliance`): know it by photos (4) (2 of 4); know it by notes (none on bark, flowers)
+- [ ] **Cameo magnolia** (`magnolia-cameo`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Crimson Spire oak** (`quercus-x-bimundorum`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Elizabeth magnolia** (`magnolia-elizabeth`): ecosystem connections; know it by photos (4) (1 of 4)
+- [ ] **Donald Wyman crabapple** (`malus-donald-wyman`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
+- [ ] **Golden Raindrops crabapple** (`malus-schmidtcutleaf`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Heritage oak** (`quercus-x-macdanielii-clemons`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
+- [ ] **Judy Zuk magnolia** (`magnolia-judy-zuk`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Korean sun pear** (`pyrus-fauriei`): know it by photos (4) (1 of 4); know it by notes (none on bark)
+- [ ] **Prairifire crabapple** (`malus-prairifire`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Ragin' Red flowering dogwood** (`cornus-florida-ragin-red`): worth knowing (3) (2 of 3); know it by photos (4) (3 of 4)
 - [ ] **Royal Frost birch** (`betula-penci-2`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
+- [ ] **Shirazz magnolia** (`magnolia-shirazz`): know it by photos (4) (1 of 4); know it by notes (none on flowers)
 - [ ] **Spaeth alder** (`alnus-x-spaethii`): know it by photos (4) (2 of 4); know it by notes (none on leaves, fruit)
 - [ ] **Swedish whitebeam** (`scandosorbus-intermedia`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Swedish whitebeam** (`sorbus-x-hybrida`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
+- [ ] **Ultimate Yellow magnolia** (`magnolia-ultimate-yellow`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Ware oak** (`quercus-x-warei`): know it by photos (4) (0 of 4); know it by notes (no tiles yet)
 - [ ] **Adagio maiden grass** (`miscanthus-sinensis-adagio`): know it by photos (4) (1 of 4)
 - [ ] **Blue Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodthree`): know it by photos (4) (2 of 4)
@@ -99,8 +92,10 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Northern maidenhair fern** (`adiantum-pedatum`): know it by photos (4) (2 of 4)
 - [ ] **Ostrich fern** (`matteuccia-struthiopteris`): know it by photos (4) (2 of 4)
 - [ ] **Pleniflora Japanese kerria** (`kerria-japonica-pleniflora`): know it by photos (4) (3 of 4)
+- [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): know it by photos (4) (1 of 4)
 - [ ] **Show Off forsythia** (`forsythia-x-intermedia-mindor`): know it by photos (4) (2 of 4)
 - [ ] **White Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodtwo`): know it by photos (4) (3 of 4)
+- [ ] **Accolade elm** (`ulmus-morton`): know it by photos (4) (2 of 4)
 - [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): know it by photos (4) (2 of 4)
 - [ ] **Armstrong Freeman maple** (`acer-x-freemanii-armstrong`): know it by notes (none on flowers)
 - [ ] **Atlas cedar** (`cedrus-atlantica`): know it by photos (4) (1 of 4)
@@ -110,7 +105,9 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Cedar of Lebanon** (`cedrus-libani`): know it by photos (4) (3 of 4)
 - [ ] **Chinese juniper** (`juniperus-chinensis`): know it by photos (4) (3 of 4)
 - [ ] **Copper Curls Peking lilac** (`syringa-pekinensis-copper-curls`): know it by photos (4) (3 of 4)
+- [ ] **Elizabeth magnolia** (`magnolia-elizabeth`): know it by photos (4) (3 of 4)
 - [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (2 of 4)
+- [ ] **Gold Star magnolia** (`magnolia-gold-star`): know it by photos (4) (3 of 4)
 - [ ] **Hardy rubber tree** (`eucommia-ulmoides`): know it by photos (4) (2 of 4)
 - [ ] **Italian plum** (`prunus-domestica-italian-prune`): growing details (lifespan)
 - [ ] **Japanese elm** (`ulmus-davidiana-japonica`): know it by photos (4) (2 of 4)
@@ -135,5 +132,6 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Shumard oak** (`quercus-shumardii`): know it by photos (4) (3 of 4)
 - [ ] **Sienna Glen maple** (`acer-x-freemanii-sienna-glen`): know it by notes (none on flowers)
 - [ ] **Trident maple** (`acer-buergeranum`): know it by photos (4) (2 of 4)
+- [ ] **Triumph elm** (`ulmus-morton-glossy`): know it by photos (4) (3 of 4)
 - [ ] **Weeping cherry** (`prunus-subhirtella`): know it by photos (4) (3 of 4)
 - [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): know it by photos (4) (3 of 4)
