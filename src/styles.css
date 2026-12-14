@@ -733,5 +733,4 @@ body.is-loading .layout { opacity: .35; }
    its own paper, light in dark mode too, like the species page's card. */
 .detail-figure--plate .detail-photo-open { background: #f7f4ec; border: 1px solid #e6e0cf; border-radius: var(--radius); }
 .detail-plate { aspect-ratio: 1; object-fit: contain; max-height: 20rem; width: auto; max-width: 100%; margin: 0 auto; }
-.detail-figure--plate .detail-photo-date { text-align: center; font-style: italic; }
 @media (max-width: 48rem) { .detail-plate { max-height: 14rem; } }
