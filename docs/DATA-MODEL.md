@@ -903,6 +903,25 @@ list that changes, and this map does not need to make it. If a Vermont native
 ever does need flagging as invasive here, that is the case this column cannot
 express, and the flags would have to come back.
 
+## Scientific names in prose
+
+Latin names are italic everywhere on the site. The prose columns (Know it by,
+Ecosystem connections, facts, habitat, photo captions, sources, and the
+descriptive columns of `taxa.csv`) are plain text, so a name is marked between
+asterisks: `the wild banana *Musa itinerans*`, `mining bees (*Andrena*)`. Mark
+only the Latin, so a hybrid sign, a rank and a cultivar stay upright:
+`*Quercus* × *schuettei*`, `*Syringa reticulata* subsp. *pekinensis*`. The
+pages render the markup as italics, and alt text and meta descriptions drop it
+(`scripts/lib/sci-names.mjs`).
+
+The test suite fails on any known name left unmarked (`tests/sci-names.test.ts`).
+`npm run check:names` lists them and `npm run check:names -- --write` marks them.
+Names come from `taxa.csv` and `data/sci-names.csv`. That file holds every
+other organism the prose names (kind `species` or `genus`), plus the phrases
+where a genus word belongs to a common or proper name and stays upright (kind
+`common`: "Magnolia scale", "Sequoia National Park"). When new text names a
+species the site doesn't know yet, add it there, or the check can't see it.
+
 ## Validation
 
 `npm run data` checks every row and refuses to write output if anything is

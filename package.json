@@ -20,6 +20,7 @@
     "check:inventories": "node scripts/check-inventories.mjs",
     "check:coverage": "node scripts/check-coverage.mjs",
     "check:prose": "node scripts/check-prose.mjs",
+    "check:names": "node scripts/italicize-names.mjs",
     "import:arcgis": "node scripts/import-arcgis.mjs",
     "positions": "node scripts/apply-positions.mjs",
     "itree:export": "node scripts/export-itree.mjs",

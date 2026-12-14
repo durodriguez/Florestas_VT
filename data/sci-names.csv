@@ -1,0 +1,170 @@
+name,kind,note
+Acer laurinum,species,plantae
+Acer pictum,species,plantae
+Acer tataricum,species,plantae
+Acmaeodera tubulus,species,animalia
+Adelges abietis,species,animalia
+Adiantum aleuticum,species,plantae
+Adiantum viridimontanum,species,plantae
+Agrilus bilineatus,species,animalia
+Agrilus dureli,species,plantae
+Ampelopsis veitchii,species,plantae
+Amphorophora ampullata,species,animalia
+Andrena bradleyi,species,animalia
+Andrena cressonii,species,animalia
+Andrena fragilis,species,animalia
+Andrena imitatrix,species,animalia
+Andrena integra,species,animalia
+Andrena miserabilis,species,animalia
+Andrena nasonii,species,animalia
+Andrena nuda,species,animalia
+Andrena platyparia,species,animalia
+Andrena tridens,species,animalia
+Andrena vicina,species,animalia
+Apiosporina morbosa,species,fungi
+Arachnothera longirostra,species,animalia
+Archips cerasivorana,species,animalia
+Armillaria mellea,species,fungi
+Artopoetes pryeri,species,animalia
+Bacidia rubella,species,fungi
+Blumeriella kerriae,species,fungi
+Bombus perplexus,species,animalia
+Calligrapha spiraeae,species,animalia
+Callopistria mollissima,species,animalia
+Caloptilia syringella,species,animalia
+Cameraria ohridella,species,animalia
+Caryomyia turbanella,species,animalia
+Ceratovacuna nekoashi,species,animalia
+Cervus nippon,species,animalia
+Chaetura pelagica,species,animalia
+Chrysomela falsa,species,animalia
+Clethra alnifolia,species,plantae
+Colletes banksi,species,animalia
+Conotelus obscurus,species,animalia
+Cornus arnoldiana,species,plantae
+Cornus florida,species,plantae
+Cornus rutgersensis,species,plantae
+Cotesia congregata,species,animalia
+Crataegus laevigata,species,plantae
+Crataegus oxyacantha,species,plantae (old name of Crataegus laevigata)
+Cryptostroma corticale,species,fungi
+Curculio glandium,species,animalia
+Cynopterus sphinx,species,animalia
+Cypripedium reginae,species,plantae
+Darapsa versicolor,species,animalia
+Dendroctonus micans,species,animalia
+Desmocerus palliatus,species,animalia
+Drepanosiphum platanoidis,species,animalia
+Dryocosmus quercuspalustris,species,animalia
+Dryopteris filix-mas,species,plantae
+Erwinia amylovora,species,bacteria
+Erwinia salicis,species,bacteria
+Eupeodes corollae,species,animalia
+Fomitopsis betulina,species,fungi
+Forelius pruinosus,species,animalia
+Frankia alni,species,bacteria
+Gymnosporangium clavipes,species,fungi
+Gymnosporangium globosum,species,fungi
+Gymnosporangium juniperi-virginianae,species,fungi
+Halysidota harrisii,species,animalia
+Hamamelis persica,species,plantae
+Helophilus fasciatus,species,animalia
+Hylaeus modestus,species,animalia
+Hymenoscyphus fraxineus,species,fungi
+Ilex rugosa,species,plantae
+Iris sanguinea,species,plantae
+Lambdina pellucidaria,species,animalia
+Lochmaeus manteo,species,animalia
+Lopidea staphyleae,species,animalia
+Macrosiphum adianti,species,animalia
+Macrosiphum lambi,species,animalia
+Macrotyloma uniflorum,species,plantae
+Magnolia macrophylla,species,plantae
+Magnolia pruhoniciana,species,plantae
+Malus domestica,species,plantae
+Malus sieversii,species,plantae
+Malus transitoria,species,plantae
+Mespilus laevigata,species,plantae
+Monema flavescens,species,animalia
+Musa acuminata,species,plantae
+Musa itinerans,species,plantae
+Neolasioptera linderae,species,animalia
+Neurotoma edwardi,species,animalia
+Neurotoma inconspicua,species,animalia
+Olesicampe benefactor,species,animalia
+Papulaphis sleesmani,species,animalia
+Parornix scoticella,species,animalia
+Phasgonophora sulcata,species,animalia
+Phymatodes nitidus,species,animalia
+Phytophthora alni,species,chromista
+Phytophthora austrocedri,species,chromista
+Phytophthora ramorum,species,chromista
+Pieris floribunda,species,plantae
+Prunus americana,species,plantae
+Prunus cerasifera,species,plantae
+Prunus domestica,species,plantae
+Prunus fruticosa,species,plantae
+Prunus itosakura,species,plantae
+Prunus pumila,species,plantae
+Ptilothrix bombiformis,species,animalia
+Quercus leana,species,plantae
+Quercus prinus,species,plantae
+Quercus runcinata,species,plantae
+Quercus schuettei,species,plantae
+Quercus serrata,species,plantae
+Salix babylonica,species,plantae
+Satyrium edwardsii,species,animalia
+Sesia apiformis,species,animalia
+Sirococcus tsugae,species,fungi
+Stathmopoda aenea,species,animalia
+Strangalepta abbreviata,species,animalia
+Suillus americanus,species,fungi
+Suillus luteus,species,fungi
+Syringa reticulata,species,plantae
+Taphrina deformans,species,fungi
+Thera juniperata,species,animalia
+Trachys yanoi,species,animalia
+Ulmus glabra,species,plantae
+Ulmus pumila,species,plantae
+Verticillium nonalfalfae,species,fungi
+Viburnum jackii,species,plantae
+Viburnum lentago,species,plantae
+Viburnum plicatum,species,plantae
+Andrena,genus,
+Armillaria,genus,
+Bradysia,genus,
+Callitropsis,genus,
+Cedrus,genus,
+Chamaecyparis,genus,
+Cupressus,genus,
+Curculio,genus,
+Diervilla,genus,
+Frankia,genus,
+Gymnosporangium,genus,
+Kerria,genus,
+Phyllonorycter,genus,
+Ribes,genus,
+Sirococcus,genus,
+Suillus,genus,
+Syrphus,genus,
+Tilia,genus,
+Verticillium,genus,
+Xanthocyparis,genus,
+Catalpa sphinx,common,a moth
+Euonymus scale,common,an insect
+Hibiscus turret bee,common,a bee
+Hydrangea sphinx,common,a moth
+Kerria twig and leaf blight,common,a disease named for its host
+Magnolia scale,common,an insect
+Jackson Magnolia,common,a tree at the White House
+Miscanthus mealybug,common,an insect
+Sequoia National Park,common,a park
+Sequoia and Kings Canyon,common,the parks
+Sequoia cone borer,common,a beetle
+Viburnum leaf beetle,common,a beetle
+"Iris, the Greek goddess",common,the goddess
+Iris flower data set,common,a dataset's name
+"Rhododendron, Camellia & Magnolia Group",common,a society
+"Rhododendron, Camellia and Magnolia Group",common,a society
+American Rhododendron Society,common,a society
+Sassafras's,common,the common name opening a sentence

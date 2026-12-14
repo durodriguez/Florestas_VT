@@ -20,6 +20,7 @@ import { toCsv } from '../filters';
 import { NEEDS, surveyDays, worklist, type Need } from './worklist';
 import { LIMITS, ZONE, plantingCandidates, replacementSites, sizeOf, type Candidate } from './planting';
 import type { Dataset, Plant } from '../types';
+import { proseHtml } from '../../scripts/lib/sci-names.mjs';
 
 const BASE = import.meta.env.BASE_URL;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -284,7 +285,7 @@ function renderCandidates(): void {
         <td>${esc(size)}</td>
         <td>${esc(t.zones)}</td>
         <td>${notes.map((n) => `<span class="${n === 'New to campus' ? 'st-tag' : 'st-flag'}"${n === 'At its cold limit' ? ' title="Rated hardy only to zone 5; the campus is 5a, the colder half"' : ''}>${esc(n)}</span>`).join(' ')}</td>
-        <td class="st-wrap">${esc(t.pests || '—')}</td>
+        <td class="st-wrap">${proseHtml(t.pests || '—', esc)}</td>
       </tr>`;
     }).join('')}</tbody>`;
   $('pl-more').textContent = list.length > SHOW ? `${fmt(list.length - SHOW)} more fit; narrow by origin or size to see them.` : '';
