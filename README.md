@@ -14,7 +14,7 @@ plant's page.
 > and nothing about trunk diameter or height. Those arrive one tree at a time,
 > from the field app and older inventories (996 trees have a trunk size so
 > far), and a re-survey adds to a tree's record rather than replacing it.
-> `data/taxa.csv` carries 419 species, hybrids, cultivars and genera, each with
+> `data/taxa.csv` carries 421 species, hybrids, cultivars and genera, each with
 > its own page, so the species list runs well ahead of what has been mapped.
 > Nine more records are kept but hidden by default (removed, or not found by a
 > survey), for 2,155 in all.

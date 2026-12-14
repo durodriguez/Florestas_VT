@@ -151,6 +151,9 @@ describe('renderSpeciesPage', () => {
     expect(band).toContain('src="https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/webp/tilia-cordata.webp"');
     // Until the WebP is uploaded, the full plate stands in.
     expect(band).toContain("this.src='https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/tilia-cordata.png'");
+    // A taxon with no plate uploaded yet hides it rather than show a broken image.
+    expect(band).toContain("f.classList.add('plate--none')");
+    expect(SPECIES_CSS).toContain('.plate--none { display: none; }');
     expect(band).not.toContain('<svg');
     // The description and Worth knowing follow the band.
     expect(band).toContain('class="hero-text"');
