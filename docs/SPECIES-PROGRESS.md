@@ -13,17 +13,17 @@ from and count as filled. The same list, with links, is on the site at
 | --- | --- | --- | --- |
 | On campus: species | 102 | 102 | 100% |
 | On campus: hybrids | 3 | 2 | 96% |
-| On campus: cultivars and forms | 11 | 6 | 95% |
+| On campus: cultivars and forms | 11 | 7 | 96% |
 | On campus: named only to genus | 13 | 13 | 100% |
-| Not yet mapped: species | 176 | 147 | 98% |
+| Not yet mapped: species | 176 | 161 | 99% |
 | Not yet mapped: hybrids | 16 | 8 | 91% |
-| Not yet mapped: cultivars and forms | 89 | 52 | 94% |
+| Not yet mapped: cultivars and forms | 89 | 53 | 94% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 340 | 97% |
+| **All** | 420 | 356 | 98% |
 
 ## Most often missing
 
-- know it by photos (4): 77 pages
+- know it by photos (4): 61 pages
 - know it by notes: 13 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
@@ -33,7 +33,6 @@ from and count as filled. The same list, with links, is on the site at
 ## On campus: pages with gaps
 
 - [ ] **Purpleleaf sand cherry** (`prunus-x-cistena`, 1 on campus): know it by photos (4) (3 of 4)
-- [ ] **Tom Thumb cotoneaster** (`cotoneaster-tom-thumb`, 1 on campus): know it by photos (4) (3 of 4)
 - [ ] **Green Giant arborvitae** (`thuja-green-giant`, 4 on campus): know it by photos (4) (1 of 4)
 - [ ] **Dragon's claw willow** (`salix-matsudana-tortuosa`, 2 on campus): know it by photos (4) (3 of 4)
 - [ ] **Crimson Cloud hawthorn** (`crataegus-laevigata-crimson-cloud`, 1 on campus): know it by photos (4) (3 of 4)
@@ -59,59 +58,44 @@ from and count as filled. The same list, with links, is on the site at
 - [ ] **Adagio maiden grass** (`miscanthus-sinensis-adagio`): know it by photos (4) (1 of 4)
 - [ ] **Blue Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodthree`): know it by photos (4) (2 of 4)
 - [ ] **Blue holly** (`ilex-x-meserveae`): know it by photos (4) (3 of 4)
-- [ ] **Boston ivy** (`parthenocissus-tricuspidata`): know it by photos (4) (3 of 4)
 - [ ] **Brilliance autumn fern** (`dryopteris-erythrosora-brilliance`): know it by photos (4) (1 of 4)
-- [ ] **Brouwer's Beauty andromeda** (`pieris-brouwers-beauty`): know it by photos (4) (1 of 4)
+- [ ] **Brouwer's Beauty andromeda** (`pieris-brouwers-beauty`): know it by photos (4) (3 of 4)
 - [ ] **Bush honeysuckle** (`diervilla-lonicera`): know it by photos (4) (3 of 4)
-- [ ] **Chinese redbud** (`cercis-chinensis`): know it by photos (4) (2 of 4)
-- [ ] **Christmas fern** (`polystichum-acrostichoides`): know it by photos (4) (1 of 4)
-- [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (2 of 4)
-- [ ] **Creeping cotoneaster** (`cotoneaster-adpressus`): know it by photos (4) (2 of 4)
-- [ ] **Creeping juniper** (`juniperus-horizontalis`): know it by photos (4) (3 of 4)
+- [ ] **Chinese redbud** (`cercis-chinensis`): know it by photos (4) (3 of 4)
+- [ ] **Common juniper** (`juniperus-communis`): know it by photos (4) (3 of 4)
 - [ ] **Dwarf Everbearing black mulberry** (`morus-nigra-dwarf-everbearing`): know it by photos (4) (3 of 4)
 - [ ] **Fall Gold raspberry** (`rubus-idaeus-fall-gold`): know it by photos (4) (3 of 4)
 - [ ] **Ghost bramble** (`rubus-thibetanus`): know it by photos (4) (2 of 4)
 - [ ] **Gracillimus maiden grass** (`miscanthus-sinensis-gracillimus`): know it by photos (4) (1 of 4)
 - [ ] **Karl Foerster feather reed grass** (`calamagrostis-x-acutiflora-karl-foerster`): know it by photos (4) (3 of 4)
-- [ ] **Lady fern** (`athyrium-filix-femina`): know it by photos (4) (2 of 4)
-- [ ] **Large fothergilla** (`fothergilla-major`): know it by photos (4) (3 of 4)
+- [ ] **Lady fern** (`athyrium-filix-femina`): know it by photos (4) (3 of 4)
 - [ ] **Miss Kim lilac** (`syringa-pubescens-patula-miss-kim`): know it by photos (4) (1 of 4)
-- [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (1 of 4)
+- [ ] **New York fern** (`amauropelta-noveboracensis`): know it by photos (4) (2 of 4)
 - [ ] **Northern maidenhair fern** (`adiantum-pedatum`): know it by photos (4) (2 of 4)
-- [ ] **Ostrich fern** (`matteuccia-struthiopteris`): know it by photos (4) (2 of 4)
 - [ ] **Picta Japanese kerria** (`kerria-japonica-picta`): worth knowing (3) (2 of 3)
 - [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): know it by photos (4) (1 of 4)
 - [ ] **Show Off forsythia** (`forsythia-x-intermedia-mindor`): know it by photos (4) (2 of 4)
 - [ ] **Triple Crown thornless blackberry** (`rubus-triple-crown`): know it by photos (4) (1 of 4)
 - [ ] **White Chiffon rose of Sharon** (`hibiscus-syriacus-notwoodtwo`): know it by photos (4) (3 of 4)
 - [ ] **Accolade elm** (`ulmus-morton`): know it by photos (4) (2 of 4)
-- [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): know it by photos (4) (2 of 4)
-- [ ] **Atlas cedar** (`cedrus-atlantica`): know it by photos (4) (1 of 4)
-- [ ] **Autumn Brilliance serviceberry** (`amelanchier-x-grandiflora-autumn-brilliance`): know it by photos (4) (2 of 4)
+- [ ] **Apple serviceberry** (`amelanchier-x-grandiflora`): know it by photos (4) (3 of 4)
+- [ ] **Autumn Brilliance serviceberry** (`amelanchier-x-grandiflora-autumn-brilliance`): know it by photos (4) (3 of 4)
 - [ ] **Autumn Gold ginkgo** (`ginkgo-biloba-autumn-gold`): know it by photos (4) (3 of 4)
-- [ ] **Blue ash** (`fraxinus-quadrangulata`): know it by photos (4) (3 of 4)
-- [ ] **Cedar of Lebanon** (`cedrus-libani`): know it by photos (4) (3 of 4)
 - [ ] **Chinese juniper** (`juniperus-chinensis`): know it by photos (4) (3 of 4)
 - [ ] **Copper Curls Peking lilac** (`syringa-pekinensis-copper-curls`): know it by photos (4) (3 of 4)
 - [ ] **Elizabeth magnolia** (`magnolia-elizabeth`): know it by photos (4) (3 of 4)
-- [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (2 of 4)
+- [ ] **Fraser fir** (`abies-fraseri`): know it by photos (4) (3 of 4)
 - [ ] **Gold Star magnolia** (`magnolia-gold-star`): know it by photos (4) (3 of 4)
 - [ ] **Italian plum** (`prunus-domestica-italian-prune`): growing details (lifespan)
-- [ ] **Japanese elm** (`ulmus-davidiana-japonica`): know it by photos (4) (2 of 4)
 - [ ] **Japanese flowering crabapple** (`malus-floribunda`): know it by photos (4) (2 of 4)
 - [ ] **Korean sun pear** (`pyrus-fauriei`): know it by photos (4) (1 of 4)
-- [ ] **Lacebark elm** (`ulmus-parvifolia`): know it by photos (4) (3 of 4)
 - [ ] **Methley plum** (`prunus-salicina-methley`): growing details (lifespan)
-- [ ] **Mongolian linden** (`tilia-mongolica`): know it by photos (4) (2 of 4)
 - [ ] **Overcup oak** (`quercus-lyrata`): know it by photos (4) (3 of 4)
 - [ ] **Peking lilac** (`syringa-pekinensis`): know it by photos (4) (3 of 4)
 - [ ] **Peking willow** (`salix-matsudana`): know it by photos (4) (2 of 4)
 - [ ] **Princeton Sentry ginkgo** (`ginkgo-biloba-princeton-sentry`): know it by photos (4) (3 of 4)
-- [ ] **Russian hawthorn** (`crataegus-ambigua`): know it by photos (4) (2 of 4)
-- [ ] **Spaeth alder** (`alnus-x-spaethii`): know it by photos (4) (2 of 4)
+- [ ] **Russian hawthorn** (`crataegus-ambigua`): know it by photos (4) (3 of 4)
+- [ ] **Spaeth alder** (`alnus-x-spaethii`): know it by photos (4) (3 of 4)
 - [ ] **Swedish whitebeam** (`sorbus-x-hybrida`): know it by photos (4) (3 of 4)
-- [ ] **Trident maple** (`acer-buergeranum`): know it by photos (4) (3 of 4)
 - [ ] **Triumph elm** (`ulmus-morton-glossy`): know it by photos (4) (3 of 4)
 - [ ] **Ware oak** (`quercus-x-warei`): know it by photos (4) (1 of 4)
-- [ ] **Weeping cherry** (`prunus-subhirtella`): know it by photos (4) (3 of 4)
-- [ ] **Weeping Higan cherry** (`prunus-subhirtella-pendula`): know it by photos (4) (3 of 4)
