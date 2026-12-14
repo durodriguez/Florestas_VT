@@ -73,7 +73,7 @@ describe('an East Asian range on its species page', () => {
     expect(html).toContain('prunus-sargentii-base.svg');
     expect(html).toContain('Isolated records');
     expect(html).not.toContain('Small isolated stands');
-    expect(html).toContain('<b>Map credit.</b>');
+    expect(html).toContain('<b>Map credit</b>');
     expect(html).toContain('GBIF.org');
     expect(html).toContain('World Checklist of Vascular Plants');
     expect(html).not.toContain('Chorological maps');

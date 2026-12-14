@@ -193,7 +193,7 @@ function sourceList(found) {
   // Alphabetical, as a reading list is: no one source put first.
   const refs = [...found].sort((a, b) => plainProse(a.name).localeCompare(plainProse(b.name), 'en', { sensitivity: 'base' }));
   return `<section class="credits" aria-labelledby="sources-head">
-    <p id="sources-head"><b>This page draws on.</b></p>
+    <p id="sources-head"><b>This page draws on</b></p>
     <ul class="drawn-on">${refs.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${prose(s.name)}</a>` : prose(s.name)}</li>`).join('')}</ul>
     <p class="credit-line">How these pages are written and checked: <a href="../../about-sources/">About our sources</a>.</p>
   </section>`;
@@ -203,7 +203,7 @@ function sourceList(found) {
 function photoCredits(credits) {
   if (!credits.length) return '';
   return `<section class="credits" aria-labelledby="credits-head">
-    <p id="credits-head"><b>Photo credits.</b></p>
+    <p id="credits-head"><b>Photo credits</b></p>
     <ol>${credits.map(({ what, p }, i) => `<li id="credit-${i + 1}">${what}: ${creditHtml(p)}. <a href="#credit-ref-${i + 1}" class="fn-back" aria-label="Back to the photo">&uarr;</a></li>`).join('')}</ol>
   </section>`;
 }
@@ -558,11 +558,11 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   // is owed it. Little's maps are public domain; the
   // sources of the text are listed above them (sourceList).
   const mapCredit = range && fromRecords
-    ? `<section class="credits"><p><b>Map credit.</b></p><p class="credit-line">Drawn for this site from herbarium specimens shared through <a href="https://www.gbif.org" rel="noopener">GBIF.org</a> (records under CC0, CC BY or CC BY-NC, November 2026), leaving out any labelled as planted, within the native range in Govaerts et al. 2021, <a href="https://doi.org/10.1038/s41597-021-00997-6" rel="noopener">The World Checklist of Vascular Plants</a>, Royal Botanic Gardens, Kew, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.</p></section>`
+    ? `<section class="credits"><p><b>Map credit</b></p><p class="credit-line">Drawn for this site from herbarium specimens shared through <a href="https://www.gbif.org" rel="noopener">GBIF.org</a> (records under CC0, CC BY or CC BY-NC, November 2026), leaving out any labelled as planted, within the native range in Govaerts et al. 2021, <a href="https://doi.org/10.1038/s41597-021-00997-6" rel="noopener">The World Checklist of Vascular Plants</a>, Royal Botanic Gardens, Kew, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.</p></section>`
     : range && traced
-    ? `<section class="credits"><p><b>Map credit.</b></p><p class="credit-line">Traced for this site from Figure 1 of Kurylo, J. S., Knight, K. S., Stewart, J. R., Endress, A. G., 2007, <a href="https://doi.org/10.3159/1095-5674(2007)134%5B420:RCNAND%5D2.0.CO;2" rel="noopener"><i>Rhamnus cathartica</i>: native and naturalized distribution and habitat preferences</a>, <i>Journal of the Torrey Botanical Society</i> 134, 420&ndash;430, and cut to the coast from Natural Earth.</p></section>`
+    ? `<section class="credits"><p><b>Map credit</b></p><p class="credit-line">Traced for this site from Figure 1 of Kurylo, J. S., Knight, K. S., Stewart, J. R., Endress, A. G., 2007, <a href="https://doi.org/10.3159/1095-5674(2007)134%5B420:RCNAND%5D2.0.CO;2" rel="noopener"><i>Rhamnus cathartica</i>: native and naturalized distribution and habitat preferences</a>, <i>Journal of the Torrey Botanical Society</i> 134, 420&ndash;430, and cut to the coast from Natural Earth.</p></section>`
     : range && europe
-    ? `<section class="credits"><p><b>Map credit.</b></p><p class="credit-line">Caudullo, G., Welk, E., San-Miguel-Ayanz, J., 2017, <a href="https://doi.org/10.1016/j.dib.2017.05.007" rel="noopener">Chorological maps for the main European woody species</a>, <i>Data in Brief</i> 12, European Commission Joint Research Centre, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Drawn here without the areas where the species was introduced.</p></section>`
+    ? `<section class="credits"><p><b>Map credit</b></p><p class="credit-line">Caudullo, G., Welk, E., San-Miguel-Ayanz, J., 2017, <a href="https://doi.org/10.1016/j.dib.2017.05.007" rel="noopener">Chorological maps for the main European woody species</a>, <i>Data in Brief</i> 12, European Commission Joint Research Centre, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Drawn here without the areas where the species was introduced.</p></section>`
     : '';
 
   const body = `<main class="page sp">
