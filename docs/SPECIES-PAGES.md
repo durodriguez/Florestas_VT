@@ -13,13 +13,15 @@ by species, most common first.
 
 ## What a page shows, in order
 
-1. **The band** (since December 2026): a cream band the width of the window,
-   in the paper colour of the illustrations. On the left the name, its family
-   and type above it, its origin (Vermont native, introduced, Vermont
-   invasive) as a badge, and under a rule the mature height, spread and
-   hardiness zones. On the right **the illustration**. On a phone the
-   illustration comes first, the name and sizes under it. The band's paper
-   and ink stay light in dark mode, as a printed plate would.
+1. **The name**, its family and type above it, and its origin (Vermont native,
+   introduced, Vermont invasive) as a badge.
+2. **The illustration** (since December 2026), in a card of the plates' own
+   paper colour with the mature height, spread and hardiness zones in tiles
+   under it, and the description and Worth knowing (3) beside it. On a phone
+   the card comes under the name, full width. The card's paper and ink stay
+   light in dark mode, as a printed plate would. (Layout "v2" of three
+   mock-ups; "v3", a cream band across the window with the name on the left,
+   was live briefly before Du chose this one.)
    - *The illustration* (`scripts/lib/illustrations.mjs`): one watercolour
      plate per taxon, 419 in all, kept out of the repository in a public
      Cloudflare R2 bucket and named by taxon id. `<id>.png` is the original,
@@ -40,7 +42,6 @@ by species, most common first.
      and its tests are kept, but no page uses it now.
    - No campus photo here: since November 2026 they are all under On campus,
      newest first.
-2. Under the band, **the description** with **Worth knowing** (3) beside it.
 3. **The description**, and with it **Worth knowing**: the fun fact, then the
    facts in `data/facts.csv`, about the species. Until November 2026 it ended
    with facts about the campus's own trees (the only one mapped, the largest
