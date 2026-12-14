@@ -419,12 +419,6 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     : '';
   const lede = t.description ? `<p class="lede">${esc(t.description)}</p>` : '';
 
-  // Under the band, the description with Worth knowing beside it.
-  const intro = `<section class="intro${factsBox ? '' : ' intro--one'}">
-    ${lede || '<div></div>'}
-    ${factsBox}
-  </section>`;
-
   // Where it grows wild, as a field guide has it: Habitat (the ground and
   // light it grows in) and Distribution (where in the world), from
   // habitat.csv, beside the range map when the species has one. Where no
@@ -925,8 +919,11 @@ h2 {
 .badge--vermont-native { background: var(--mint); color: var(--green-light); }
 .badge--vermont-invasive { background: #fbe3dc; color: #7a2410; }
 
-/* v2 (preview): the illustration in a card on the left, its sizes under it,
-   the description and Worth knowing beside it. */
+/* The top of the page (since December 2026): the illustration in a card of
+   its own paper colour on the left, its sizes under it, the description and
+   Worth knowing beside it; on a phone the card comes under the name, full
+   width. The card's paper and ink stay light in dark mode, as a printed
+   plate would. */
 .hero { display: grid; grid-template-columns: 22rem 1fr; gap: 1.6rem; margin-top: 1.4rem; align-items: start; }
 .hero-text .worth { margin-top: 1.3rem; }
 .mature { background: ${PLATE_PAPER}; border-radius: 14px; padding: .8rem; color: #1b201d; }

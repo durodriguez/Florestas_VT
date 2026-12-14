@@ -143,7 +143,7 @@ describe('renderSpeciesPage', () => {
     expect(at('<h2>Characteristics</h2>')).toBeGreaterThan(at('<h2>Where it grows wild</h2>'));
   });
 
-  it('leads with the illustration from R2, in a band with the name and sizes', () => {
+  it('leads with the illustration from R2, in a card with the sizes, the description beside it', () => {
     const html = page(taxon({ matureHeightFt: 60, matureSpreadFt: 40 }));
     const band = html.slice(html.indexOf('<section class="hero">'), html.indexOf('</section>'));
     expect(html.indexOf('<h1>')).toBeLessThan(html.indexOf('<section class="hero">'));
@@ -154,6 +154,12 @@ describe('renderSpeciesPage', () => {
     expect(band).not.toContain('<svg');
     // The description and Worth knowing follow the band.
     expect(band).toContain('class="hero-text"');
+  });
+
+  it('sets figures flush, so Know it by\'s tiles keep their full width', () => {
+    // Dropped with the drawing's styles in December 2026, which gave every
+    // figure the browser's 40 px side margins.
+    expect(SPECIES_CSS).toMatch(/(^|\n)figure \{ margin: 0; \}/);
   });
 
   it('sets figures flush, so Know it by\'s tiles keep their full width', () => {
