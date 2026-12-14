@@ -71,7 +71,6 @@ const CSS = `<style>
   .lp-tool .shot { aspect-ratio: 16 / 10; background: var(--sunk) center top/cover no-repeat; border-bottom: 1px solid var(--border); }
   .lp-tool .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .lp-tool h3 { margin: 0; font-size: 20px; display: flex; align-items: baseline; gap: 10px; }
-  .lp-tool .tag { font-size: 12px; font-weight: 600; color: var(--green); background: var(--mint); border-radius: 999px; padding: 2px 9px; }
   .lp-tool p { margin: 0; line-height: 1.5; }
   .lp-tool .walks { margin: 2px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--dim); position: relative; z-index: 1; }
   .lp-tool .walks li::before { content: "•"; color: var(--gold); margin-right: 7px; font-weight: 700; }
@@ -144,7 +143,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
     <li><div class="lp-tool">
       <div class="shot" style="background-image:url(landing/explorer.webp)"></div>
       <div class="body">
-        <h3>Map Explorer <span class="tag">Desktop</span></h3>
+        <h3>Map Explorer</h3>
         <p>The whole inventory on one map. Search by name or tag number, filter by campus area, family, origin, trunk size or flowering month, and export what you find.</p>
         <a class="go" href="explorer/">Open the map ›</a>
       </div>
@@ -152,7 +151,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
     <li><div class="lp-tool">
       <div class="shot" style="background-image:url(landing/fieldguide.webp)"></div>
       <div class="body">
-        <h3>Field Guide <span class="tag">Phone</span></h3>
+        <h3>Field Guide</h3>
         <p>Made for standing under a tree. It shows the plants around you, what each one looks like this month, and how far away the notable ones are.</p>
         <a class="go" href="fieldguide/">Open the field guide ›</a>
       </div>
