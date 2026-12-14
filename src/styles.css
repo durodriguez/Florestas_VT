@@ -728,3 +728,10 @@ body.is-loading .layout { opacity: .35; }
   background: #ffd100; color: #101820; font: 800 13px/1 var(--font);
   box-shadow: 0 0 0 2px #154734, 0 2px 6px rgb(0 0 0 / 30%);
 }
+
+/* the species plate standing in for a missing photo. The plate keeps
+   its own paper, light in dark mode too, like the species page's card. */
+.detail-figure--plate .detail-photo-open { background: #f7f4ec; border: 1px solid #e6e0cf; border-radius: var(--radius); }
+.detail-plate { aspect-ratio: 1; object-fit: contain; max-height: 20rem; width: auto; max-width: 100%; margin: 0 auto; }
+.detail-figure--plate .detail-photo-date { text-align: center; font-style: italic; }
+@media (max-width: 48rem) { .detail-plate { max-height: 14rem; } }

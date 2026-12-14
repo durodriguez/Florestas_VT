@@ -89,7 +89,6 @@ body { font-family: var(--font); color: var(--ink); background: var(--bg); overf
 .fg-thumb { position: relative; overflow: hidden; display: grid; place-items: center; height: 5.2rem; background: var(--sunk); }
 /* Fills the frame, whatever the photo's own size, and never spills past it. */
 .fg-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.fg-disc { width: 2.6rem; height: 2.6rem; border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--rule); }
 .fg-card-text { display: grid; gap: .1rem; padding: .45rem .6rem .6rem; font-size: .8rem; line-height: 1.3; }
 .fg-card-text b { font-size: .9rem; }
 .fg-card-text em { font-style: normal; font-weight: 600; color: #7a5f00; }
@@ -264,3 +263,10 @@ body { font-family: var(--font); color: var(--ink); background: var(--bg); overf
 }
 .fg-btn:hover { border-color: var(--green-2); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* the species plate standing in for a missing photo. */
+.fg-photo--plate { background: #f7f4ec; }
+.fg-photo--plate img { object-fit: contain; object-position: 50% 50%; }
+.fg-tree .fg-photo--plate img { object-position: 50% 50%; }
+.fg-photo--plate figcaption { background: rgb(0 0 0 / 45%); }
+.fg-thumb-plate { background: #f7f4ec; object-fit: contain !important; }
