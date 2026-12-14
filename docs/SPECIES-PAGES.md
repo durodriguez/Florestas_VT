@@ -30,7 +30,9 @@ by species, most common first.
      `scripts/illustrations-webp.py`: the plate cut square above its
      lettering (the page sets the name itself), padded either side with the
      paper colour, 1200 px, about 150 KB. Until a WebP is uploaded the page
-     falls back to the PNG, cropped square by CSS.
+     falls back to the PNG, cropped square by CSS. A tap on the illustration
+     opens the whole PNG plate, its lettered names included, in the photo
+     viewer, showing the WebP until the PNG has loaded.
    - A new taxon needs both files in the bucket: its plate, and its WebP made
      with the script and uploaded to `webp/`.
    - A *genus page* ("Lilac", `syringa-sp`) has no size of its own. It shows
