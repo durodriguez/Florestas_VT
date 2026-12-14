@@ -17,15 +17,15 @@ from and count as filled. The same list, with links, is on the site at
 | On campus: named only to genus | 13 | 13 | 100% |
 | Not yet mapped: species | 176 | 135 | 97% |
 | Not yet mapped: hybrids | 16 | 7 | 88% |
-| Not yet mapped: cultivars and forms | 89 | 44 | 89% |
+| Not yet mapped: cultivars and forms | 89 | 45 | 90% |
 | Not yet mapped: named only to genus | 10 | 10 | 100% |
-| **All** | 420 | 318 | 96% |
+| **All** | 420 | 319 | 96% |
 
 ## Most often missing
 
-- know it by photos (4): 94 pages
-- know it by notes: 37 pages
-- ecosystem connections: 14 pages
+- know it by photos (4): 93 pages
+- know it by notes: 36 pages
+- ecosystem connections: 13 pages
 - crown shape: 2 pages
 - worth knowing (3): 2 pages
 - growing details: 2 pages
@@ -44,7 +44,6 @@ from and count as filled. The same list, with links, is on the site at
 ## Not yet mapped: pages with gaps
 
 - [ ] **Hybrid paperbark maple** (`acer-griseum-x-maximowiczianum`): where it grows wild; crown shape; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
-- [ ] **Ann magnolia** (`magnolia-ann`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
 - [ ] **PJM rhododendron** (`rhododendron-pjm`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
 - [ ] **Rosy Lights azalea** (`rhododendron-rosy-lights`): ecosystem connections; know it by photos (4) (2 of 4); know it by notes (none on leaves, flowers)
 - [ ] **Accolade elm** (`ulmus-morton`): ecosystem connections; know it by photos (4) (0 of 4); know it by notes (no tiles yet)
