@@ -28,10 +28,16 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
-      # A project page is served from /<repo>/, so Vite needs a matching base.
+      # A project page is served from /<repo>/, and the site lives one folder
+      # down, at /<repo>/uvmtrees/, so Vite needs a matching base and writes
+      # into dist/uvmtrees/. The folder name is set here and nowhere else.
       - run: npm run build
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/uvmtrees/
+          OUT_DIR: dist/uvmtrees
+      # Forwarding pages at every old address (the map at /<repo>/, the field
+      # guide at /<repo>/fieldguide/, ...) and a 404 page that catches the rest.
+      - run: node scripts/make-redirects.mjs dist "${{ steps.pages.outputs.base_path }}/" uvmtrees
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

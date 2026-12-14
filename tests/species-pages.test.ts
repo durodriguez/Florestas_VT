@@ -83,7 +83,7 @@ describe('renderSpeciesPage', () => {
     const html = page(taxon({ count: 3 }), { areas: ['Central Campus', 'Redstone Campus'] });
     expect(html).toContain('3 mapped on campus');
     expect(html).toContain('Central Campus, Redstone Campus');
-    expect(html).toContain('href="/?taxon=tilia-cordata"');
+    expect(html).toContain('href="/explorer/?taxon=tilia-cordata"');
   });
 
   it('says the list runs ahead rather than showing an empty section', () => {
@@ -98,7 +98,7 @@ describe('renderSpeciesPage', () => {
     });
     expect(html).toContain('src="https://uvm.edu/photos/493.webp"');
     expect(html).toContain('accession UVM-0493');
-    expect(html).toContain('href="/?plant=UVM-0493"');
+    expect(html).toContain('href="/explorer/?plant=UVM-0493"');
   });
 
   it('has the species search in the bar, with a magnifier for narrow screens', () => {
@@ -114,7 +114,7 @@ describe('renderSpeciesPage', () => {
 
   it('puts Wikipedia in one row beside Show them on the map', () => {
     const html = page();
-    expect(html).toMatch(/<p class="actions"><a class="btn" href="\/\?taxon=tilia-cordata">Show them on the map<\/a>\s*<a class="btn" href="https:\/\/en\.wikipedia\.org\/wiki\/Tilia_cordata" rel="noopener">Wikipedia<\/a><\/p>/);
+    expect(html).toMatch(/<p class="actions"><a class="btn" href="\/explorer\/\?taxon=tilia-cordata">Show them on the map<\/a>\s*<a class="btn" href="https:\/\/en\.wikipedia\.org\/wiki\/Tilia_cordata" rel="noopener">Wikipedia<\/a><\/p>/);
     // With nothing mapped there is no map button, and Wikipedia stands alone.
     expect(page(taxon({ count: 0 }))).toMatch(/<p class="actions"><a class="btn" href="https:\/\/en\.wikipedia[^"]*" rel="noopener">Wikipedia<\/a><\/p>/);
   });

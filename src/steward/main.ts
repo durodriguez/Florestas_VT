@@ -220,7 +220,7 @@ function popup(p: Plant): string {
   const on = measuredOn(p).dbh;
   return `<b>${esc(p.taxon.common)}</b><br><span class="st-mono">${esc(p.id)}${p.tag ? ` · tag ${esc(p.tag)}` : ''}</span><br>
     ${p.dbhIn === null ? 'No trunk size' : `${p.dbhIn} in${on ? ` (${esc(on.slice(0, 4))})` : ''}`} · ${p.photo ? 'photographed' : 'no photo'}<br>
-    <a href="${esc(BASE)}?plant=${encodeURIComponent(p.id)}">Explorer</a> · <a href="${esc(BASE)}fieldguide/?plant=${encodeURIComponent(p.id)}">Field guide</a>`;
+    <a href="${esc(BASE)}explorer/?plant=${encodeURIComponent(p.id)}">Explorer</a> · <a href="${esc(BASE)}fieldguide/?plant=${encodeURIComponent(p.id)}">Field guide</a>`;
 }
 
 function recolor(): void {
@@ -255,7 +255,7 @@ function setupPlanting(): void {
 
   const sites = replacementSites(plants);
   $('pl-sites').innerHTML = `<thead><tr><th scope="col">Tree</th><th scope="col">Why</th><th scope="col">Campus</th></tr></thead><tbody>${sites.map((x) => `<tr>
-    <td><a class="st-mono" href="${esc(BASE)}?plant=${encodeURIComponent(x.plant.id)}">${esc(x.plant.id)}</a> ${esc(x.plant.taxon.common)}</td>
+    <td><a class="st-mono" href="${esc(BASE)}explorer/?plant=${encodeURIComponent(x.plant.id)}">${esc(x.plant.id)}</a> ${esc(x.plant.taxon.common)}</td>
     <td>${esc(x.why)}</td><td>${esc(x.plant.collection?.name ?? '—')}</td></tr>`).join('')}</tbody>`;
 }
 
@@ -299,7 +299,7 @@ function drawSitesMap(): void {
   const color: Record<string, string> = { 'Standing, rated dead': '#c4512b', Removed: '#5a655e', 'Not found on a survey': '#9aa8a1', 'Rated poor': '#e0a400' };
   for (const x of sites) {
     L.circleMarker([x.plant.lat, x.plant.lng], { radius: 6, weight: 1.5, color: '#fff', fillColor: color[x.why] ?? '#5a655e', fillOpacity: 1 })
-      .bindPopup(() => `<b>${esc(x.plant.taxon.common)}</b><br>${esc(x.plant.id)} · ${esc(x.why)}<br><a href="${esc(BASE)}?plant=${encodeURIComponent(x.plant.id)}">Explorer</a>`)
+      .bindPopup(() => `<b>${esc(x.plant.taxon.common)}</b><br>${esc(x.plant.id)} · ${esc(x.why)}<br><a href="${esc(BASE)}explorer/?plant=${encodeURIComponent(x.plant.id)}">Explorer</a>`)
       .addTo(sitesMap);
   }
   if (sites.length) sitesMap.fitBounds(L.latLngBounds(sites.map((x) => [x.plant.lat, x.plant.lng] as [number, number])), { padding: [24, 24], maxZoom: 17 });
@@ -327,7 +327,7 @@ function renderWorklist(): void {
   const rows = shown.slice(0, LIMIT).map((p) => {
     const on = measuredOn(p).dbh;
     return `<tr>
-      <td class="st-mono"><a href="${esc(BASE)}?plant=${encodeURIComponent(p.id)}">${esc(p.id)}</a></td>
+      <td class="st-mono"><a href="${esc(BASE)}explorer/?plant=${encodeURIComponent(p.id)}">${esc(p.id)}</a></td>
       <td class="st-mono">${esc(p.tag || '—')}</td>
       <td>${esc(p.taxon.common)}</td>
       <td>${esc(p.collection?.name ?? '—')}</td>
@@ -405,7 +405,7 @@ function renderSubmission(): void {
   const tile = (one: string, many: string, n: number, cls = '') => `<div class="st-mini${cls}"><b>${fmt(n)}</b><small>${esc(n === 1 ? one : many)}</small></div>`;
   const errors = x.issues.filter((i) => i.level === 'error');
   const warnings = x.issues.filter((i) => i.level !== 'error');
-  const treeLink = (id: string) => `<a class="st-mono" href="${esc(BASE)}?plant=${encodeURIComponent(id)}">${esc(id)}</a>`;
+  const treeLink = (id: string) => `<a class="st-mono" href="${esc(BASE)}explorer/?plant=${encodeURIComponent(id)}">${esc(id)}</a>`;
   $('in-detail').innerHTML = `
     <div class="st-panel">
       <div class="st-panel-head"><h2 class="st-mono">${esc(x.file)}</h2>${x.example ? '<span class="st-tag">Example: made-up rows, never imported</span>' : ''}</div>

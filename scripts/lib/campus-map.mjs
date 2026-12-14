@@ -70,7 +70,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export function campusSvg(frame, trees, base) {
   const dots = trees.map((t) => {
     const [x, y] = frame.xy(t.lng, t.lat);
-    return `<a href="${esc(base)}?plant=${encodeURIComponent(t.id)}"><title>${esc(t.id)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/></a>`;
+    return `<a href="${esc(base)}explorer/?plant=${encodeURIComponent(t.id)}"><title>${esc(t.id)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/></a>`;
   }).join('');
   return `<svg class="campus-trees" viewBox="0 0 ${frame.width} ${frame.height}" role="img" aria-label="Where they stand on campus">${dots}</svg>`;
 }

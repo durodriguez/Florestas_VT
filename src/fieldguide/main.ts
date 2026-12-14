@@ -1,6 +1,6 @@
 /**
  * The field guide (/fieldguide/): the campus's trees for someone standing
- * among them. The explorer at / is the whole collection, searched and
+ * among them. The explorer at /explorer/ is the whole collection, searched and
  * filtered; this opens on the trees around the visitor, in this month's
  * colors, on the walking tours, and on a page for each tree. Same data, same
  * rules (season.ts, notable.ts, measured.ts); only the way in differs. See
@@ -8,7 +8,8 @@
  *
  * The address says what is open, so the phone's back button and a shared
  * link both work: ?plant=UVM-0058 for a tree's page, ?tour=<id>&stop=3 for a
- * tour, and both at once for a tree's page opened from a tour.
+ * tour, and both at once for a tree's page opened from a tour. ?tab=tours
+ * opens on the list of tours.
  */
 
 import 'leaflet/dist/leaflet.css';
@@ -458,7 +459,7 @@ function renderWalk(): void {
         ? `<button type="button" class="fg-step fg-step--next" data-go="next">Next: ${esc(next.taxon.common)}, ${esc(stepText(step(p, next)))} &rsaquo;</button>`
         : '<button type="button" class="fg-step fg-step--next" data-go="end">End of the tour</button>'}
     </div>
-    <a class="fg-walk-explorer" href="${esc(BASE)}?tour=${encodeURIComponent(tour.id)}">This tour in the explorer</a>`;
+    <a class="fg-walk-explorer" href="${esc(BASE)}explorer/?tour=${encodeURIComponent(tour.id)}">This tour in the explorer</a>`;
   sheetSplit.refit();
 }
 
@@ -551,7 +552,7 @@ function openTree(p: Plant, how: Hist = 'push'): void {
           from this one.</p>
         <div id="fg-kin-map" class="fg-kin-map" role="img" aria-label="Map of the ${others.length + 1} ${esc(t.common)} trees on campus, this one ringed"></div>` : ''}
       <p class="fg-actions">
-        <a class="fg-btn" href="${esc(BASE)}?plant=${encodeURIComponent(p.id)}">Open in the explorer</a>
+        <a class="fg-btn" href="${esc(BASE)}explorer/?plant=${encodeURIComponent(p.id)}">Open in the explorer</a>
         ${unknown ? '' : `<a class="fg-btn" href="${esc(BASE)}species/${encodeURIComponent(t.id)}/">About the species</a>`}
         <a class="fg-btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">Directions</a>
       </p>
@@ -692,6 +693,8 @@ loadData(BASE).then((d) => {
   const q = new URLSearchParams(location.search);
   const p = plantNamed(q.get('plant'));
   followUrl();
+  // ?tab=tours opens on the list of tours: where the landing page's walks card points.
+  if (q.get('tab') === 'tours' && !walking && !reading && tours.length) setTab('tours');
   // An old number, since changed to match the tree's tag: show the current one.
   if (reading && q.get('plant') !== reading.id) record('replace');
   if (p && !walking) map.setView([p.lat, p.lng], 19);
