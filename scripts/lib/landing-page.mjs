@@ -51,9 +51,10 @@ const CSS = `<style>
   .lp-hero h1 { padding: 0; border: 0; font-size: 44px; line-height: 1.05; margin: 0 0 14px; }
   .lp-hero .lede { font-size: 19px; line-height: 1.5; margin: 0 0 22px; }
   .lp-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-  .lp-stats li { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; }
+  .lp-stats li { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; text-align: center; }
   .lp-stats b { display: block; font-size: 20px; }
   .lp-stats span { font-size: 13px; color: var(--dim); }
+  .lp-stats b.inf { font-size: 28px; line-height: 31px; }
   .lp-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .lp-photos a { display: block; border-radius: 10px; overflow: hidden; background: var(--sunk); }
   .lp-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
@@ -101,9 +102,8 @@ const CSS = `<style>
 
 /**
  * @param {object} args
- * @param {{ plants: number, species: number, areas: number }} args.counts
- *   standing plants on the map, species with at least one of them, and
- *   campus areas with at least one of them
+ * @param {{ plants: number, species: number }} args.counts
+ *   standing plants on the map and species with at least one of them
  * @param {{ id: string, name: string, stops: number }[]} args.tours
  * @param {string} args.base   the site's base path, for the header's link home
  * @param {object} args.config data/config.json
@@ -121,7 +121,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
       <ul class="lp-stats">
         <li><b>${n(counts.plants)}</b><span>plants mapped</span></li>
         <li><b>${n(counts.species)}</b><span>species</span></li>
-        <li><b>${n(counts.areas)}</b><span>campus areas</span></li>
+        <li title="What trees and plants give us and our fellow species is past counting"><b class="inf">∞</b><span>value</span></li>
       </ul>
     </div>
     <div class="lp-photos">

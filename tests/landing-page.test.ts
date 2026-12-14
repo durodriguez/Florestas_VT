@@ -5,7 +5,7 @@ import { renderLandingPage, LANDING_PHOTOS } from '../scripts/lib/landing-page.m
 
 const config = { siteName: 'UVM Trees', institution: 'The University of Vermont', contactEmail: 'trees@example.edu' };
 const html: string = renderLandingPage({
-  counts: { plants: 2146, species: 129, areas: 4 },
+  counts: { plants: 2146, species: 129 },
   tours: [{ id: 'giants-of-the-green', name: 'Giants of the Green', stops: 10 }],
   base: '/Florestas_VT/uvmtrees/',
   config,
@@ -16,7 +16,8 @@ describe('the landing page', () => {
     expect(html).toContain('<h1>UVM Campus Trees</h1>');
     expect(html).toContain('<b>2,146</b><span>plants mapped</span>');
     expect(html).toContain('<b>129</b><span>species</span>');
-    expect(html).toContain('<b>4</b><span>campus areas</span>');
+    expect(html).toContain('<b class="inf">∞</b><span>value</span>');
+    expect(html).not.toContain('campus areas');
   });
 
   it('links each tool relatively, so it works under any base', () => {
