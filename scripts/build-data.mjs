@@ -401,10 +401,9 @@ writeFileSync(join(aboutDir, 'index.html'), renderAboutSourcesPage({ base: siteB
 // ---- the landing page ---------------------------------------------------------
 // The front page, at the top of the site: what the inventory is and a card
 // for each tool (scripts/lib/landing-page.mjs). Its counts are the ones the
-// map and the species index show: plants standing on the map, species with
-// at least one of them, and the campus areas they stand in.
+// map and the species index show: plants standing on the map and species
+// with at least one of them.
 {
-  const areas = new Set(standing.map((t) => t.campus).filter(Boolean));
   for (const p of LANDING_PHOTOS) {
     if (!result.dataset.taxa.some((t) => t.id === p.taxon)) console.warn(`  ! landing page photo ${p.file}: no taxon ${p.taxon}`);
   }
@@ -412,7 +411,6 @@ writeFileSync(join(aboutDir, 'index.html'), renderAboutSourcesPage({ base: siteB
     counts: {
       plants: standing.length,
       species: describable.filter((t) => t.count > 0).length,
-      areas: areas.size,
     },
     tours: result.dataset.tours.map((t) => ({ id: t.id, name: t.name, stops: t.stops.length })),
     base: siteBase,

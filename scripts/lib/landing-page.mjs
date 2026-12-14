@@ -101,9 +101,8 @@ const CSS = `<style>
 
 /**
  * @param {object} args
- * @param {{ plants: number, species: number, areas: number }} args.counts
- *   standing plants on the map, species with at least one of them, and
- *   campus areas with at least one of them
+ * @param {{ plants: number, species: number }} args.counts
+ *   standing plants on the map and species with at least one of them
  * @param {{ id: string, name: string, stops: number }[]} args.tours
  * @param {string} args.base   the site's base path, for the header's link home
  * @param {object} args.config data/config.json
@@ -121,7 +120,7 @@ export function renderLandingPage({ counts, tours, base, config }) {
       <ul class="lp-stats">
         <li><b>${n(counts.plants)}</b><span>plants mapped</span></li>
         <li><b>${n(counts.species)}</b><span>species</span></li>
-        <li><b>${n(counts.areas)}</b><span>campus areas</span></li>
+        <li title="What trees and plants give us and our fellow species is past counting"><b>∞</b><span>value</span></li>
       </ul>
     </div>
     <div class="lp-photos">
