@@ -127,10 +127,11 @@ describe('renderSpeciesPage', () => {
       ],
     });
     const at = (s: string) => html.indexOf(s);
-    // The drawing leads, with the description beside it.
-    expect(at('<section class="hero">')).toBeGreaterThan(-1);
-    expect(html.slice(at('<section class="hero">'), at('</section>'))).toContain('class="mature"');
-    expect(html.slice(at('<section class="hero">'), at('</section>'))).not.toContain('.webp');
+    // The illustration leads, in the band with the name; no campus photo there.
+    const band = html.slice(at('<section class="sp-band">'), at('</section>'));
+    expect(at('<section class="sp-band">')).toBeGreaterThan(-1);
+    expect(band).toContain('class="plate"');
+    expect(band).not.toContain('uvm.edu/photos');
     expect(at('class="lead"')).toBe(-1);
     expect(at('2 mapped on campus')).toBeGreaterThan(at('<h2>On campus</h2>'));
     expect(at('class="shots"')).toBeGreaterThan(at('2 mapped on campus'));
@@ -140,6 +141,19 @@ describe('renderSpeciesPage', () => {
     // Characteristics comes before On campus (since November 2026).
     expect(at('<h2>Characteristics</h2>')).toBeLessThan(at('<h2>On campus</h2>'));
     expect(at('<h2>Characteristics</h2>')).toBeGreaterThan(at('<h2>Where it grows wild</h2>'));
+  });
+
+  it('leads with the illustration from R2, in a band with the name and sizes', () => {
+    const html = page(taxon({ matureHeightFt: 60, matureSpreadFt: 40 }));
+    const band = html.slice(html.indexOf('<section class="sp-band">'), html.indexOf('</section>'));
+    expect(band).toContain('<h1>');
+    expect(band).toContain('<dt>Mature height</dt><dd>60 ft</dd>');
+    expect(band).toContain('src="https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/webp/tilia-cordata.webp"');
+    // Until the WebP is uploaded, the full plate stands in.
+    expect(band).toContain("this.src='https://pub-343a19a2ab5a4b75a5b09e578c0d73fd.r2.dev/tilia-cordata.png'");
+    expect(band).not.toContain('<svg');
+    // The description and Worth knowing follow the band.
+    expect(html.indexOf('class="intro')).toBeGreaterThan(html.indexOf('<section class="sp-band">'));
   });
 
   it('keeps Worth knowing to the species: no campus facts', () => {

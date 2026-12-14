@@ -14,14 +14,15 @@
  * Everything on them is in taxa.csv and plants.csv, apart from the native
  * range maps, which are Little's Atlas of United States Trees in data/ranges/
  * (range-map.mjs) and, for European species it does not map, Caudullo et
- * al.'s chorological maps in data/ranges/europe/ (europe-range-map.mjs). The drawing of the tree at maturity (tree-drawing.mjs), the
+ * al.'s chorological maps in data/ranges/europe/ (europe-range-map.mjs). The illustration at the top is loaded from an R2
+ * bucket (illustrations.mjs); the
  * year (year.mjs) and the campus facts are worked out from those, at every
  * build. See docs/SPECIES-PAGES.md.
  */
 
 import { createHash } from 'node:crypto';
 import { SEARCH_FORM, SPECIES_SEARCH_JS } from './species-search.mjs';
-import { treeDrawing } from './tree-drawing.mjs';
+import { illustrationUrls, PLATE_PAPER } from './illustrations.mjs';
 import { yearTable, yearSummary, MONTH_NAMES } from './year.mjs';
 import { describeRange, rangeSvg } from './range-map.mjs';
 import { campusSvg } from './campus-map.mjs';
@@ -369,7 +370,7 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
   const origin = ORIGIN_LABELS[t.origin] ?? titleCase(t.origin);
 
   // Campus photos, newest first, all under On campus; the top of the page is
-  // the drawing's (November 2026: the newest photo used to lead the page).
+  // the illustration's (November 2026: the newest photo used to lead the page).
   const shots = [...photos].sort((a, b) => String(b.taken ?? '').localeCompare(String(a.taken ?? '')));
   const shotButton = (p) => `<button type="button" class="shot-open" aria-label="Show the photo full size">
           <img src="${esc(p.url)}" alt="${esc(t.common)} on campus, accession ${esc(p.id)}" loading="lazy">
@@ -384,27 +385,26 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     }).join('')}</ul>`
     : '';
 
-  // A genus page has no size of its own: it draws a typical one, the median
+  // A genus page has no size of its own: it gives a typical one, the median
   // of its species' on file (build-data.mjs), and says so.
   const ownSize = !!(t.matureHeightFt && t.matureSpreadFt);
   const stand = !ownSize && typical ? typical : null;
-  const drawing = treeDrawing({ ...t, crownForm: extras?.crownForm ?? null }, { typical: stand });
   const stats = [
     t.matureHeightFt ? `<div><dt>Mature height</dt><dd>${t.matureHeightFt} ft</dd></div>` : '',
     t.matureSpreadFt ? `<div><dt>Spread</dt><dd>${t.matureSpreadFt} ft</dd></div>` : '',
     stand ? `<div><dt>Typical height</dt><dd>${stand.heightFt} ft</dd></div><div><dt>Spread</dt><dd>${stand.spreadFt} ft</dd></div>` : '',
     t.zones ? `<div><dt>Hardiness zones</dt><dd>${esc(t.zones)}</dd></div>` : '',
   ].join('');
-  const caption = stand
-    ? stand.of === 1
-      ? `A typical ${esc(t.common.toLowerCase())}, at the size of the one kind on file here, drawn to scale beside a person.`
-      : `A typical ${esc(t.common.toLowerCase())}, the median size of the ${stand.of} kinds on file here, drawn to scale beside a person.`
-    : t.type === 'vine' ? 'At maturity, climbing a wall, drawn to scale beside a person.'
-    : 'At maturity, drawn to scale beside a person.';
-  const drawingCard = drawing
-    ? `<figure class="mature">${drawing}<dl class="stats">${stats}</dl>
-      <figcaption>${caption}</figcaption></figure>`
+  const standNote = stand
+    ? `<p class="stand-note">${stand.of === 1
+      ? 'Typical size: that of the one kind on file here.'
+      : `Typical size: the median of the ${stand.of} kinds on file here.`}</p>`
     : '';
+  // The illustration (since December 2026; illustrations.mjs), from the R2
+  // bucket: the square WebP, or the full plate until that is uploaded.
+  const art = illustrationUrls(t.id);
+  const plate = `<figure class="plate"><img src="${esc(art.webp)}" width="1200" height="1200" alt="Illustration of ${esc(t.common.toLowerCase())}, ${esc(t.sci)}" fetchpriority="high"
+        onerror="this.onerror=null;this.src='${esc(art.png)}';this.parentNode.classList.add('plate--png')"></figure>`;
   // Worth knowing: about the species, not the campus: the fun fact, then the
   // facts in data/facts.csv. (Until November 2026 it ended with the campus's
   // own, campusFacts: the only one mapped, the largest trunk measured.)
@@ -419,12 +419,8 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     : '';
   const lede = t.description ? `<p class="lede">${esc(t.description)}</p>` : '';
 
-  // The top of the page: the drawing of the tree at maturity, with the
-  // description and Worth knowing beside it; without a drawing (a page with
-  // no size on file, of its own or its genus's), the two side by side.
-  const hero = drawingCard
-    ? `<section class="hero">${drawingCard}<div class="hero-text">${lede}${factsBox}</div></section>`
-    : `<section class="intro${factsBox ? '' : ' intro--one'}">
+  // Under the band, the description with Worth knowing beside it.
+  const intro = `<section class="intro${factsBox ? '' : ' intro--one'}">
     ${lede || '<div></div>'}
     ${factsBox}
   </section>`;
@@ -567,13 +563,17 @@ export function renderSpeciesPage(taxon, { photos, areas, base, config, trees = 
     : '';
 
   const body = `<main class="page sp">
-  <header class="sp-head">
-    ${kicker ? `<p class="kicker">${kicker}</p>` : ''}
-    <h1>${esc(t.common)}</h1>
-    <p class="sci">${sciHtml(t)}</p>
-    ${origin ? `<p class="badge badge--${esc(t.origin)}">${esc(origin)}</p>` : ''}
-  </header>
-  ${hero}
+  <section class="sp-band">
+    <header class="sp-head">
+      ${kicker ? `<p class="kicker">${kicker}</p>` : ''}
+      <h1>${esc(t.common)}</h1>
+      <p class="sci">${sciHtml(t)}</p>
+      ${origin ? `<p class="badge badge--${esc(t.origin)}">${esc(origin)}</p>` : ''}
+      ${stats ? `<dl class="stats">${stats}</dl>${standNote}` : ''}
+    </header>
+    ${plate}
+  </section>
+  ${intro}
 
   ${knowItBy(t, extras?.photos, credits, extras?.know)}
   ${whichOne(t, extras?.kin, credits)}
@@ -926,23 +926,31 @@ h2 {
 .badge--vermont-native { background: var(--mint); color: var(--green-light); }
 .badge--vermont-invasive { background: #fbe3dc; color: #7a2410; }
 
-.hero { display: grid; grid-template-columns: 18rem 1fr; gap: 1.6rem; margin-top: 1.4rem; align-items: start; }
-.hero-text .worth { margin-top: 1.3rem; }
-figure { margin: 0; }
-.mature { background: var(--sunk); border-radius: 14px; padding: .8rem .8rem .7rem; }
-.tree-drawing { display: block; width: 100%; height: auto; max-height: 26rem; }
-.td-guide { stroke: var(--border); stroke-dasharray: 2 4; }
-.td-ft { font-size: 9px; fill: var(--dim); }
-.td-ground { stroke: var(--dim); }
-.td-shade { fill: rgb(0 0 0 / 8%); }
-.td-trunk { fill: #6b4a33; }
-.td-limb { fill: none; stroke: #6b4a33; stroke-linecap: round; }
-.td-person { fill: var(--ink); opacity: .75; }
-.td-wall { fill: #e7e1d6; stroke: #cfc6b6; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .4rem; margin: .5rem 0 .3rem; }
-.stats div { background: var(--bg); border-radius: 8px; padding: .35rem .55rem; }
-.stats dt { font-size: .68rem; color: var(--dim); }
-.stats dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+/* The band at the top (since December 2026): the paper of the illustration
+   run the width of the window, the name and sizes on the left, the plate on
+   the right; the plate first on a phone. Paper and ink stay light in dark
+   mode, as a printed plate would. The border-image paints the band past the
+   page's column without widening the page. */
+.sp-band {
+  --band-ink: #1b201d; --band-dim: #5d665f; --band-rule: #dcd6c8;
+  display: grid; grid-template-columns: 1fr 26rem; gap: 2rem; align-items: center;
+  margin: -1.5rem 0 0; padding: 1.8rem 0; color: var(--band-ink);
+  border-image: conic-gradient(${PLATE_PAPER} 0 0) fill 0 // 0 100vw;
+  border-bottom: 1px solid var(--border);
+}
+.sp-band .kicker, .sp-band .sci { color: var(--band-dim); }
+.sp-band .sp-head h1 { margin-bottom: .1rem; }
+.sp-band .badge:not(.badge--vermont-native):not(.badge--vermont-invasive) { background: #efe7d6; color: #6b4f12; }
+.sp-band .badge--vermont-native { background: #e1efe5; color: #1f6f4a; }
+.sp-band .stats { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--band-rule); }
+.sp-band .stats dt { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--band-dim); }
+.sp-band .stats dd { margin: .1rem 0 0; font-weight: 700; font-size: 1.35rem; }
+.stand-note { margin: .5rem 0 0; font-size: .78rem; color: var(--band-dim); }
+.plate { margin: 0; aspect-ratio: 1; }
+.plate img { display: block; width: 100%; height: 100%; }
+/* The full plate, until its square WebP is uploaded: cut to the square
+   above its lettering. */
+.plate--png img { object-fit: cover; object-position: 50% 30%; }
 .sp figcaption { font-size: .78rem; color: var(--dim); margin-top: .35rem; }
 .sp figcaption a { color: inherit; }
 
@@ -1038,9 +1046,10 @@ figure { margin: 0; }
 
 @media (max-width: 48rem) {
   .sp-head h1 { font-size: 1.9rem; }
-  .hero, .intro, .wild, .oncampus { grid-template-columns: 1fr; }
+  .intro, .wild, .oncampus { grid-template-columns: 1fr; }
+  .sp-band { grid-template-columns: 1fr; gap: .6rem; padding: .6rem 0 1.4rem; }
+  .sp-band .plate { order: -1; max-width: 26rem; width: 100%; margin: 0 auto; }
   .parts { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
-  .mature { max-width: 22rem; }
   .campus { max-width: 15rem; }
 }
 
