@@ -76,6 +76,11 @@ describe('the two tiles', () => {
     expect(t.tiles.map((x) => [x.label, x.value, x.sub])).toEqual([['Trunk diameter', '10 in', '2014, 12 years ago'], ['Right now', 'In fruit', 'November']]);
     expect(t.conditionShown).toBe(false);
   });
+  it('names the month when the visitor has stepped to another', () => {
+    const t = tilesFor(tree({ dbhIn: 10, dbhOn: '2014' }), 5, NOW);
+    expect(t.tiles[1]!.label).toBe('In May');
+    expect(t.tiles[1]!.value).toBe('In flower');
+  });
   it('condition in the first tile when nothing is measured', () => {
     const t = tilesFor(tree(), 11, NOW);
     expect(t.tiles.map((x) => x.label)).toEqual(['Condition', 'Right now']);

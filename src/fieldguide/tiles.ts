@@ -3,7 +3,8 @@
  *
  * The first is the tree's size: its trunk diameter, else its height, else its
  * crown spread, else (with nothing measured) its condition. The second is
- * what it is doing this month, which every identified tree has. A tree whose
+ * what it is doing this month (or the month the visitor stepped to, labelled
+ * "In May" rather than "Right now"), which every identified tree has. A tree whose
  * species is not known yet has no "right now", so it shows its condition
  * there instead, or, if that is already in the first tile, has one tile.
  *
@@ -33,7 +34,7 @@ export function yearText(date: string | null, now = new Date()): string {
 
 const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s);
 
-export function tilesFor(p: Plant, month: number, now = new Date()): { tiles: Tile[]; conditionShown: boolean } {
+export function tilesFor(p: Plant, month: number, now = new Date(), thisMonth = month === now.getMonth() + 1): { tiles: Tile[]; conditionShown: boolean } {
   const on = measuredOn(p);
   const tiles: Tile[] = [];
   const condition = (): Tile => ({ label: 'Condition', value: cap(p.condition!), sub: yearText(p.conditionOn ?? p.surveyedOn, now) });
@@ -46,7 +47,7 @@ export function tilesFor(p: Plant, month: number, now = new Date()): { tiles: Ti
 
   if (p.taxon.id !== 'unknown') {
     const s = season(p.taxon, month);
-    tiles.push({ label: 'Right now', value: SEASON_LABELS[s.state], sub: MONTH_NAMES[month - 1]!, dot: s.color });
+    tiles.push({ label: thisMonth ? 'Right now' : `In ${MONTH_NAMES[month - 1]}`, value: SEASON_LABELS[s.state], sub: MONTH_NAMES[month - 1]!, dot: s.color });
   } else if (!conditionShown && p.condition) {
     tiles.push(condition());
     conditionShown = true;
