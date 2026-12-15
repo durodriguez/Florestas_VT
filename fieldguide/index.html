@@ -19,8 +19,9 @@
     <div id="fg-map" class="fg-map" role="application" aria-label="Map of the trees around you"></div>
     <div id="fg-season" class="fg-chip" role="group" aria-label="Month shown" hidden>
       <button type="button" class="fg-month-step" data-month="-1" aria-label="Previous month" title="Previous month">‹</button>
-      <span id="fg-season-text" aria-live="polite"></span>
+      <span class="fg-month-name"><b id="fg-month-name" aria-live="polite"></b><b class="fg-month-sizer" aria-hidden="true">September</b></span>
       <button type="button" class="fg-month-step" data-month="1" aria-label="Next month" title="Next month">›</button>
+      <span id="fg-season-text" aria-live="polite"></span>
       <button type="button" id="fg-month-now" class="fg-month-now" data-month="now" title="Back to this month" hidden>Now</button>
     </div>
     <button type="button" id="fg-locate" class="fg-locate" aria-label="Show where I am" title="Show where I am">◎</button>

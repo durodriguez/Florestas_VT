@@ -36,6 +36,12 @@ body { font-family: var(--font); color: var(--ink); background: var(--bg); overf
 .fg-chip b { font-weight: 700; }
 #fg-season-text { padding: 0 .2rem; line-height: 1.25; }
 #fg-season-text > * { white-space: nowrap; }
+#fg-season-text:empty { display: none; }
+/* The month name, centered in a box as wide as the longest one ("September",
+   the hidden sizer), so › stays put whatever the month and its counts. */
+.fg-month-name { flex: none; display: inline-grid; text-align: center; }
+.fg-month-name > * { grid-area: 1 / 1; white-space: nowrap; }
+.fg-month-sizer { visibility: hidden; }
 /* ‹ › step the month the map, the picks and a tree's page show. */
 .fg-month-step {
   flex: none; width: 2rem; height: 2rem; border: 0; border-radius: 50%; padding: 0 0 .15rem;
