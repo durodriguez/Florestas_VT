@@ -156,7 +156,10 @@ function renderSeasonChip(): void {
   const s = summarizeSeason(plants.filter((p) => p.status === 'active'), MONTH);
   const parts = (['flower', 'fruit', 'fall'] as const).filter((k) => s.counts[k] > 0)
     .map((k) => `${s.counts[k].toLocaleString()} ${SEASON_LABELS[k].toLowerCase()}`);
-  $('fg-season-text').innerHTML = [`<b>${esc(MONTH_NAMES[MONTH - 1]!)}</b>`, ...parts.map((x) => `<span>${esc(x)}</span>`)].join(' · ');
+  // The month sits between the arrows in a box as wide as "September", and the
+  // counts come after ›, so neither arrow moves as the month changes.
+  $('fg-month-name').textContent = MONTH_NAMES[MONTH - 1]!;
+  $('fg-season-text').innerHTML = parts.map((x) => `<span>${esc(x)}</span>`).join(' · ');
   $('fg-month-now').hidden = MONTH === THIS_MONTH;
   $('fg-season').hidden = false;
 }
