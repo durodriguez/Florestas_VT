@@ -10,7 +10,7 @@
  */
 
 import { bearingDegrees, compassPoint, distanceMeters } from '../geo';
-import { SEASON_LABELS, season } from '../season';
+import { MONTH_NAMES, SEASON_LABELS, season } from '../season';
 import type { Plant } from '../types';
 
 export type PickKind = 'notable' | 'season' | 'photo';
@@ -29,16 +29,17 @@ const RANK: Record<PickKind, number> = { notable: 0, season: 1, photo: 2 };
 /** Rings searched outward until enough trees are found. */
 export const RADII_M = [150, 300, 600];
 
-export function whyVisit(p: Plant, month: number): { kind: PickKind; reason: string } | null {
+/** `thisMonth` false when the visitor has stepped to another month: "In flower in May", not "now". */
+export function whyVisit(p: Plant, month: number, thisMonth = true): { kind: PickKind; reason: string } | null {
   if (p.notable?.length) return { kind: 'notable', reason: p.notable[0]! };
   const s = season(p.taxon, month).state;
-  if (s === 'flower' || s === 'fruit' || s === 'fall') return { kind: 'season', reason: `${SEASON_LABELS[s]} now` };
+  if (s === 'flower' || s === 'fruit' || s === 'fall') return { kind: 'season', reason: `${SEASON_LABELS[s]} ${thisMonth ? 'now' : `in ${MONTH_NAMES[month - 1]}`}` };
   if (p.photo) return { kind: 'photo', reason: 'Photographed' };
   return null;
 }
 
 export function aroundYou(
-  plants: Plant[], here: { lat: number; lng: number }, month: number, limit = 4,
+  plants: Plant[], here: { lat: number; lng: number }, month: number, limit = 4, thisMonth = true,
 ): { picks: Pick[]; radius: number; within: number } {
   const standing = plants.filter((p) => p.status === 'active');
   const away = (p: Plant) => distanceMeters(here.lat, here.lng, p.lat, p.lng);
@@ -46,7 +47,7 @@ export function aroundYou(
   let picks: Pick[] = [];
   for (radius of RADII_M) {
     const candidates = standing
-      .map((plant) => ({ plant, why: whyVisit(plant, month), meters: away(plant) }))
+      .map((plant) => ({ plant, why: whyVisit(plant, month, thisMonth), meters: away(plant) }))
       .filter((c) => c.why && c.meters <= radius)
       .sort((a, b) => RANK[a.why!.kind] - RANK[b.why!.kind] || a.meters - b.meters);
     const seen = new Set<string>();

@@ -17,7 +17,12 @@
 
   <main class="fg-main">
     <div id="fg-map" class="fg-map" role="application" aria-label="Map of the trees around you"></div>
-    <p id="fg-season" class="fg-chip" hidden></p>
+    <div id="fg-season" class="fg-chip" role="group" aria-label="Month shown" hidden>
+      <button type="button" class="fg-month-step" data-month="-1" aria-label="Previous month" title="Previous month">‹</button>
+      <span id="fg-season-text" aria-live="polite"></span>
+      <button type="button" class="fg-month-step" data-month="1" aria-label="Next month" title="Next month">›</button>
+      <button type="button" id="fg-month-now" class="fg-month-now" data-month="now" title="Back to this month" hidden>Now</button>
+    </div>
     <button type="button" id="fg-locate" class="fg-locate" aria-label="Show where I am" title="Show where I am">◎</button>
     <section id="fg-sheet" class="fg-sheet" aria-label="Trees to see">
       <div id="fg-sheet-split" class="fg-sheet-split" role="separator" aria-orientation="horizontal" aria-label="Resize: drag up for more text, down for more map" aria-valuemin="0" aria-valuemax="100" tabindex="0" hidden></div>

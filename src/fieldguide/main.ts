@@ -34,7 +34,15 @@ import { initSheetSplit } from './sheet-split';
 import type { Dataset, Plant, Tour } from '../types';
 
 const BASE = import.meta.env.BASE_URL;
-const MONTH = new Date().getMonth() + 1;
+/** This month, 1–12. */
+const THIS_MONTH = new Date().getMonth() + 1;
+/** The month the guide shows: this month, until the visitor steps it with ‹ › on the month chip (or ?month=). */
+let MONTH = THIS_MONTH;
+const monthIn = (q: URLSearchParams) => {
+  const m = Number(q.get('month'));
+  return Number.isInteger(m) && m >= 1 && m <= 12 ? m : THIS_MONTH;
+};
+MONTH = monthIn(new URLSearchParams(location.search));
 /** Where the guide looks when it cannot see the visitor: the University Green. */
 const GREEN = { lat: 44.4782, lng: -73.1993 };
 /** Farther than this from the campus, the visitor is not among these trees. */
@@ -92,6 +100,8 @@ function baseRadius(p: Plant): number {
 }
 
 function drawTrees(): void {
+  treeLayer.clearLayers();
+  dots.clear();
   const { scale, weight } = dotScale('every', map.getZoom());
   const standing = plants.filter((p) => p.status === 'active').sort((a, b) => baseRadius(b) - baseRadius(a));
   for (const p of standing) {
@@ -146,10 +156,26 @@ function renderSeasonChip(): void {
   const s = summarizeSeason(plants.filter((p) => p.status === 'active'), MONTH);
   const parts = (['flower', 'fruit', 'fall'] as const).filter((k) => s.counts[k] > 0)
     .map((k) => `${s.counts[k].toLocaleString()} ${SEASON_LABELS[k].toLowerCase()}`);
-  const chip = $('fg-season');
-  chip.textContent = [MONTH_NAMES[MONTH - 1], ...parts].join(' · ');
-  chip.hidden = false;
+  $('fg-season-text').innerHTML = [`<b>${esc(MONTH_NAMES[MONTH - 1]!)}</b>`, ...parts.map((x) => `<span>${esc(x)}</span>`)].join(' · ');
+  $('fg-month-now').hidden = MONTH === THIS_MONTH;
+  $('fg-season').hidden = false;
 }
+
+/** A new month from the chip: recolor the dots, redo the picks and an open tree's page. */
+function setMonth(m: number, how: Hist = 'replace'): void {
+  MONTH = m;
+  drawTrees();
+  if (walking) fadeTrees(true);
+  renderSeasonChip();
+  renderAround(spot ? '' : ownNote);
+  if (reading) openTree(reading, 'none');
+  record(how);
+}
+$('fg-season').addEventListener('click', (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('[data-month]')?.dataset.month;
+  if (b === 'now') setMonth(THIS_MONTH);
+  else if (b) setMonth(((MONTH - 1 + Number(b) + 12) % 12) + 1);
+});
 
 /** The part of the map the sheet leaves in view: above it on a phone, beside it on a desktop. */
 function sheetCover(): { bottom: number; left: number } {
@@ -181,6 +207,7 @@ function url(): string {
     q.set('stop', String(walking.index + 1));
   }
   if (reading) q.set('plant', reading.id);
+  if (MONTH !== THIS_MONTH) q.set('month', String(MONTH));
   const s = q.toString();
   return s ? `?${s}` : location.pathname;
 }
@@ -188,6 +215,7 @@ function url(): string {
 /** Bring the page to what the address says: after Back, or on a shared link. */
 function followUrl(): void {
   const q = new URLSearchParams(location.search);
+  if (monthIn(q) !== MONTH) setMonth(monthIn(q), 'none');
   const tour = tours.find((t) => t.id === (q.get('walk') ?? q.get('tour')));
   const stop = Math.max(0, (Number(q.get('stop')) || 1) - 1);
   if (tour && walking?.tour !== tour) startTour(tour, stop, 'none');
@@ -230,7 +258,7 @@ const PIN = '<svg viewBox="0 0 24 32" width="26" height="34" aria-hidden="true">
  */
 function renderAround(note: string): void {
   const at = spot ?? here;
-  const { picks, radius, within } = aroundYou(plants, at, MONTH);
+  const { picks, radius, within } = aroundYou(plants, at, MONTH, 4, MONTH === THIS_MONTH);
   if (!spot) lastPicksAt = here;
   $('fg-where').textContent = spot ? 'The trees worth a look around the pin, and how far each is from it.' : note;
   $('fg-hint').hidden = Boolean(spot);
@@ -499,7 +527,7 @@ function openTree(p: Plant, how: Hist = 'push'): void {
   const photo = p.photo ? photoUrl(p.photo, BASE, dataset.config.photoBaseUrl) : '';
   const taken = photoTaken(p.photoOn ?? p.surveyedOn);
   const others = othersOfItsKind(p, plants);
-  const { tiles, conditionShown } = tilesFor(p, MONTH);
+  const { tiles, conditionShown } = tilesFor(p, MONTH, new Date(), MONTH === THIS_MONTH);
   // What the tiles leave out, in one line under them.
   const rest: Array<[string, string]> = [];
   if (!conditionShown && p.condition) rest.push(['Condition', cap(p.condition)]);

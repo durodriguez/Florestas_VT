@@ -21,6 +21,10 @@ describe('why a tree is worth the walk', () => {
     expect(whyVisit(plant('C', 0, oak, { photo: 'c.webp' }), 11)).toEqual({ kind: 'photo', reason: 'Photographed' });
     expect(whyVisit(plant('D', 0, oak), 11)).toBeNull();
   });
+
+  it('names the month when the visitor has stepped away from this one', () => {
+    expect(whyVisit(plant('B', 0, crab), 5, false)).toEqual({ kind: 'season', reason: 'In flower in May' });
+  });
 });
 
 describe('around you', () => {

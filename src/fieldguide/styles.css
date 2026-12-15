@@ -29,8 +29,23 @@ body { font-family: var(--font); color: var(--ink); background: var(--bg); overf
 
 .fg-chip {
   position: absolute; z-index: 500; top: .7rem; left: .7rem; margin: 0; max-width: calc(100% - 6rem);
-  padding: .35rem .7rem; border-radius: 99px; background: var(--bg); color: var(--ink);
-  font-size: .82rem; font-weight: 600; box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+  display: flex; align-items: center; gap: .1rem; padding: .15rem .25rem; border-radius: 1.2rem;
+  background: var(--bg); color: var(--ink); font-size: .82rem; font-weight: 500; box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+}
+.fg-chip[hidden] { display: none; }
+.fg-chip b { font-weight: 700; }
+#fg-season-text { padding: 0 .2rem; line-height: 1.25; }
+#fg-season-text > * { white-space: nowrap; }
+/* ‹ › step the month the map, the picks and a tree's page show. */
+.fg-month-step {
+  flex: none; width: 2rem; height: 2rem; border: 0; border-radius: 50%; padding: 0 0 .15rem;
+  background: none; color: var(--green-2); font-size: 1.35rem; line-height: 1; cursor: pointer;
+}
+.fg-month-step:focus-visible { background: var(--sunk); }
+@media (hover: hover) { .fg-month-step:hover { background: var(--sunk); } }
+.fg-month-now {
+  flex: none; margin-left: .15rem; padding: .3rem .6rem; border: 0; border-radius: 99px; cursor: pointer;
+  background: var(--green); color: #fff; font: inherit; font-size: .75rem; font-weight: 600; white-space: nowrap;
 }
 /* The map's credits: on a phone at the top left, above the month chip (main.ts
    puts them there); on a desktop at the bottom right. */
